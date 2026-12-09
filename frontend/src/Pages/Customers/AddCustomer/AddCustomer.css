@@ -1,0 +1,332 @@
+
+/* =================================
+   ADD CUSTOMER PAGE
+================================= */
+
+.add-customer-main {
+  min-height: 100vh;
+  padding: 30px 35px;
+  background: #f5f1fe;
+  transition: 0.3s ease;
+}
+
+/* Header */
+
+.add-customer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.add-customer-header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #251044;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.add-customer-header p {
+  color: #81758f;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.add-customer-back {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+ background: linear-gradient(
+    110deg,
+    #4c1d95,
+    #7e22ce,
+    #9333ea
+  );
+  border: 1px solid #e5d9f5;
+  color: #ece9f0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.add-customer-back:hover {
+  background: #7025c7;
+  color: white;
+  border-color: #7025c7;
+}
+
+/* Main Card */
+
+.add-customer-card {
+  width: 100%;
+  max-width: 1100px;
+  padding: 32px;
+  background: rgb(253, 252, 255);
+  border: 1px solid #e0ccf8;
+  box-shadow: 0 10px 35px rgba(83, 30, 144, 0.07);
+}
+
+/* Card Heading */
+
+.add-customer-card h2 {
+  color: #281344;
+  font-size: 21px;
+  font-weight: 750;
+  margin: 0 0 8px;
+}
+
+.add-customer-description {
+  color: #8b8197;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+/* Form Layout */
+
+.add-customer-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+}
+
+.add-customer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.add-customer-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.add-customer-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #38234f;
+}
+
+/* Input Fields */
+
+.add-customer-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  background: #f5edff;
+  border: 1px solid #d7b9fa;
+  transition: 0.25s ease;
+  box-sizing: border-box;
+}
+
+.add-customer-input-wrapper:focus-within {
+  border-color: #922ee8;
+  background: #f0e3fb;
+  box-shadow: 0 0 0 3px rgba(146, 46, 232, 0.10);
+}
+
+.add-customer-input-wrapper svg {
+  flex-shrink: 0;
+  color: #8b43c9;
+}
+
+.add-customer-input-wrapper input,
+.add-customer-input-wrapper select,
+.add-customer-input-wrapper textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #281344;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.add-customer-input-wrapper input::placeholder,
+.add-customer-input-wrapper textarea::placeholder {
+  color: #a49aaf;
+}
+
+.add-customer-input-wrapper select {
+  cursor: pointer;
+}
+
+/* Textarea */
+
+.add-customer-input-wrapper.textarea-wrapper {
+  align-items: flex-start;
+  padding-top: 12px;
+}
+
+.add-customer-input-wrapper textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+/* Form Action Buttons */
+
+.add-customer-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 30px;
+  margin-top: 25px;
+  padding-top: 24px;
+  border-top: 1px solid #f0e3fc;
+}
+
+.add-customer-form-actions .add-customer-cancel,
+.add-customer-form-actions .add-customer-save {
+  min-width: 160px;
+  min-height: 48px;
+  padding: 14px 22px;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    110deg,
+    #4c1d95,
+    #7e22ce,
+    #9333ea
+  );
+
+  border: 1px solid #d9c9ed;
+  color: #fffefe;
+
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.add-customer-form-actions .add-customer-cancel:hover,
+.add-customer-form-actions .add-customer-save:hover {
+  background: #f4edfc;
+  border-color: #a855f7;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(117, 32, 190, 0.12);
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+.dark .add-customer-main {
+  background: #0b0615;
+}
+
+.dark .add-customer-header h1,
+.dark .add-customer-card h2 {
+  color: #f3eaff;
+}
+
+.dark .add-customer-header p,
+.dark .add-customer-description {
+  color: #a99ab9;
+}
+
+.dark .add-customer-card {
+  background: #160d27;
+  border-color: #392451;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.dark .add-customer-back,
+.dark .add-customer-form-actions .add-customer-cancel,
+.dark .add-customer-form-actions .add-customer-save {
+  background: #1b1030;
+  border-color: #493064;
+  color: #d8b4fe;
+}
+
+.dark .add-customer-back:hover,
+.dark .add-customer-form-actions .add-customer-cancel:hover,
+.dark .add-customer-form-actions .add-customer-save:hover {
+  background: #302044;
+  border-color: #a855f7;
+}
+
+.dark .add-customer-field label {
+  color: #e5d8f5;
+}
+
+.dark .add-customer-input-wrapper {
+  background: #10091d;
+  border-color: #493064;
+}
+
+.dark .add-customer-input-wrapper:focus-within {
+  border-color: #a855f7;
+}
+
+.dark .add-customer-input-wrapper input,
+.dark .add-customer-input-wrapper select,
+.dark .add-customer-input-wrapper textarea {
+  color: #f3eaff;
+}
+
+.dark .add-customer-input-wrapper input::placeholder,
+.dark .add-customer-input-wrapper textarea::placeholder {
+  color: #82758f;
+}
+
+.dark .add-customer-input-wrapper svg {
+  color: #c084fc;
+}
+
+.dark .add-customer-form-actions {
+  border-color: #392451;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+  .add-customer-main {
+    padding: 24px 20px;
+  }
+
+  .add-customer-card {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 650px) {
+  .add-customer-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-customer-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .add-customer-header h1 {
+    font-size: 23px;
+  }
+
+  .add-customer-card {
+    padding: 20px 16px;
+  }
+
+  .add-customer-form-actions {
+    flex-direction: column-reverse;
+    gap: 14px;
+  }
+
+  .add-customer-form-actions button {
+    width: 100%;
+  }
+}

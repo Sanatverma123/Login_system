@@ -1,5 +1,8 @@
 
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { showSuccess } from "../Toast";
+
 import {
   LayoutDashboard,
   Users,
@@ -12,9 +15,12 @@ import {
   MessageCircle,
   LogOut,
   X,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 import logo from "../../img/Logo.png";
+import "./Sidebar.css";
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
@@ -36,131 +42,123 @@ function Sidebar({
 }) {
   const navigate = useNavigate();
 
+  // Theme state
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem("appTheme") !== "light"
+  );
+
+  // Apply saved theme
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+  }, [darkMode]);
+
+  // Toggle theme
+  const toggleTheme = () => {
+    const newMode = !darkMode;
+
+    setDarkMode(newMode);
+
+    localStorage.setItem(
+      "appTheme",
+      newMode ? "dark" : "light"
+    );
+  };
+
+  // Logout
   const handleLogout = () => {
     localStorage.removeItem("loggedInUser");
+      showSuccess("Logged out successfully!");
     navigate("/login");
   };
 
   return (
     <>
-      {/* MOBILE OVERLAY */}
       {mobileOpen && (
-        <div
-          onClick={onClose}
-          className="fixed inset-0 bg-black/70 z-40 lg:hidden"
-        />
+        <div className="sidebar-overlay" onClick={onClose} />
       )}
 
-      {/* SIDEBAR */}
       <aside
-        className={`fixed top-0 left-0 z-50 h-screen w-[250px]
-        bg-gradient-to-b from-[#100921] via-[#0D071A] to-[#080516]
-        border-r border-purple-500/20 flex flex-col
-        transition-transform duration-300
-        ${
-          mobileOpen
-            ? "translate-x-0"
-            : "-translate-x-full lg:translate-x-0"
+        className={`app-sidebar ${
+          mobileOpen ? "sidebar-open" : ""
         }`}
       >
-
-        {/* LOGO SECTION */}
-        <div className="relative h-[110px] shrink-0 flex items-center justify-center px-5 border-b border-purple-500/20">
-
-          <div className="w-full h-[78px] bg-[#080516] border border-purple-500/30 p-2 flex items-center justify-center shadow-lg shadow-purple-950/40">
-
-            <img
-              src={logo}
-              alt="Sanat Verma Logo"
-              className="max-w-full max-h-full object-contain"
-            />
-
+        {/* LOGO */}
+        <div className="sidebar-logo-section">
+          <div className="sidebar-logo-box">
+            <img src={logo} alt="Logo" />
           </div>
 
           <button
+            className="sidebar-close-btn"
             onClick={onClose}
-            className="absolute right-3 top-3 lg:hidden text-purple-300 hover:text-white"
+            aria-label="Close sidebar"
           >
             <X size={22} />
           </button>
-
         </div>
 
-        {/* MENU ITEMS */}
-        <nav className="flex-1 overflow-y-auto px-2 py-4 space-y-2">
+        {/* NAVIGATION */}
+        <nav className="sidebar-navigation">
 
-          {menuItems.map((item) => {
-            const Icon = item.icon;
-            const active = activeMenu === item.name;
+          {/* THEME TOGGLE */}
+          <button
+            className="sidebar-theme-toggle"
+            onClick={toggleTheme}
+            title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {darkMode ? <Sun size={19} /> : <Moon size={19} />}
 
-            return (
-              <button
-                key={item.name}
-                onClick={() => {
-                  navigate(item.path);
-                  onClose?.();
-                }}
-                className={`group w-full flex items-center gap-3 px-4 py-3  text-sm font-semibold transition-all duration-300
-                ${
-                  active
-                    ? "bg-gradient-to-r from-[#6500D9] via-[#8500ED] to-[#A000FF] text-white shadow-lg shadow-purple-900/50 border border-purple-400/30"
-                    : "text-purple-200 hover:bg-purple-500/15 hover:text-white"
-                }`}
-              >
+            <span>
+              {darkMode ? "Light Mode" : "Dark Mode"}
+            </span>
+          </button>
 
-                <Icon
-                  size={19}
-                  className={`shrink-0 ${
-                    active
-                      ? "text-white"
-                      : "text-purple-400 group-hover:text-fuchsia-300"
+          {/* MENU ITEMS */}
+          <div className="sidebar-menu-list">
+            {menuItems.map((item) => {
+              const Icon = item.icon;
+              const active = activeMenu === item.name;
+
+              return (
+                <button
+                  key={item.name}
+                  onClick={() => {
+                    navigate(item.path);
+                    onClose?.();
+                  }}
+                  className={`sidebar-menu-item ${
+                    active ? "sidebar-menu-active" : ""
                   }`}
-                />
-
-                <span>{item.name}</span>
-
-              </button>
-            );
-          })}
-
+                >
+                  <Icon size={19} className="sidebar-menu-icon" />
+                  <span>{item.name}</span>
+                </button>
+              );
+            })}
+          </div>
         </nav>
 
-        {/* PROFILE SECTION */}
-        <div className="shrink-0 p-3 border-t border-purple-500/20">
+        {/* PROFILE */}
+        <div className="sidebar-profile-section">
+          <div className="sidebar-profile-card">
+            <div className="sidebar-avatar">A</div>
 
-          <div className="bg-gradient-to-r from-[#1B1030] to-[#24103D] border border-purple-500/30 rounded-xl p-2 flex items-center gap-2 shadow-lg">
-
-            {/* PROFILE AVATAR */}
-            <div className="w-9 h-9 shrink-0 rounded-full bg-gradient-to-br from-[#8000FF] to-[#D000FF] text-white flex items-center justify-center font-bold shadow-md shadow-purple-900/50">
-              A
-            </div>
-
-            {/* USER DETAILS */}
-            <div className="flex-1 min-w-0">
-
-              <p className="text-sm font-bold text-white">
-               Admin 
-              </p>
-
-              <p className="text-[10px] text-purple-300 truncate">
+            <div className="sidebar-user-details">
+              <p className="sidebar-user-name">Admin</p>
+              <p className="sidebar-user-email">
                 admin@example.com
               </p>
-
             </div>
 
-            {/* LOGOUT */}
             <button
               onClick={handleLogout}
               title="Logout"
-              className="w-8 h-8 shrink-0 rounded-full bg-gradient-to-r from-red-600 to-rose-500 text-white flex items-center justify-center hover:from-red-700 hover:to-rose-600 transition shadow-md"
+              className="sidebar-logout-btn"
             >
               <LogOut size={16} />
             </button>
-
           </div>
-
         </div>
-
       </aside>
     </>
   );

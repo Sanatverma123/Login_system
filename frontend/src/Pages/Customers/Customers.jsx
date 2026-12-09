@@ -4,7 +4,6 @@ import {
   Search,
   Download,
   Plus,
-  ChevronLeft,
   Menu,
   X,
   Users,
@@ -13,7 +12,9 @@ import {
   Trash2,
 } from "lucide-react";
 
+import { useNavigate } from "react-router-dom";
 import Sidebar from "../../components/Sidebar/Sidebar.jsx";
+import { showSuccess } from "../../components/Toast.jsx";
 
 const initialCustomers = [
   {
@@ -82,18 +83,21 @@ const initialCustomers = [
 ];
 
 function Customers() {
-  const [customers, setCustomers] = useState(initialCustomers);
+  const navigate = useNavigate();
+
+  const [customers, setCustomers] = useState(() => {
+    const savedCustomers = localStorage.getItem("customers");
+
+    if (savedCustomers) {
+      return JSON.parse(savedCustomers);
+    }
+
+    localStorage.setItem("customers", JSON.stringify(initialCustomers));
+    return initialCustomers;
+  });
+
   const [search, setSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [showModal, setShowModal] = useState(false);
-
-  const [newCustomer, setNewCustomer] = useState({
-    name: "",
-    phone: "",
-    source: "",
-    email: "",
-    address: "",
-  });
 
   const filteredCustomers = useMemo(() => {
     return customers.filter((customer) =>
@@ -103,26 +107,19 @@ function Customers() {
     );
   }, [customers, search]);
 
-  const handleAddCustomer = (e) => {
-    e.preventDefault();
+  const handleDelete = (id) => {
+    const updatedCustomers = customers.filter(
+      (customer) => customer.id !== id
+    );
 
-    const customer = {
-      ...newCustomer,
-      id: Date.now(),
-      createdBy: "Sanat Verma",
-    };
+    setCustomers(updatedCustomers);
 
-    setCustomers((prev) => [customer, ...prev]);
+    localStorage.setItem(
+      "customers",
+      JSON.stringify(updatedCustomers)
+    );
 
-    setNewCustomer({
-      name: "",
-      phone: "",
-      source: "",
-      email: "",
-      address: "",
-    });
-
-    setShowModal(false);
+    showSuccess("Customer deleted successfully!");
   };
 
   const downloadReport = () => {
@@ -144,12 +141,11 @@ function Customers() {
       customer.address,
     ]);
 
-    const csv = [
-      headers,
-      ...rows,
-    ]
+    const csv = [headers, ...rows]
       .map((row) =>
-        row.map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")
+        row
+          .map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`)
+          .join(",")
       )
       .join("\n");
 
@@ -168,7 +164,7 @@ function Customers() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0718] text-white">
+    <div className="customers-page">
 
       {/* SIDEBAR */}
       <Sidebar
@@ -178,45 +174,40 @@ function Customers() {
       />
 
       {/* MAIN CONTENT */}
-      <main className="min-h-screen lg:ml-[250px] p-4 sm:p-6 lg:p-7">
+      <main className="customers-main">
 
-        {/* TOP HEADER */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-7">
+        {/* HEADER */}
+        <div className="customers-header">
 
-          <div className="flex items-center gap-3">
+          <div className="customers-heading">
 
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 bg-purple-700 rounded-lg"
+              className="customers-mobile-menu"
+              aria-label="Toggle sidebar"
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
 
-            <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-fuchsia-600  flex items-center justify-center shadow-lg shadow-purple-900/40">
+            <div className="customers-heading-icon">
               <Users size={21} />
             </div>
 
             <div>
-              <h1 className="text-2xl font-bold text-white">
-                All Customers
-              </h1>
-
-              <p className="text-sm text-purple-300">
-                Manage your customer information
-              </p>
+              <h1>All Customers</h1>
+              <p>Manage your customer information</p>
             </div>
 
           </div>
 
-          {/* ACTION BUTTONS */}
-          <div className="flex flex-col sm:flex-row gap-3">
+          {/* ACTIONS */}
+          <div className="customers-actions">
 
-            {/* SEARCH */}
-            <div className="relative flex-1">
+            <div className="customers-search">
 
               <Search
                 size={18}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-purple-400"
+                className="customers-search-icon"
               />
 
               <input
@@ -224,91 +215,59 @@ function Customers() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by name, mobile or email..."
-                className="w-full sm:w-[260px] h-11 pl-10 pr-4 bg-[#17102A] border border-purple-500/40  text-white placeholder:text-purple-400 outline-none focus:border-fuchsia-500 focus:ring-2 focus:ring-purple-500/20 transition"
               />
 
             </div>
 
-            {/* DOWNLOAD */}
             <button
               onClick={downloadReport}
-              className="h-11 px-4 flex items-center justify-center gap-2 bg-gradient-to-r from-[#6500D9] to-[#8500ED] hover:from-[#7900F5] hover:to-[#A000FF] text-white font-semibold shadow-lg shadow-purple-900/30 transition"
+              className="customers-action-btn customers-download-btn"
             >
               <Download size={18} />
               Download Reports
             </button>
 
-            {/* ADD CUSTOMER */}
+            {/* ADD CUSTOMER PAGE BUTTON */}
             <button
-              onClick={() => setShowModal(true)}
-              className="h-11 px-4 flex items-center justify-center gap-2 bg-gradient-to-r from-[#A000FF] to-[#D000FF] hover:from-[#8700E8] hover:to-[#B000ED] text-white font-semibold shadow-lg shadow-purple-900/30 transition"
+              onClick={() => navigate("/add-customer")}
+              className="customers-action-btn customers-add-btn"
             >
               <Plus size={19} />
               Add Customer
             </button>
 
           </div>
-
         </div>
 
         {/* CUSTOMER TABLE */}
-        <div className="bg-[#130D22] border border-purple-500/20 overflow-hidden shadow-2xl shadow-black/20">
+        <div className="customers-table-card">
 
-          {/* TABLE HEADER */}
-          <div className="flex items-center justify-between p-4 border-b border-purple-500/20">
+          <div className="customers-table-header">
 
             <div>
-              <h2 className="font-bold text-lg text-white">
-                Customer List
-              </h2>
-
-              <p className="text-sm text-purple-300 mt-1">
-                Total {filteredCustomers.length} customers found
-              </p>
+              <h2>Customer List</h2>
+              <p>Total {filteredCustomers.length} customers found</p>
             </div>
 
-            <span className="text-xs bg-purple-500/15 text-purple-300 px-3 py-2 rounded-none">
+            <span className="customers-count-badge">
               All Customers
             </span>
 
           </div>
 
-          {/* RESPONSIVE TABLE */}
-          <div className="overflow-x-auto">
+          <div className="customers-table-scroll">
 
-            <table className="w-full min-w-[1000px] text-left">
+            <table className="customers-table">
 
               <thead>
-                <tr className="bg-gradient-to-r from-[#6500D9] to-[#8500ED] text-white">
-
-                  <th className="px-5 py-4 text-sm font-semibold">
-                    Name of the Party
-                  </th>
-
-                  <th className="px-5 py-4 text-sm font-semibold">
-                    Phone No
-                  </th>
-
-                  <th className="px-5 py-4 text-sm font-semibold">
-                    Source
-                  </th>
-
-                  <th className="px-5 py-4 text-sm font-semibold">
-                    Email
-                  </th>
-
-                  <th className="px-5 py-4 text-sm font-semibold">
-                    Created By
-                  </th>
-
-                  <th className="px-5 py-4 text-sm font-semibold">
-                    Address
-                  </th>
-
-                  <th className="px-5 py-4 text-sm font-semibold">
-                    Action
-                  </th>
-
+                <tr>
+                  <th>Name of the Party</th>
+                  <th>Phone No</th>
+                  <th>Source</th>
+                  <th>Email</th>
+                  <th>Created By</th>
+                  <th>Address</th>
+                  <th>Action</th>
                 </tr>
               </thead>
 
@@ -316,80 +275,73 @@ function Customers() {
 
                 {filteredCustomers.length > 0 ? (
                   filteredCustomers.map((customer) => (
-                    <tr
-                      key={customer.id}
-                      className="border-b border-purple-500/10 hover:bg-purple-500/10 transition"
-                    >
 
-                      <td className="px-5 py-5 text-sm font-semibold text-purple-100">
+                    <tr key={customer.id}>
+
+                      <td className="customer-name">
                         {customer.name}
                       </td>
 
-                      <td className="px-5 py-5 text-sm text-purple-200">
-                        {customer.phone}
-                      </td>
+                      <td>{customer.phone}</td>
 
-                      <td className="px-5 py-5">
-                        <span className="px-3 py-1 text-xs bg-purple-500/15 text-fuchsia-300 border border-purple-500/20">
+                      <td>
+                        <span className="customer-source-badge">
                           {customer.source}
                         </span>
                       </td>
 
-                      <td className="px-5 py-5 text-sm text-purple-200">
-                        {customer.email || "-"}
-                      </td>
+                      <td>{customer.email || "-"}</td>
 
-                      <td className="px-5 py-5 text-sm text-purple-200">
-                        {customer.createdBy}
-                      </td>
+                      <td>{customer.createdBy}</td>
 
-                      <td className="px-5 py-5 text-sm text-purple-200 max-w-[220px]">
+                      <td className="customer-address">
                         {customer.address}
                       </td>
 
-                      <td className="px-5 py-5">
-                        <div className="flex items-center gap-2">
+                      <td>
+
+                        <div className="customer-row-actions">
 
                           <button
                             title="View"
-                            className="p-2 bg-purple-500/15 text-purple-300 hover:bg-purple-600 hover:text-white transition"
+                            className="customer-icon-btn customer-view-btn"
                           >
                             <Eye size={16} />
                           </button>
 
                           <button
                             title="Edit"
-                            className="p-2 bg-blue-500/15 text-blue-300 hover:bg-blue-600 hover:text-white transition"
+                            onClick={() =>
+                              navigate(`/edit-customer/${customer.id}`)
+                            }
+                            className="customer-icon-btn customer-edit-btn"
                           >
                             <Pencil size={16} />
                           </button>
 
                           <button
                             title="Delete"
-                            onClick={() =>
-                              setCustomers((prev) =>
-                                prev.filter((item) => item.id !== customer.id)
-                              )
-                            }
-                            className="p-2 bg-red-500/15 text-red-300 hover:bg-red-600 hover:text-white transition"
+                            onClick={() => handleDelete(customer.id)}
+                            className="customer-icon-btn customer-delete-btn"
                           >
                             <Trash2 size={16} />
                           </button>
 
                         </div>
+
                       </td>
 
                     </tr>
+
                   ))
                 ) : (
+
                   <tr>
-                    <td
-                      colSpan="7"
-                      className="text-center py-12 text-purple-300"
-                    >
+                    <td colSpan="7" className="customers-empty">
                       No customers found.
                     </td>
                   </tr>
+
                 )}
 
               </tbody>
@@ -397,96 +349,9 @@ function Customers() {
             </table>
 
           </div>
-
         </div>
 
-        {/* ADD CUSTOMER MODAL */}
-        {showModal && (
-          <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4">
-
-            <div className="w-full max-w-lg bg-[#160D29] border border-purple-500/30 rounded-2xl shadow-2xl">
-
-              <div className="flex justify-between items-center p-5 border-b border-purple-500/20">
-
-                <div>
-                  <h2 className="text-xl font-bold text-white">
-                    Add New Customer
-                  </h2>
-
-                  <p className="text-sm text-purple-300 mt-1">
-                    Enter customer details below
-                  </p>
-                </div>
-
-                <button
-                  onClick={() => setShowModal(false)}
-                  className="text-purple-300 hover:text-white"
-                >
-                  <X size={22} />
-                </button>
-
-              </div>
-
-              <form onSubmit={handleAddCustomer} className="p-5 space-y-4">
-
-                {[
-                  { name: "name", label: "Customer Name", placeholder: "Enter customer name" },
-                  { name: "phone", label: "Phone Number", placeholder: "Enter phone number" },
-                  { name: "source", label: "Source", placeholder: "e.g. IndiaMart, New lead" },
-                  { name: "email", label: "Email Address", placeholder: "Enter email address" },
-                  { name: "address", label: "Address", placeholder: "Enter customer address" },
-                ].map((field) => (
-                  <div key={field.name}>
-
-                    <label className="block text-sm font-medium text-purple-200 mb-2">
-                      {field.label}
-                    </label>
-
-                    <input
-                      type="text"
-                      required={field.name === "name" || field.name === "phone"}
-                      value={newCustomer[field.name]}
-                      onChange={(e) =>
-                        setNewCustomer((prev) => ({
-                          ...prev,
-                          [field.name]: e.target.value,
-                        }))
-                      }
-                      placeholder={field.placeholder}
-                      className="w-full h-11 px-4 bg-[#0D071A] border border-purple-500/30 rounded-lg text-white placeholder:text-purple-500 outline-none focus:border-fuchsia-500 transition"
-                    />
-
-                  </div>
-                ))}
-
-                <div className="flex gap-3 pt-3">
-
-                  <button
-                    type="button"
-                    onClick={() => setShowModal(false)}
-                    className="flex-1 h-11 border border-purple-500/40 text-purple-200 rounded-lg hover:bg-purple-500/10 transition"
-                  >
-                    Cancel
-                  </button>
-
-                  <button
-                    type="submit"
-                    className="flex-1 h-11 bg-gradient-to-r from-[#7500E5] to-[#C000FF] text-white font-semibold rounded-lg hover:opacity-90 transition"
-                  >
-                    Save Customer
-                  </button>
-
-                </div>
-
-              </form>
-
-            </div>
-
-          </div>
-        )}
-
       </main>
-
     </div>
   );
 }
