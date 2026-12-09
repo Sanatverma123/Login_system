@@ -11,7 +11,7 @@ import NotFound from "./Pages/NotFound/NotFound";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/Login_system">
     <Toast />
       <Routes>
          
