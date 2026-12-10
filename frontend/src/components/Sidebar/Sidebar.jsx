@@ -42,32 +42,34 @@ function Sidebar({
 }) {
   const navigate = useNavigate();
 
-  // Theme state
+  // THEME STATE
   const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem("appTheme") !== "light"
   );
 
-  // Apply saved theme
+  // APPLY THEME
   useEffect(() => {
+    const theme = darkMode ? "dark" : "light";
+
+    // Set theme attribute for all pages
+    document.documentElement.setAttribute("data-theme", theme);
+
+    // Maintain dark class for existing CSS
     document.documentElement.classList.toggle("dark", darkMode);
+
+    // Save selected theme
+    localStorage.setItem("appTheme", theme);
   }, [darkMode]);
 
-  // Toggle theme
+  // TOGGLE THEME
   const toggleTheme = () => {
-    const newMode = !darkMode;
-
-    setDarkMode(newMode);
-
-    localStorage.setItem(
-      "appTheme",
-      newMode ? "dark" : "light"
-    );
+    setDarkMode((prev) => !prev);
   };
 
-  // Logout
+  // LOGOUT
   const handleLogout = () => {
     localStorage.removeItem("loggedInUser");
-      showSuccess("Logged out successfully!");
+    showSuccess("Logged out successfully!");
     navigate("/login");
   };
 
@@ -104,7 +106,11 @@ function Sidebar({
           <button
             className="sidebar-theme-toggle"
             onClick={toggleTheme}
-            title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            title={
+              darkMode
+                ? "Switch to Light Mode"
+                : "Switch to Dark Mode"
+            }
           >
             {darkMode ? <Sun size={19} /> : <Moon size={19} />}
 
@@ -130,7 +136,10 @@ function Sidebar({
                     active ? "sidebar-menu-active" : ""
                   }`}
                 >
-                  <Icon size={19} className="sidebar-menu-icon" />
+                  <Icon
+                    size={19}
+                    className="sidebar-menu-icon"
+                  />
                   <span>{item.name}</span>
                 </button>
               );

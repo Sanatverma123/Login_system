@@ -2,7 +2,7 @@
 .edit-customer-layout {
   display: flex;
   min-height: 100vh;
-  background: var(--main-bg, #f8f6fc);
+  background: var(--main-bg, #f7f3fc);
 }
 
 .edit-customer-main {
@@ -50,12 +50,18 @@
 }
 
 .edit-customer-back:hover {
-  background: #f1e7ff;
+  background: linear-gradient(
+    110deg,
+    #4c1d95,
+    #7e22ce,
+    #9333ea
+  );
 }
 
 .edit-customer-card {
   width: 100%;
   max-width: 1050px;
+   margin: 0 auto;
   padding: 30px;
   background: var(--card-bg, #ffffff);
   border: 1px solid var(--border-color, #eee7f5);

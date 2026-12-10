@@ -8,6 +8,8 @@ import Toast from "./components/Toast";
 import AddCustomer from "./Pages/Customers/AddCustomer/AddCustomer";
 import EditCustomer from "./Pages/Customers/EditCustomer/EditCustomer";
 import NotFound from "./Pages/NotFound/NotFound";
+import AddProduct from "./Pages/Products/AddProduct";
+import AddSupplier from "./Pages/Suppliers/AddSupplier";
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
         <Route path="/theme-settings" element={<ThemeSettings />} />
         <Route path="/add-customer" element={<AddCustomer />} />
         <Route path="/edit-customer/:id" element={<EditCustomer />} />
+        <Route path="/products" element={<AddProduct />} />
+        <Route path="/suppliers" element={<AddSupplier />} />
       </Routes>
     </BrowserRouter>
   );

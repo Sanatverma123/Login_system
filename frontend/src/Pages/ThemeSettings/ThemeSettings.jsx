@@ -10,14 +10,13 @@ function ThemeSettings() {
   const [theme, setTheme] = useState("dark");
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("appTheme") || "dark";
+  document.documentElement.classList.toggle("dark", darkMode);
 
-    setTheme(savedTheme);
-    document.documentElement.classList.toggle(
-      "dark",
-      savedTheme === "dark"
-    );
-  }, []);
+  document.documentElement.setAttribute(
+    "data-theme",
+    darkMode ? "dark" : "light"
+  );
+}, [darkMode]);
 
   const changeTheme = (selectedTheme) => {
     setTheme(selectedTheme);

@@ -84,12 +84,12 @@ function EditCustomer() {
             onClick={() => navigate("/customers")}
           >
             <ArrowLeft size={18} />
-            Back to Customers
           </button>
 
           <h1>Edit Customer</h1>
           <p>Update customer information below.</p>
         </div>
+         
 
         <div className="edit-customer-card">
           <form onSubmit={handleSubmit}>
