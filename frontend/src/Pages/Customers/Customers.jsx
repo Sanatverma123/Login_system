@@ -15,6 +15,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../../components/Sidebar/Sidebar.jsx";
 import { showSuccess } from "../../components/Toast.jsx";
+import Navbar from "../../components/Navbar/Navbar.jsx";
 
 const initialCustomers = [
   {
@@ -172,9 +173,9 @@ function Customers() {
         mobileOpen={mobileOpen}
         onClose={() => setMobileOpen(false)}
       />
-
+     <Navbar/>
       {/* MAIN CONTENT */}
-      <main className="customers-main">
+      <main className="customers-main page-content">
 
         {/* HEADER */}
         <div className="customers-header">
@@ -241,19 +242,6 @@ function Customers() {
 
         {/* CUSTOMER TABLE */}
         <div className="customers-table-card">
-
-          <div className="customers-table-header">
-
-            <div>
-              <h2>Customer List</h2>
-              <p>Total {filteredCustomers.length} customers found</p>
-            </div>
-
-            <span className="customers-count-badge">
-              All Customers
-            </span>
-
-          </div>
 
           <div className="customers-table-scroll">
 

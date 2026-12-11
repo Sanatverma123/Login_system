@@ -85,6 +85,7 @@ function EditCustomer() {
           >
             <ArrowLeft size={18} />
           </button>
+           <div className="add-customer-header-divider"></div>
 
           <h1>Edit Customer</h1>
           <p>Update customer information below.</p>

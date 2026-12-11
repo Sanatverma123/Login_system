@@ -17,12 +17,12 @@ import {
 } from "lucide-react";
 
 import "./AddProduct.css";
-import Sidebar from "../../components/Sidebar/Sidebar";
+import Sidebar from "../../../components/Sidebar/Sidebar";
 
 function AddProduct() {
   const navigate = useNavigate();
   const editorRef = useRef(null);
-  
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [image, setImage] = useState("");
   const [imageName, setImageName] = useState("");
@@ -135,7 +135,7 @@ function AddProduct() {
     <div className="product-layout">
       {/* SIDEBAR */}
       <Sidebar
-        activeMenu="Dashboard"
+        activeMenu="Products"
         mobileOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
@@ -152,7 +152,7 @@ function AddProduct() {
           >
             <ChevronLeft size={23} />
           </button>
-
+          
           <h2>Add Product</h2>
         </div>
 
@@ -356,6 +356,7 @@ function AddProduct() {
           </section>
 
           {/* SAVE BUTTON */}
+
           <button type="submit" className="product-save-button">
             <Save size={18} />
             Save Product

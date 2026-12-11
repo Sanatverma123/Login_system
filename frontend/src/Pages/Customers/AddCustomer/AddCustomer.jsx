@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -56,7 +55,7 @@ export default function AddCustomer() {
 
     localStorage.setItem(
       "customers",
-      JSON.stringify([newCustomer, ...existingCustomers])
+      JSON.stringify([newCustomer, ...existingCustomers]),
     );
 
     showSuccess("Customer added successfully!");
@@ -65,7 +64,6 @@ export default function AddCustomer() {
 
   return (
     <div className="customers-page">
-
       {/* SIDEBAR */}
       <Sidebar
         activeMenu="Customers"
@@ -75,12 +73,17 @@ export default function AddCustomer() {
 
       {/* MAIN CONTENT */}
       <main className="customers-main add-customer-main">
-
         {/* HEADER */}
         <div className="add-customer-header">
+          <button
+            className="add-customer-back"
+            onClick={() => navigate("/customers")}
+          >
+            <ArrowLeft size={18} />
+          </button>
+          <div className="add-customer-header-divider"></div>
 
           <div className="add-customer-heading">
-
             <button
               className="customers-mobile-menu"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -93,31 +96,13 @@ export default function AddCustomer() {
               <h1>Add New Customer</h1>
               <p>Create and manage customer information</p>
             </div>
-
           </div>
-
-          <button
-            className="add-customer-back"
-            onClick={() => navigate("/customers")}
-          >
-            <ArrowLeft size={18} />
-            Back to Customers
-          </button>
-
         </div>
 
         {/* FORM CARD */}
-        <div className="add-customer-card">
-
-          <div className="add-customer-card-header">
-            <h2>Customer Information</h2>
-            <p>Enter the details of your new customer below.</p>
-          </div>
-
+        <div className="">
           <form onSubmit={handleSubmit}>
-
             <div className="add-customer-form-grid">
-
               {/* NAME */}
               <div className="add-customer-field">
                 <label>Customer Name *</label>
@@ -208,12 +193,10 @@ export default function AddCustomer() {
                   />
                 </div>
               </div>
-
             </div>
 
             {/* FORM ACTIONS */}
             <div className="add-customer-form-actions">
-
               <button
                 type="button"
                 className="add-customer-cancel"
@@ -222,18 +205,12 @@ export default function AddCustomer() {
                 Cancel
               </button>
 
-              <button
-                type="submit"
-                className=" add-customer-save"
-              >
+              <button type="submit" className=" add-customer-save">
                 <Save size={18} />
                 Save Customer
               </button>
-
             </div>
-
           </form>
-
         </div>
       </main>
     </div>

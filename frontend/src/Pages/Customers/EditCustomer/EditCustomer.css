@@ -1,72 +1,118 @@
 
+/* =================================
+   EDIT CUSTOMER LAYOUT
+================================= */
+
 .edit-customer-layout {
   display: flex;
   min-height: 100vh;
-  background: var(--main-bg, #f7f3fc);
+  background: var(--main-bg, #fcfbfc);
+  transition: 0.3s ease;
 }
 
 .edit-customer-main {
   flex: 1;
   min-width: 0;
-  padding: 32px;
+  min-height: 100vh;
+  padding: 30px 35px;
   margin-left: 260px;
   color: var(--text-primary, #21152f);
+  transition: 0.3s ease;
 }
 
+/* =================================
+   HEADER
+================================= */
+
 .edit-customer-header {
-  margin-bottom: 28px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 30px;
 }
 
 .edit-customer-header h1 {
-  margin: 22px 0 8px;
+  margin: 0;
   font-size: 28px;
-  font-weight: 750;
-  color: var(--text-primary, #21152f);
+  font-weight: 800;
+  color: var(--text-primary, #251044);
+  letter-spacing: -0.5px;
 }
 
 .edit-customer-header p {
-  margin: 0;
-  color: var(--text-secondary, #777080);
+  margin: 8px 0 0;
+  color: var(--text-secondary, #81758f);
   font-size: 14px;
 }
+
+/* =================================
+   BACK BUTTON
+================================= */
 
 .edit-customer-back {
   display: inline-flex;
+  justify-content: center;
   align-items: center;
   gap: 9px;
-  padding: 10px 15px;
-  border: 1px solid #d9c9ed;
+  padding: 12px 18px;
+  margin: 0;
+  flex-shrink: 0;
+
   background: linear-gradient(
     110deg,
     #4c1d95,
     #7e22ce,
     #9333ea
   );
-  color: #f5f1f9;
+
+  border: 1px solid #e5d9f5;
+  color: #ffffff;
+
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: 0.25s ease;
 }
 
 .edit-customer-back:hover {
-  background: linear-gradient(
-    110deg,
-    #4c1d95,
-    #7e22ce,
-    #9333ea
-  );
+  background: #7025c7;
+  border-color: #7025c7;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(117, 32, 190, 0.12);
 }
+
+/* =================================
+   HEADER DIVIDER
+================================= */
+
+.edit-customer-header-divider {
+  width: 2px;
+  height: 48px;
+  background: #d9c9ed;
+  flex-shrink: 0;
+}
+
+/* =================================
+   CUSTOMER CARD
+================================= */
 
 .edit-customer-card {
   width: 100%;
   max-width: 1050px;
-   margin: 0 auto;
+  margin: 0 auto;
   padding: 30px;
+
   background: var(--card-bg, #ffffff);
   border: 1px solid var(--border-color, #eee7f5);
   box-shadow: 0 8px 30px rgba(40, 15, 70, 0.05);
+
+  transition: 0.3s ease;
 }
+
+/* =================================
+   FORM GRID
+================================= */
 
 .edit-customer-form-grid {
   display: grid;
@@ -91,15 +137,21 @@
   font-weight: 650;
 }
 
+/* =================================
+   INPUT FIELDS
+================================= */
+
 .edit-customer-input-wrapper {
   display: flex;
   align-items: center;
   gap: 12px;
   min-height: 48px;
   padding: 0 14px;
+
   border: 1px solid var(--border-color, #e2d2f5);
-  background: var(--input-bg, #c2c2ef);
-  color: #d1aeef;
+  background: var(--input-bg, #ffffff);
+  color: #8b35d1;
+
   transition: 0.2s ease;
 }
 
@@ -146,13 +198,19 @@
   padding-top: 10px;
 }
 
+/* =================================
+   FORM ACTIONS
+================================= */
+
 .edit-customer-form-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
+
   margin-top: 30px;
   padding-top: 24px;
+
   border-top: 1px solid var(--border-color, #eee7f5);
 }
 
@@ -160,47 +218,43 @@
 .edit-customer-save {
   min-width: 155px;
   min-height: 48px;
-  padding: 12px 20px;
+  padding: 14px 22px;
+  margin: 0;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border: 1px solid #d9c9ed;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
+  flex-shrink: 0;
 
-.edit-customer-cancel {
-   background: linear-gradient(
+  background: linear-gradient(
     110deg,
     #4c1d95,
     #7e22ce,
     #9333ea
   );
 
-  color: #ecdef8;
-}
-
-.edit-customer-cancel:hover {
-  background: #f1e7ff;
-}
-
-.edit-customer-save {
-  border-color: transparent;
-  background: linear-gradient(100deg, #6500c9, #9500ed);
+  border: 1px solid #d9c9ed;
   color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
 }
 
+.edit-customer-cancel:hover,
 .edit-customer-save:hover {
-  background: linear-gradient(100deg, #5200a5, #7800c9);
-  box-shadow: 0 5px 15px rgba(101, 0, 201, 0.2);
+  background: #f4edfc;
+  border-color: #a855f7;
+  color: #7025c7;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(117, 32, 190, 0.12);
 }
 
-/* ================================
+/* =================================
    DARK THEME
-================================ */
+================================= */
 
 .dark .edit-customer-layout {
   background: #080516;
@@ -211,6 +265,8 @@
   color: #f3e8ff;
 }
 
+/* Header */
+
 .dark .edit-customer-header h1 {
   color: #f3e8ff;
 }
@@ -219,7 +275,30 @@
   color: #a99bbd;
 }
 
+.dark .edit-customer-header-divider {
+  background: rgba(168, 85, 247, 0.5);
+}
+
+/* Back Button */
+
+.dark .edit-customer-back {
+  border-color: rgba(168, 85, 247, 0.4);
+  background: linear-gradient(
+    110deg,
+    #4c1d95,
+    #7e22ce,
+    #9333ea
+  );
+  color: #ffffff;
+}
+
+.dark .edit-customer-back:hover {
+  background: #7025c7;
+  border-color: #a855f7;
+}
+
 /* Card */
+
 .dark .edit-customer-card {
   background: #100921;
   border-color: rgba(168, 85, 247, 0.22);
@@ -227,79 +306,135 @@
 }
 
 /* Labels */
+
 .dark .edit-customer-field label {
   color: #e9d5ff;
 }
+/* =================================
+   INPUT FIELDS
+================================= */
 
-/* Input Fields */
+.edit-customer-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+
+  background: #f5edff;
+  border: 1px solid #d7b9fa;
+
+  transition: 0.25s ease;
+  box-sizing: border-box;
+}
+
+.edit-customer-input-wrapper:focus-within {
+  border-color: #922ee8;
+  background: #f0e3fb;
+  box-shadow: 0 0 0 3px rgba(146, 46, 232, 0.10);
+}
+
+.edit-customer-input-wrapper svg {
+  flex-shrink: 0;
+  color: #8b43c9;
+}
+
+.edit-customer-input-wrapper input,
+.edit-customer-input-wrapper select,
+.edit-customer-input-wrapper textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #281344;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.edit-customer-input-wrapper input::placeholder,
+.edit-customer-input-wrapper textarea::placeholder {
+  color: #a49aaf;
+}
+
+.edit-customer-input-wrapper select {
+  cursor: pointer;
+}
+
+/* Textarea */
+
+.edit-customer-input-wrapper.textarea-wrapper {
+  align-items: flex-start;
+  padding-top: 12px;
+}
+
+.edit-customer-input-wrapper textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+/* =================================
+   DARK MODE INPUTS
+================================= */
+
 .dark .edit-customer-input-wrapper {
-  background: #080516;
-  border-color: rgba(168, 85, 247, 0.28);
-  color: #c084fc;
+  background: #10091d;
+  border-color: #493064;
 }
 
 .dark .edit-customer-input-wrapper:focus-within {
   border-color: #a855f7;
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+  background: #10091d;
 }
 
 .dark .edit-customer-input-wrapper input,
 .dark .edit-customer-input-wrapper select,
 .dark .edit-customer-input-wrapper textarea {
-  color: #f3e8ff;
+  color: #f3eaff;
   background: transparent;
 }
 
 .dark .edit-customer-input-wrapper input::placeholder,
 .dark .edit-customer-input-wrapper textarea::placeholder {
-  color: #82748f;
+  color: #82758f;
 }
 
-/* Select Options */
+.dark .edit-customer-input-wrapper svg {
+  color: #c084fc;
+}
+
 .dark .edit-customer-input-wrapper select option {
-  background: #100921;
-  color: #f3e8ff;
+  background: #160d27;
+  color: #f3eaff;
 }
 
-/* Back Button */
-.dark .edit-customer-back {
-  border-color: rgba(168, 85, 247, 0.4);
-  background: linear-gradient(110deg, #4c1d95, #7e22ce, #9333ea);
-  color: #ffffff;
-}
+/* Buttons */
 
-.dark .edit-customer-back:hover {
-  background: linear-gradient(110deg, #5b21b6, #9333ea);
-}
-
-/* Form Actions */
-.dark .edit-customer-form-actions {
-  border-color: rgba(168, 85, 247, 0.2);
-}
-
-/* Cancel Button */
-.dark .edit-customer-cancel {
-  border-color: rgba(168, 85, 247, 0.4);
-  background: linear-gradient(110deg, #4c1d95, #7e22ce, #9333ea);
-  color: #ffffff;
-}
-
-.dark .edit-customer-cancel:hover {
-  background: #6b21a8;
-}
-
-/* Save Button */
+.dark .edit-customer-cancel,
 .dark .edit-customer-save {
-  background: linear-gradient(100deg, #6500c9, #9500ed);
+  border-color: rgba(168, 85, 247, 0.4);
+  background: linear-gradient(
+    110deg,
+    #4c1d95,
+    #7e22ce,
+    #9333ea
+  );
   color: #ffffff;
 }
 
+.dark .edit-customer-cancel:hover,
 .dark .edit-customer-save:hover {
-  background: linear-gradient(100deg, #5200a5, #7800c9);
+  background: #f4edfc;
+  color: #7025c7;
+  border-color: #a855f7;
 }
 
+/* =================================
+   RESPONSIVE
+================================= */
 
-/* Responsive */
 @media (max-width: 900px) {
   .edit-customer-main {
     margin-left: 0;
@@ -312,13 +447,38 @@
     padding: 20px 14px;
   }
 
-  .edit-customer-header h1 {
-    font-size: 23px;
+  /* Header */
+
+  .edit-customer-header {
+    gap: 12px;
   }
+
+  .edit-customer-header h1 {
+    font-size: 22px;
+  }
+
+  .edit-customer-header p {
+    font-size: 12px;
+  }
+
+  .edit-customer-header-divider {
+    height: 42px;
+  }
+
+  /* Back Button */
+
+  .edit-customer-back {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  /* Card */
 
   .edit-customer-card {
     padding: 20px 15px;
   }
+
+  /* Form Grid */
 
   .edit-customer-form-grid {
     grid-template-columns: 1fr;
@@ -329,8 +489,11 @@
     grid-column: auto;
   }
 
+  /* Form Buttons */
+
   .edit-customer-form-actions {
-    flex-direction: column-reverse;
+    flex-direction: column;
+    align-items: stretch;
     gap: 12px;
   }
 

@@ -10,6 +10,7 @@ import {
   ShoppingCart,
 } from "lucide-react";
 
+import Navbar from "../../components/Navbar/Navbar";
 import Sidebar from "../../components/Sidebar/Sidebar";
 
 const stats = [
@@ -51,9 +52,10 @@ function Dashboard() {
         mobileOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
+       <Navbar />
 
       {/* MAIN CONTENT */}
-      <main className="dashboard-main">
+      <main className="dashboard-main page-content">
 
         {/* HEADER */}
         <header className="dashboard-header">

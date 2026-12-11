@@ -102,23 +102,6 @@ function Sidebar({
         {/* NAVIGATION */}
         <nav className="sidebar-navigation">
 
-          {/* THEME TOGGLE */}
-          <button
-            className="sidebar-theme-toggle"
-            onClick={toggleTheme}
-            title={
-              darkMode
-                ? "Switch to Light Mode"
-                : "Switch to Dark Mode"
-            }
-          >
-            {darkMode ? <Sun size={19} /> : <Moon size={19} />}
-
-            <span>
-              {darkMode ? "Light Mode" : "Dark Mode"}
-            </span>
-          </button>
-
           {/* MENU ITEMS */}
           <div className="sidebar-menu-list">
             {menuItems.map((item) => {

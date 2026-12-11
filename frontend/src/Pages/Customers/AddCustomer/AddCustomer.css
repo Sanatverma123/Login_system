@@ -2,11 +2,10 @@
 /* =================================
    ADD CUSTOMER PAGE
 ================================= */
-
 .add-customer-main {
   min-height: 100vh;
   padding: 30px 35px;
-  background: #f5f1fe;
+  background: #fcfbfc;
   transition: 0.3s ease;
 }
 
@@ -14,11 +13,50 @@
 
 .add-customer-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
+  gap: 22px;
   margin-bottom: 30px;
-  gap: 20px;
 }
+
+.add-customer-back {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    110deg,
+    #4c1d95,
+    #7e22ce,
+    #9333ea
+  );
+
+  border: 1px solid #e5d9f5;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.add-customer-back:hover {
+  background: #7025c7;
+  color: white;
+  border-color: #7025c7;
+}
+
+/* Vertical Line */
+
+.add-customer-header-divider {
+  width: 2px;
+  height: 48px;
+  background: #d9c9ed;
+  flex-shrink: 0;
+}
+
+/* Header Text */
 
 .add-customer-header h1 {
   font-size: 28px;
@@ -31,59 +69,8 @@
 .add-customer-header p {
   color: #81758f;
   font-size: 14px;
-  margin-top: 8px;
+  margin: 8px 0 0;
 }
-
-.add-customer-back {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 12px 18px;
- background: linear-gradient(
-    110deg,
-    #4c1d95,
-    #7e22ce,
-    #9333ea
-  );
-  border: 1px solid #e5d9f5;
-  color: #ece9f0;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.25s ease;
-}
-
-.add-customer-back:hover {
-  background: #7025c7;
-  color: white;
-  border-color: #7025c7;
-}
-
-/* Main Card */
-
-.add-customer-card {
-  width: 100%;
-  max-width: 1100px;
-  padding: 32px;
-  background: rgb(253, 252, 255);
-  border: 1px solid #e0ccf8;
-  box-shadow: 0 10px 35px rgba(83, 30, 144, 0.07);
-}
-
-/* Card Heading */
-
-.add-customer-card h2 {
-  color: #281344;
-  font-size: 21px;
-  font-weight: 750;
-  margin: 0 0 8px;
-}
-
-.add-customer-description {
-  color: #8b8197;
-  font-size: 13px;
-  margin-bottom: 28px;
-}
-
 /* Form Layout */
 
 .add-customer-form-grid {
@@ -171,15 +158,12 @@
 }
 
 /* Form Action Buttons */
-
 .add-customer-form-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
-  gap: 30px;
-  margin-top: 25px;
-  padding-top: 24px;
-  border-top: 1px solid #f0e3fc;
+  gap: 12px;
+  margin-top: 64px;
 }
 
 .add-customer-form-actions .add-customer-cancel,
@@ -188,6 +172,7 @@
   min-height: 48px;
   padding: 14px 22px;
   margin: 0;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -209,7 +194,6 @@
   cursor: pointer;
   transition: 0.25s ease;
 }
-
 .add-customer-form-actions .add-customer-cancel:hover,
 .add-customer-form-actions .add-customer-save:hover {
   background: #f4edfc;
