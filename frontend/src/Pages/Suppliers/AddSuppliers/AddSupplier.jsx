@@ -1,4 +1,3 @@
-
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -36,16 +35,6 @@ function AddSupplier() {
   const shipEditorRef = useRef(null);
   const billEditorRef = useRef(null);
 
-  const defaultAddress = `
-    <strong>NEERAVI AQUA &amp; FIRE SOLUTIONS</strong><br/>
-    210 A, Ground Floor Lilram Market, Masjid Moth<br/>
-    South Ex Part-2, New Delhi-110049<br/>
-    UDYAM : UDYAM-DL-08-0026469 (Micro)<br/>
-    GSTIN/UIN : 07ATBPL3096K1ZY<br/>
-    State Name: Delhi, Code: 07<br/>
-    Email: <u>slodha@neeravi.com</u>
-  `;
-
   // PARTY NAME HANDLERS
   const addPartyName = () => {
     setPartyNames((prev) => [...prev, ""]);
@@ -57,7 +46,7 @@ function AddSupplier() {
 
   const updatePartyName = (index, value) => {
     setPartyNames((prev) =>
-      prev.map((item, i) => (i === index ? value : item))
+      prev.map((item, i) => (i === index ? value : item)),
     );
   };
 
@@ -72,7 +61,7 @@ function AddSupplier() {
 
   const updatePhoneNumber = (index, value) => {
     setPhoneNumbers((prev) =>
-      prev.map((item, i) => (i === index ? value : item))
+      prev.map((item, i) => (i === index ? value : item)),
     );
   };
 
@@ -98,47 +87,44 @@ function AddSupplier() {
     }
   };
 
-// SAVE SUPPLIER
-const handleSubmit = (e) => {
-  e.preventDefault();
+  // SAVE SUPPLIER
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-  const validNames = partyNames
-    .map((name) => name.trim())
-    .filter(Boolean);
+    const validNames = partyNames.map((name) => name.trim()).filter(Boolean);
 
-  const validPhones = phoneNumbers
-    .map((phone) => phone.trim())
-    .filter(Boolean);
+    const validPhones = phoneNumbers
+      .map((phone) => phone.trim())
+      .filter(Boolean);
 
-  if (validNames.length === 0) {
-    showError("Please enter at least one party name!");
-    return;
-  }
+    if (validNames.length === 0) {
+      showError("Please enter at least one party name!");
+      return;
+    }
 
-  const newSupplier = {
-    id: Date.now(),
-    partyNames: validNames,
-    phoneNumbers: validPhones,
-    gstNumber: gstNumber.trim(),
-    shipToAddress: shipEditorRef.current?.innerHTML || "",
-    billFrom: billEditorRef.current?.innerHTML || "",
-    createdAt: new Date().toISOString(),
+    const newSupplier = {
+      id: Date.now(),
+      partyNames: validNames,
+      phoneNumbers: validPhones,
+      gstNumber: gstNumber.trim(),
+      shipToAddress: shipEditorRef.current?.innerHTML || "",
+      billFrom: billEditorRef.current?.innerHTML || "",
+      createdAt: new Date().toISOString(),
+    };
+
+    const existingSuppliers = JSON.parse(
+      localStorage.getItem("suppliers") || "[]",
+    );
+
+    localStorage.setItem(
+      "suppliers",
+      JSON.stringify([...existingSuppliers, newSupplier]),
+    );
+
+    showSuccess("Supplier added successfully!");
+
+    navigate("/suppliers");
   };
-
-  const existingSuppliers = JSON.parse(
-    localStorage.getItem("suppliers") || "[]"
-  );
-
-  localStorage.setItem(
-    "suppliers",
-    JSON.stringify([...existingSuppliers, newSupplier])
-  );
-
-  showSuccess("Supplier added successfully!");
-
-  navigate("/suppliers");
-};
-
 
   // EDITOR TOOLBAR
   const EditorToolbar = ({ editorRef }) => (
@@ -146,9 +132,7 @@ const handleSubmit = (e) => {
       <select
         aria-label="Text style"
         defaultValue="P"
-        onChange={(e) =>
-          handleFormat(editorRef, "formatBlock", e.target.value)
-        }
+        onChange={(e) => handleFormat(editorRef, "formatBlock", e.target.value)}
       >
         <option value="P">Normal</option>
         <option value="H1">Heading 1</option>
@@ -156,47 +140,91 @@ const handleSubmit = (e) => {
         <option value="H3">Heading 3</option>
       </select>
 
-      <button type="button" title="Bold" onClick={() => handleFormat(editorRef, "bold")}>
+      <button
+        type="button"
+        title="Bold"
+        onClick={() => handleFormat(editorRef, "bold")}
+      >
         <Bold size={15} />
       </button>
 
-      <button type="button" title="Italic" onClick={() => handleFormat(editorRef, "italic")}>
+      <button
+        type="button"
+        title="Italic"
+        onClick={() => handleFormat(editorRef, "italic")}
+      >
         <Italic size={15} />
       </button>
 
-      <button type="button" title="Underline" onClick={() => handleFormat(editorRef, "underline")}>
+      <button
+        type="button"
+        title="Underline"
+        onClick={() => handleFormat(editorRef, "underline")}
+      >
         <Underline size={15} />
       </button>
 
-      <button type="button" title="Strikethrough" onClick={() => handleFormat(editorRef, "strikeThrough")}>
+      <button
+        type="button"
+        title="Strikethrough"
+        onClick={() => handleFormat(editorRef, "strikeThrough")}
+      >
         <Strikethrough size={15} />
       </button>
 
-      <button type="button" title="Bullet List" onClick={() => handleFormat(editorRef, "insertUnorderedList")}>
+      <button
+        type="button"
+        title="Bullet List"
+        onClick={() => handleFormat(editorRef, "insertUnorderedList")}
+      >
         <List size={16} />
       </button>
 
-      <button type="button" title="Numbered List" onClick={() => handleFormat(editorRef, "insertOrderedList")}>
+      <button
+        type="button"
+        title="Numbered List"
+        onClick={() => handleFormat(editorRef, "insertOrderedList")}
+      >
         <ListOrdered size={16} />
       </button>
 
-      <button type="button" title="Align Left" onClick={() => handleFormat(editorRef, "justifyLeft")}>
+      <button
+        type="button"
+        title="Align Left"
+        onClick={() => handleFormat(editorRef, "justifyLeft")}
+      >
         <AlignLeft size={15} />
       </button>
 
-      <button type="button" title="Align Center" onClick={() => handleFormat(editorRef, "justifyCenter")}>
+      <button
+        type="button"
+        title="Align Center"
+        onClick={() => handleFormat(editorRef, "justifyCenter")}
+      >
         <AlignCenter size={15} />
       </button>
 
-      <button type="button" title="Align Right" onClick={() => handleFormat(editorRef, "justifyRight")}>
+      <button
+        type="button"
+        title="Align Right"
+        onClick={() => handleFormat(editorRef, "justifyRight")}
+      >
         <AlignRight size={15} />
       </button>
 
-      <button type="button" title="Insert Link" onClick={() => handleLink(editorRef)}>
+      <button
+        type="button"
+        title="Insert Link"
+        onClick={() => handleLink(editorRef)}
+      >
         <Link size={15} />
       </button>
 
-      <button type="button" title="Insert Image" onClick={() => handleEditorImage(editorRef)}>
+      <button
+        type="button"
+        title="Insert Image"
+        onClick={() => handleEditorImage(editorRef)}
+      >
         <Image size={15} />
       </button>
     </div>
@@ -256,9 +284,7 @@ const handleSubmit = (e) => {
                   <input
                     type="text"
                     value={name}
-                    onChange={(e) =>
-                      updatePartyName(index, e.target.value)
-                    }
+                    onChange={(e) => updatePartyName(index, e.target.value)}
                     placeholder={`Enter name ${index + 1}`}
                   />
 
@@ -297,9 +323,7 @@ const handleSubmit = (e) => {
                   <input
                     type="tel"
                     value={phone}
-                    onChange={(e) =>
-                      updatePhoneNumber(index, e.target.value)
-                    }
+                    onChange={(e) => updatePhoneNumber(index, e.target.value)}
                     placeholder={`Enter phone number ${index + 1}`}
                   />
 
@@ -345,7 +369,7 @@ const handleSubmit = (e) => {
                 role="textbox"
                 aria-label="Ship To Address"
                 aria-multiline="true"
-                dangerouslySetInnerHTML={{ __html: defaultAddress }}
+                data-placeholder="Enter ship to address"
               />
             </div>
           </section>

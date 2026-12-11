@@ -52,7 +52,7 @@ function Sidebar({
 
   return (
     <>
-      {mobileOpen && (
+      {mobileOpen && ( 
         <div className="sidebar-overlay" onClick={onClose} />
       )}
 
