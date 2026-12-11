@@ -1,5 +1,4 @@
 
-import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { showSuccess } from "../Toast";
 
@@ -42,29 +41,7 @@ function Sidebar({
 }) {
   const navigate = useNavigate();
 
-  // THEME STATE
-  const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem("appTheme") !== "light"
-  );
-
-  // APPLY THEME
-  useEffect(() => {
-    const theme = darkMode ? "dark" : "light";
-
-    // Set theme attribute for all pages
-    document.documentElement.setAttribute("data-theme", theme);
-
-    // Maintain dark class for existing CSS
-    document.documentElement.classList.toggle("dark", darkMode);
-
-    // Save selected theme
-    localStorage.setItem("appTheme", theme);
-  }, [darkMode]);
-
-  // TOGGLE THEME
-  const toggleTheme = () => {
-    setDarkMode((prev) => !prev);
-  };
+  
 
   // LOGOUT
   const handleLogout = () => {

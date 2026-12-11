@@ -20,7 +20,8 @@ import {
   Menu,
 } from "lucide-react";
 
-import Sidebar from "../../components/Sidebar/Sidebar";
+import { showSuccess } from "../../../components/Toast.jsx";
+import Sidebar from "../../../components/Sidebar/Sidebar";
 import "./AddSupplier.css";
 
 function AddSupplier() {
@@ -97,45 +98,47 @@ function AddSupplier() {
     }
   };
 
-  // SAVE SUPPLIER
-  const handleSubmit = (e) => {
-    e.preventDefault();
+// SAVE SUPPLIER
+const handleSubmit = (e) => {
+  e.preventDefault();
 
-    const validNames = partyNames
-      .map((name) => name.trim())
-      .filter(Boolean);
+  const validNames = partyNames
+    .map((name) => name.trim())
+    .filter(Boolean);
 
-    const validPhones = phoneNumbers
-      .map((phone) => phone.trim())
-      .filter(Boolean);
+  const validPhones = phoneNumbers
+    .map((phone) => phone.trim())
+    .filter(Boolean);
 
-    if (validNames.length === 0) {
-      alert("Please enter at least one party name.");
-      return;
-    }
+  if (validNames.length === 0) {
+    showError("Please enter at least one party name!");
+    return;
+  }
 
-    const newSupplier = {
-      id: Date.now(),
-      partyNames: validNames,
-      phoneNumbers: validPhones,
-      gstNumber: gstNumber.trim(),
-      shipToAddress: shipEditorRef.current?.innerHTML || "",
-      billFrom: billEditorRef.current?.innerHTML || "",
-      createdAt: new Date().toISOString(),
-    };
-
-    const existingSuppliers = JSON.parse(
-      localStorage.getItem("suppliers") || "[]"
-    );
-
-    localStorage.setItem(
-      "suppliers",
-      JSON.stringify([...existingSuppliers, newSupplier])
-    );
-
-    alert("Supplier added successfully!");
-    navigate("/suppliers");
+  const newSupplier = {
+    id: Date.now(),
+    partyNames: validNames,
+    phoneNumbers: validPhones,
+    gstNumber: gstNumber.trim(),
+    shipToAddress: shipEditorRef.current?.innerHTML || "",
+    billFrom: billEditorRef.current?.innerHTML || "",
+    createdAt: new Date().toISOString(),
   };
+
+  const existingSuppliers = JSON.parse(
+    localStorage.getItem("suppliers") || "[]"
+  );
+
+  localStorage.setItem(
+    "suppliers",
+    JSON.stringify([...existingSuppliers, newSupplier])
+  );
+
+  showSuccess("Supplier added successfully!");
+
+  navigate("/suppliers");
+};
+
 
   // EDITOR TOOLBAR
   const EditorToolbar = ({ editorRef }) => (

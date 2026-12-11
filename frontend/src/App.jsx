@@ -1,4 +1,6 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ThemeProvider } from "./Pages/context/ThemeContext";
 
 import Customers from "./Pages/Customers/Customers";
 import Login from "./Pages/Login/Login";
@@ -11,32 +13,38 @@ import NotFound from "./Pages/NotFound/NotFound";
 import Products from "./Pages/Products/Products";
 import AddProduct from "./Pages/Products/AddProduct/AddProduct";
 import EditProduct from "./Pages/Products/EditProducts/EditProduct";
-import AddSupplier from "./Pages/Suppliers/AddSupplier";
+import Suppliers from "./Pages/Suppliers/Suppliers";
+import AddSupplier from "./Pages/Suppliers/AddSuppliers/AddSupplier";
+import EditSupplier from "./Pages/Suppliers/EditSupplier/EditSupplier";
 
 function App() {
   return (
-    <BrowserRouter basename="/Login_system">
-    <Toast />
-      <Routes>
-         
-        <Route path="/" element={<Login />} />
-        <Route path="/login" element={<Login />} />
+    <ThemeProvider>
+      <BrowserRouter basename="/Login_system">
+        <Toast />
 
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/dashboard" element={<Dashboard />} />
 
-        <Route path="*" element={<NotFound />} />
-        <Route path="/customers" element={<Customers />} />
-        <Route path="/theme-settings" element={<ThemeSettings />} />
-        <Route path="/add-customer" element={<AddCustomer />} />
-        <Route path="/edit-customer/:id" element={<EditCustomer />} />
+          <Route path="/customers" element={<Customers />} />
+          <Route path="/theme-settings" element={<ThemeSettings />} />
+          <Route path="/add-customer" element={<AddCustomer />} />
+          <Route path="/edit-customer/:id" element={<EditCustomer />} />
 
-        <Route path="/products" element={<Products />} />
-        <Route path="/add-product" element={<AddProduct />} />
-        <Route path="/edit-product/:id" element={<EditProduct />} />
-        
-        <Route path="/suppliers" element={<AddSupplier />} />
-      </Routes>
-    </BrowserRouter>
+          <Route path="/products" element={<Products />} />
+          <Route path="/add-product" element={<AddProduct />} />
+          <Route path="/edit-product/:id" element={<EditProduct />} />
+
+          <Route path="/suppliers" element={<Suppliers />} />
+          <Route path="/add-supplier" element={<AddSupplier />} />
+          <Route path="/edit-supplier/:id" element={<EditSupplier />} />
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
 
