@@ -6,7 +6,7 @@
 .edit-customer-layout {
   display: flex;
   min-height: 100vh;
-  background: var(--main-bg, #fcfbfc);
+  background: var(--main-bg, #faf4fc);
   transition: 0.3s ease;
 }
 
@@ -93,22 +93,6 @@
   flex-shrink: 0;
 }
 
-/* =================================
-   CUSTOMER CARD
-================================= */
-
-.edit-customer-card {
-  width: 100%;
-  max-width: 1050px;
-  margin: 0 auto;
-  padding: 30px;
-
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #eee7f5);
-  box-shadow: 0 8px 30px rgba(40, 15, 70, 0.05);
-
-  transition: 0.3s ease;
-}
 
 /* =================================
    FORM GRID
@@ -167,7 +151,7 @@
   min-width: 0;
   border: none;
   outline: none;
-  background: transparent;
+  background: #ffffff;
   color: var(--text-primary, #30243e);
   font-size: 14px;
   font-family: inherit;
@@ -322,7 +306,7 @@
   min-height: 48px;
   padding: 0 14px;
 
-  background: #f5edff;
+  background: #f8f6fb;
   border: 1px solid #d7b9fa;
 
   transition: 0.25s ease;
@@ -330,8 +314,8 @@
 }
 
 .edit-customer-input-wrapper:focus-within {
-  border-color: #922ee8;
-  background: #f0e3fb;
+  border-color: #942dee;
+  background: #f8f4fa;
   box-shadow: 0 0 0 3px rgba(146, 46, 232, 0.10);
 }
 
@@ -348,7 +332,7 @@
   padding: 13px 0;
   border: none;
   outline: none;
-  background: transparent;
+  background: #ffffff;
   color: #281344;
   font-size: 14px;
   font-family: inherit;

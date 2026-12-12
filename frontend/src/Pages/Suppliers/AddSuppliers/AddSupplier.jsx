@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  ChevronLeft,
+  ArrowLeft,
   Plus,
   X,
   Bold,
@@ -256,7 +256,7 @@ function AddSupplier() {
             onClick={() => navigate(-1)}
             title="Go Back"
           >
-            <ChevronLeft size={22} />
+            <ArrowLeft size={22} />
           </button>
 
           <h2>Add Supplier</h2>

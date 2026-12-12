@@ -16,6 +16,9 @@ import EditProduct from "./Pages/Products/EditProducts/EditProduct";
 import Suppliers from "./Pages/Suppliers/Suppliers";
 import AddSupplier from "./Pages/Suppliers/AddSuppliers/AddSupplier";
 import EditSupplier from "./Pages/Suppliers/EditSupplier/EditSupplier";
+import Tasks from "./Pages/Tasks/Tasks";
+import AddTask from "./Pages/Tasks/AddTask.jsx/AddTask";
+import EditTask from "./Pages/Tasks/EditTask/EditTask";
 
 function App() {
   return (
@@ -40,6 +43,10 @@ function App() {
           <Route path="/suppliers" element={<Suppliers />} />
           <Route path="/add-supplier" element={<AddSupplier />} />
           <Route path="/edit-supplier/:id" element={<EditSupplier />} />
+
+          <Route path="/tasks" element={<Tasks />} />
+          <Route path="/add-task" element={<AddTask />} />
+          <Route path="/edit-task/:id" element={<EditTask />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,0 +1,349 @@
+
+/* =================================
+   TASK THEME VARIABLES
+================================= */
+
+:root,
+:root[data-theme="light"] {
+  --task-bg: #f7f5fc;
+  --task-card: #ffffff;
+  --task-input: #ffffff;
+  --task-toolbar: #f0e9fa;
+
+  --task-text: #2e145c;
+  --task-label: #49336b;
+  --task-muted: #887a9e;
+
+  --task-border: #e2d6f1;
+  --task-border-focus: #8500d8;
+
+  --task-primary: #6500c9;
+  --task-primary-hover: #42008a;
+  --task-primary-light: #eee4fa;
+
+  --task-shadow: 0 5px 15px rgba(60, 20, 100, 0.08);
+}
+
+:root[data-theme="dark"] {
+  --task-bg: #080516;
+  --task-card: #100b20;
+  --task-input: #17102b;
+  --task-toolbar: #1a1230;
+
+  --task-text: #ffffff;
+  --task-label: #e4d5ff;
+  --task-muted: #a99abc;
+
+  --task-border: rgba(168, 85, 247, 0.22);
+  --task-border-focus: #a855f7;
+
+  --task-primary: #8500d8;
+  --task-primary-hover: #a855f7;
+  --task-primary-light: #291743;
+
+  --task-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* =================================
+   MAIN LAYOUT
+================================= */
+
+.task-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--task-bg);
+  color: var(--task-text);
+  overflow-x: hidden;
+  transition: 0.25s ease;
+}
+
+.task-main {
+  flex: 1;
+  min-width: 0;
+  width: calc(100% - 260px);
+  margin-left: 260px;
+  min-height: 100vh;
+  padding: 28px 30px;
+  box-sizing: border-box;
+  background: var(--task-bg);
+  color: var(--task-text);
+  transition: 0.25s ease;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.task-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.task-heading h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--task-text);
+  padding-left: 13px;
+  position: relative;
+  margin: 0;
+}
+
+.task-heading h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  height: 25px;
+  width: 4px;
+  background: var(--task-primary);
+}
+
+/* =================================
+   BACK AND MOBILE BUTTON
+================================= */
+
+.task-back-button {
+  width: 38px !important;
+  height: 38px !important;
+
+  background: linear-gradient(
+    110deg,
+    #4c1d95,
+    #7e22ce,
+    #9333ea
+  ) !important;
+
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  flex-shrink: 0;
+}
+/* =================================
+   FORM GRID
+================================= */
+
+.task-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.task-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.task-form-field label {
+  color: var(--task-label);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =================================
+   INPUTS AND SELECTS
+================================= */
+
+.task-form-field input,
+.task-form-field select,
+.task-form-field textarea {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--task-border);
+  border-radius: 0;
+
+  outline: none;
+  background: var(--task-input);
+  color: var(--task-text);
+
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.task-form-field select {
+  cursor: pointer;
+}
+
+.task-form-field input:focus,
+.task-form-field select:focus,
+.task-form-field textarea:focus {
+  border-color: var(--task-border-focus);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.12);
+}
+
+.task-form-field select option {
+  background: var(--task-card);
+  color: var(--task-text);
+}
+
+/* =================================
+   STATUS AND TYPE
+================================= */
+
+.task-form-small {
+  width: 32.5%;
+  margin-bottom: 22px;
+}
+
+/* =================================
+   NOTE
+================================= */
+
+.task-form-note {
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.task-form-field textarea {
+  height: 107px;
+  padding: 10px;
+  resize: vertical;
+  background: var(--task-card);
+  color: var(--task-text);
+  line-height: 1.5;
+}
+
+.task-form-field textarea::placeholder {
+  color: var(--task-muted);
+}
+
+/* =================================
+   TYPE
+================================= */
+
+.task-form-type {
+  margin-bottom: 18px;
+}
+
+/* =================================
+   SUBMIT BUTTON
+================================= */
+
+.task-submit-button {
+  min-height: 38px;
+  padding: 0 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  border: none;
+  border-radius: 0;
+
+  background: linear-gradient(
+    110deg,
+    var(--task-primary),
+    #9500e8
+  );
+
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  box-shadow: var(--task-shadow);
+  transition: 0.2s ease;
+}
+
+.task-submit-button:hover {
+  background: var(--task-primary-hover);
+  transform: translateY(-1px);
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 900px) {
+  .task-main {
+    padding: 20px 16px;
+  }
+
+  .task-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .task-form-small {
+    width: 49%;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 768px) {
+  .task-main {
+    width: 100%;
+    margin-left: 0;
+    padding: 16px 12px 25px;
+  }
+
+  .task-mobile-menu {
+    display: flex;
+  }
+
+  .task-back-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .task-heading h2 {
+    font-size: 18px;
+  }
+
+  .task-form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .task-form-small {
+    width: 100%;
+    margin-bottom: 18px;
+  }
+
+  .task-form-field label {
+    font-size: 13px;
+  }
+
+  .task-form-note {
+    margin-bottom: 18px;
+  }
+
+  .task-submit-button {
+    width: 100%;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 420px) {
+  .task-main {
+    padding: 14px 10px;
+  }
+
+  .task-form-grid {
+    gap: 14px;
+  }
+
+  .task-form-field textarea {
+    height: 95px;
+  }
+}

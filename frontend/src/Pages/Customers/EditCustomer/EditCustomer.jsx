@@ -92,7 +92,7 @@ function EditCustomer() {
         </div>
          
 
-        <div className="edit-customer-card">
+        <div >
           <form onSubmit={handleSubmit}>
             <div className="edit-customer-form-grid">
               <div className="edit-customer-field">
@@ -175,13 +175,6 @@ function EditCustomer() {
             </div>
 
             <div className="edit-customer-form-actions">
-              <button
-                type="button"
-                className="edit-customer-cancel"
-                onClick={() => navigate("/customers")}
-              >
-                Cancel
-              </button>
 
               <button type="submit" className="edit-customer-save">
                 <Save size={18} />

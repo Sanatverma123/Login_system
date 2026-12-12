@@ -197,13 +197,6 @@ export default function AddCustomer() {
 
             {/* FORM ACTIONS */}
             <div className="add-customer-form-actions">
-              <button
-                type="button"
-                className="add-customer-cancel"
-                onClick={() => navigate("/customers")}
-              >
-                Cancel
-              </button>
 
               <button type="submit" className=" add-customer-save">
                 <Save size={18} />

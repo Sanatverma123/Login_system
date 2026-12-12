@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import {
-  ChevronLeft,
+  ArrowLeft,
   Plus,
   X,
   Bold,
@@ -278,7 +278,7 @@ useEffect(() => {
             onClick={() => navigate(-1)}
             title="Go Back"
           >
-            <ChevronLeft size={22} />
+            <ArrowLeft size={22} />
           </button>
 
           <h2>Edit Supplier</h2>

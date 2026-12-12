@@ -1,0 +1,205 @@
+
+/* =================================
+   EDIT TASK PAGE
+================================= */
+
+.task-layout {
+  min-height: 100vh;
+  background: var(--supplier-bg, #0B0718);
+  color: var(--supplier-text, #ffffff);
+}
+
+.task-main {
+  min-height: 100vh;
+  margin-left: 250px;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.task-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.task-heading h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--supplier-text, #ffffff);
+}
+
+.task-back-button,
+.task-mobile-menu {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--supplier-border, #49336b);
+  background: var(--supplier-card, #160d28);
+  color: var(--supplier-text, #ffffff);
+  cursor: pointer;
+}
+
+.task-mobile-menu {
+  display: none;
+}
+
+/* FORM GRID */
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+/* FIELDS */
+
+.task-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.task-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--supplier-label, #d7c6f5);
+}
+
+.task-field input,
+.task-field select,
+.task-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--supplier-border, #49336b);
+  outline: none;
+  background: var(--supplier-input, #160d28);
+  color: var(--supplier-text, #ffffff);
+  font-size: 14px;
+  font-family: inherit;
+  border-radius: 0;
+  transition: border-color 0.2s ease;
+}
+
+.task-field input:focus,
+.task-field select:focus,
+.task-field textarea:focus {
+  border-color: #9333ea;
+}
+
+.task-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.task-field select {
+  cursor: pointer;
+}
+
+.task-small-field {
+  max-width: 420px;
+}
+
+.task-note-field {
+  max-width: 100%;
+}
+
+.task-type-field {
+  margin-top: 5px;
+}
+
+/* SUBMIT BUTTON */
+
+.task-submit-button {
+  min-height: 46px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 0;
+  background: linear-gradient(
+    135deg,
+    #6500c9,
+    #a000ff
+  );
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.task-submit-button:hover {
+  background: linear-gradient(
+    135deg,
+    #7b16e8,
+    #b52aff
+  );
+}
+
+.task-submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1024px) {
+  .task-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .task-main {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .task-mobile-menu {
+    display: flex;
+  }
+
+  .task-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .task-small-field {
+    max-width: 100%;
+  }
+
+  .task-heading h2 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-main {
+    padding: 15px;
+  }
+
+  .task-heading {
+    gap: 9px;
+    margin-bottom: 24px;
+  }
+
+  .task-heading h2 {
+    font-size: 19px;
+  }
+
+  .task-submit-button {
+    width: 100%;
+  }
+}
