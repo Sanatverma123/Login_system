@@ -1,16 +1,10 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  ArrowLeft,
-  Menu,
-  ClipboardList,
-  Save,
-} from "lucide-react";
+
+import { ArrowLeft, Menu, Save } from "lucide-react";
 
 import Sidebar from "../../../components/Sidebar/Sidebar.jsx";
 import { showSuccess } from "../../../components/Toast.jsx";
-import "./AddTask.css";
 
 function AddTask() {
   const navigate = useNavigate();
@@ -26,7 +20,6 @@ function AddTask() {
     type: "",
   });
 
-  // HANDLE CHANGE
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -36,7 +29,6 @@ function AddTask() {
     }));
   };
 
-  // SAVE TASK
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -46,23 +38,23 @@ function AddTask() {
       createdAt: new Date().toISOString(),
     };
 
-    const existingTasks = JSON.parse(
-      localStorage.getItem("tasks") || "[]"
-    );
+    const existingTasks = JSON.parse(localStorage.getItem("tasks") || "[]");
 
-    localStorage.setItem(
-      "tasks",
-      JSON.stringify([...existingTasks, newTask])
-    );
+    localStorage.setItem("tasks", JSON.stringify([...existingTasks, newTask]));
 
     showSuccess("Task added successfully!");
-
     navigate("/tasks");
   };
 
-  return (
-    <div className="task-layout">
+  // GLOBAL CSS CLASSES
+  const fieldClass = "flex min-w-0 flex-col gap-[7px]";
 
+  const labelClass = "text-sm font-bold text-[var(--text-secondary)]";
+
+  const inputClass = "global-input h-[38px] px-[10px] text-[13px]";
+
+  return (
+    <div className="page-container flex min-h-screen w-full overflow-x-hidden">
       {/* SIDEBAR */}
       <Sidebar
         activeMenu="Tasks"
@@ -70,14 +62,15 @@ function AddTask() {
         onClose={() => setSidebarOpen(false)}
       />
 
-      <main className="task-main">
-
+      {/* MAIN CONTENT */}
+      <main
+        className="page-contentml-[250px] min-h-screen min-w-0 w-[calc(100%-250px)] flex-1 px-[30px] py-[28px] max-[1023px]:ml-0 max-[1023px]:w-full max-[1023px]:px-5 max-[768px]:px-3 max-[768px]:py-4">
+       
         {/* HEADER */}
-        <div className="task-heading">
-
+        <div className="mb-6 flex items-center gap-[13px]">
           <button
             type="button"
-            className="task-mobile-menu"
+            className="hidden h-[38px] w-[38px] shrink-0 items-center justify-center border-0 bg-[var(--primary-gradient)] text-white max-[768px]:flex"
             onClick={() => setSidebarOpen(true)}
             aria-label="Open sidebar"
           >
@@ -86,27 +79,27 @@ function AddTask() {
 
           <button
             type="button"
-            className="task-back-button"
+            className="flex h-[38px] w-[38px] shrink-0 items-center justify-center border-0 bg-[var(--primary-gradient)] text-white transition-all duration-200 hover:brightness-125"
             onClick={() => navigate(-1)}
             title="Go Back"
           >
             <ArrowLeft size={22} />
           </button>
 
-          <h2>Add Task</h2>
-
+          <h2 className="relative m-0 pl-[13px] text-[22px] font-extrabold text-[var(--text-primary)] before:absolute before:left-0 before:top-[1px] before:h-[25px] before:w-1 before:bg-[var(--primary)] max-[768px]:text-[18px]">
+            Add Task
+          </h2>
         </div>
 
+        {/* FORM */}
         <form onSubmit={handleSubmit}>
-
-          {/* FIRST ROW */}
-          <div className="task-form-grid">
-
-            {/* CUSTOMER */}
-            <div className="task-form-field">
-              <label>Customer</label>
+          {/* CUSTOMER, DATE AND TIME */}
+          <div className="mb-6 grid grid-cols-3 gap-[18px] max-[900px]:grid-cols-2 max-[768px]:grid-cols-1 max-[768px]:gap-4">
+            <div className={fieldClass}>
+              <label className={labelClass}>Customer</label>
 
               <select
+                className={inputClass}
                 name="customer"
                 value={formData.customer}
                 onChange={handleChange}
@@ -119,11 +112,11 @@ function AddTask() {
               </select>
             </div>
 
-            {/* ALERT DATE */}
-            <div className="task-form-field">
-              <label>Alert Date</label>
+            <div className={fieldClass}>
+              <label className={labelClass}>Alert Date</label>
 
               <input
+                className={inputClass}
                 type="date"
                 name="alertDate"
                 value={formData.alertDate}
@@ -132,11 +125,11 @@ function AddTask() {
               />
             </div>
 
-            {/* ALERT TIME */}
-            <div className="task-form-field">
-              <label>Alert Time</label>
+            <div className={fieldClass}>
+              <label className={labelClass}>Alert Time</label>
 
               <input
+                className={inputClass}
                 type="time"
                 name="alertTime"
                 value={formData.alertTime}
@@ -144,14 +137,16 @@ function AddTask() {
                 required
               />
             </div>
-
           </div>
 
           {/* STATUS */}
-          <div className="task-form-field task-form-small">
-            <label>Status</label>
+          <div
+            className={`${fieldClass} mb-[22px] w-[32.5%] max-[900px]:w-[49%] max-[768px]:w-full`}
+          >
+            <label className={labelClass}>Status</label>
 
             <select
+              className={inputClass}
               name="status"
               value={formData.status}
               onChange={handleChange}
@@ -165,10 +160,11 @@ function AddTask() {
           </div>
 
           {/* NOTE */}
-          <div className="task-form-field task-form-note">
-            <label>Note</label>
+          <div className={`${fieldClass} mb-[22px] w-full`}>
+            <label className={labelClass}>Note</label>
 
             <textarea
+              className="global-textarea min-h-[107px] w-full resize-y p-[10px] text-[13px] leading-[1.5]"
               name="note"
               value={formData.note}
               onChange={handleChange}
@@ -178,10 +174,13 @@ function AddTask() {
           </div>
 
           {/* TYPE */}
-          <div className="task-form-field task-form-small task-form-type">
-            <label>Type</label>
+          <div
+            className={`${fieldClass} mb-[18px] w-[32.5%] max-[900px]:w-[49%] max-[768px]:w-full`}
+          >
+            <label className={labelClass}>Type</label>
 
             <select
+              className={inputClass}
               name="type"
               value={formData.type}
               onChange={handleChange}
@@ -198,14 +197,12 @@ function AddTask() {
           {/* SUBMIT */}
           <button
             type="submit"
-            className="task-submit-button"
+            className="global-btn min-h-[38px] px-[17px] text-[13px] max-[768px]:w-full"
           >
             <Save size={17} />
             Add Task
           </button>
-
         </form>
-
       </main>
     </div>
   );
