@@ -1,10 +1,18 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { showSuccess, showError } from "../../components/Toast";
-import { Eye, EyeOff, Mail, Lock, ShieldCheck, Sparkles } from "lucide-react";
 
+import {
+  Eye,
+  EyeOff,
+  Mail,
+  Lock,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+
+import { showSuccess, showError } from "../../components/Toast";
 import Button from "../../components/Button";
-import "../../index.css";
 
 function Login() {
   const navigate = useNavigate();
@@ -17,6 +25,9 @@ function Login() {
     remember: false,
   });
 
+  const ADMIN_EMAIL = "admin@gmail.com";
+  const ADMIN_PASSWORD = "Admin@123";
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -26,62 +37,94 @@ function Login() {
     }));
   };
 
-const ADMIN_EMAIL = "admin@gmail.com";
-const ADMIN_PASSWORD = "Admin@123";
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-const handleSubmit = (e) => {
-  e.preventDefault();
+    if (!formData.email.trim() || !formData.password) {
+      showError("Please enter email and password!");
+      return;
+    }
 
-  if (!formData.email || !formData.password) {
-    showError("Please enter email and password!");
-    return;
-  }
+    if (
+      formData.email.trim().toLowerCase() !== ADMIN_EMAIL ||
+      formData.password !== ADMIN_PASSWORD
+    ) {
+      showError("Invalid email or password!");
+      return;
+    }
 
-  if (
-    formData.email.trim().toLowerCase() !== ADMIN_EMAIL ||
-    formData.password !== ADMIN_PASSWORD
-  ) {
-    showError("Invalid email or password!");
-    return;
-  }
+    const userData = {
+      name: "Admin",
+      username: "Admin",
+      email: ADMIN_EMAIL,
+    };
 
-  if (formData.remember) {
-    localStorage.setItem("loggedInUser", ADMIN_EMAIL);
-  } else {
-    sessionStorage.setItem("loggedInUser", ADMIN_EMAIL);
-  }
+    // Remove old login data
+    localStorage.removeItem("loggedInUser");
+    sessionStorage.removeItem("loggedInUser");
 
-  showSuccess("Login successful! Welcome back.");
-  navigate("/dashboard");
-};
+    // Save login data
+    if (formData.remember) {
+      localStorage.setItem("loggedInUser", JSON.stringify(userData));
+    } else {
+      sessionStorage.setItem("loggedInUser", JSON.stringify(userData));
+    }
+
+    showSuccess("Login successful! Welcome back.");
+
+    navigate("/dashboard");
+  };
 
   return (
-    <div className="login-page">
-      <div className="login-card">
+    <div className="min-h-screen w-full bg-[#f5f0ff] p-4 sm:p-6 lg:p-8">
+      <div className="mx-auto flex min-h-[calc(100vh-32px)] w-full max-w-[1200px] overflow-hidden border border-purple-100 bg-white shadow-2xl sm:min-h-[calc(100vh-48px)] lg:min-h-[calc(100vh-64px)]">
+
         {/* LEFT PANEL */}
-        <div className="login-left">
-          <div className="login-left-content">
-            <div className="login-welcome-badge">
+        <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-700 via-violet-700 to-purple-900 p-10 text-white lg:flex xl:p-14">
+
+          <div className="absolute -right-28 -top-28 h-80 w-80 rounded-full border border-white/10" />
+          <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full border border-white/10" />
+
+          <div className="relative z-10 flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center bg-white/15">
+              <ShieldCheck size={27} />
+            </div>
+
+            <span className="text-2xl font-bold tracking-wide">
+              LoginSystem
+            </span>
+          </div>
+
+          <div className="relative z-10 max-w-[450px]">
+            <div className="mb-7 inline-flex items-center gap-2 border border-white/20 bg-white/10 px-4 py-2 text-sm">
               <Sparkles size={16} />
               Welcome to your workspace
             </div>
 
-            <h1>Start Your Journey</h1>
+            <h1 className="mb-6 text-4xl font-bold leading-tight xl:text-5xl">
+              Start Your Journey
+            </h1>
 
-            <p>
+            <p className="max-w-[390px] text-base leading-8 text-purple-100">
               Access your account, manage your profile and enjoy a secure
               experience.
             </p>
           </div>
+
+          <p className="relative z-10 text-xs text-purple-200">
+            © 2026 LoginSystem. All rights reserved.
+          </p>
         </div>
 
         {/* RIGHT PANEL */}
-        <div className="login-right">
-          <div className="login-content">
+        <div className="flex w-full items-center justify-center bg-white px-5 py-10 sm:px-10 lg:w-1/2 lg:px-12 xl:px-20">
+
+          <div className="w-full max-w-[430px]">
+
             {/* MOBILE LOGO */}
-            <div className="login-mobile-logo">
-              <div className="w-10 h-10 bg-indigo-600 text-white flex items-center justify-center">
-                <ShieldCheck size={23} />
+            <div className="mb-10 flex items-center gap-3 lg:hidden">
+              <div className="flex h-11 w-11 items-center justify-center bg-gradient-to-br from-indigo-700 to-purple-800 text-white">
+                <ShieldCheck size={24} />
               </div>
 
               <span className="text-xl font-bold text-slate-900">
@@ -90,22 +133,31 @@ const handleSubmit = (e) => {
             </div>
 
             {/* HEADING */}
-            <div className="login-heading">
-              <p className="welcome">WELCOME BACK</p>
+            <div className="mb-9">
+              <p className="mb-3 text-xs font-bold tracking-[3px] text-purple-700">
+                WELCOME BACK
+              </p>
 
-              <h2>Sign in</h2>
+              <h2 className="mb-3 text-4xl font-bold text-slate-900">
+                Sign in
+              </h2>
 
-              <p>Welcome back! Please enter your details.</p>
+              <p className="text-sm leading-6 text-slate-500">
+                Welcome back! Please enter your details.
+              </p>
             </div>
 
             {/* FORM */}
-            <form onSubmit={handleSubmit} className="login-form">
-              {/* EMAIL */}
-              <div className="login-field">
-                <label>Email address</label>
+            <form onSubmit={handleSubmit} className="space-y-6">
 
-                <div className="login-input-wrapper">
-                  <Mail size={19} />
+              {/* EMAIL */}
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  Email address
+                </label>
+
+                <div className="flex h-12 items-center gap-3 border border-slate-300 bg-white px-4 transition focus-within:border-purple-600 focus-within:ring-2 focus-within:ring-purple-100">
+                  <Mail size={19} className="shrink-0 text-purple-600" />
 
                   <input
                     type="email"
@@ -115,17 +167,19 @@ const handleSubmit = (e) => {
                     placeholder="you@example.com"
                     autoComplete="email"
                     required
-                    className="login-input"
+                    className="h-full w-full bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"
                   />
                 </div>
               </div>
 
               {/* PASSWORD */}
-              <div className="login-field">
-                <label>Password</label>
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  Password
+                </label>
 
-                <div className="login-input-wrapper">
-                  <Lock size={19} />
+                <div className="flex h-12 items-center gap-3 border border-slate-300 bg-white px-4 transition focus-within:border-purple-600 focus-within:ring-2 focus-within:ring-purple-100">
+                  <Lock size={19} className="shrink-0 text-purple-600" />
 
                   <input
                     type={showPassword ? "text" : "password"}
@@ -135,16 +189,14 @@ const handleSubmit = (e) => {
                     placeholder="Enter your password"
                     autoComplete="current-password"
                     required
-                    className="login-input"
+                    className="h-full w-full bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"
                   />
 
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="login-password-toggle"
-                    aria-label={
-                      showPassword ? "Hide password" : "Show password"
-                    }
+                    className="shrink-0 text-slate-400 transition hover:text-purple-700"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
@@ -152,33 +204,37 @@ const handleSubmit = (e) => {
               </div>
 
               {/* REMEMBER */}
-              <label className="login-remember">
-                <input
-                  type="checkbox"
-                  name="remember"
-                  checked={formData.remember}
-                  onChange={handleChange}
-                />
-                Remember me
-              </label>
+              <div className="flex items-center justify-between">
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-100">
+                  <input
+                    type="checkbox"
+                    name="remember"
+                    checked={formData.remember}
+                    onChange={handleChange}
+                    className="h-4 w-4 accent-purple-700"
+                  />
+                  Remember me
+                </label>
+              </div>
 
-              {/* BUTTON */}
+              {/* LOGIN BUTTON */}
               <Button
                 type="submit"
                 variant="primary"
                 size="lg"
                 fullWidth
-                className="h-12 sm:h-14 rounded-none"
+                className="h-12 rounded-none bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 text-sm font-bold tracking-wider text-white shadow-lg hover:brightness-110 sm:h-14"
               >
                 LOG IN
               </Button>
             </form>
 
             {/* SECURITY */}
-            <div className="login-security">
-              <ShieldCheck size={15} />
+            <div className="mt-8 flex items-center justify-center gap-2 border-t border-slate-100 pt-6 text-xs text-slate-500">
+              <ShieldCheck size={16} className="text-purple-600" />
               Your information is protected and secure.
             </div>
+
           </div>
         </div>
       </div>
