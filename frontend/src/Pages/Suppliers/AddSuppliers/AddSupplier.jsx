@@ -23,9 +23,12 @@ import {
 
 import { showSuccess, showError } from "../../../components/Toast.jsx";
 import Sidebar from "../../../components/Sidebar/Sidebar.jsx";
+import Navbar from "../../../components/Navbar/Navbar.jsx";
+import { useTheme } from "../../context/ThemeContext.jsx";
 
 function AddSupplier() {
   const navigate = useNavigate();
+  const { darkMode } = useTheme();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -35,6 +38,30 @@ function AddSupplier() {
 
   const shipEditorRef = useRef(null);
   const billEditorRef = useRef(null);
+
+  // THEME CLASSES
+  const textClass = darkMode
+    ? "text-gray-100"
+    : "text-gray-800";
+
+  const mutedClass = darkMode
+    ? "text-gray-400"
+    : "text-gray-500";
+
+  const sectionClass = darkMode
+    ? "border-gray-700 bg-[#191927]"
+    : "border-gray-200 bg-white";
+
+  const borderClass = darkMode
+    ? "border-gray-700"
+    : "border-gray-200";
+
+  const inputClass = darkMode
+    ? "border-gray-700 bg-[#252538] text-white placeholder:text-gray-500 focus:border-purple-500"
+    : "border-gray-300 bg-white text-gray-800 placeholder:text-gray-400 focus:border-purple-600";
+
+  const primaryButton =
+    "inline-flex min-h-10 items-center justify-center gap-2 border-0 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 px-4 py-2 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:brightness-125 active:scale-95";
 
   // PARTY NAME HANDLERS
   const addPartyName = () => {
@@ -105,6 +132,21 @@ function AddSupplier() {
       return;
     }
 
+    let existingSuppliers = [];
+
+    try {
+      existingSuppliers = JSON.parse(
+        localStorage.getItem("suppliers") || "[]"
+      );
+
+      if (!Array.isArray(existingSuppliers)) {
+        existingSuppliers = [];
+      }
+    } catch {
+      showError("Unable to load supplier data!");
+      return;
+    }
+
     const newSupplier = {
       id: Date.now(),
       partyNames: validNames,
@@ -115,34 +157,32 @@ function AddSupplier() {
       createdAt: new Date().toISOString(),
     };
 
-    const existingSuppliers = JSON.parse(
-      localStorage.getItem("suppliers") || "[]"
-    );
+    try {
+      localStorage.setItem(
+        "suppliers",
+        JSON.stringify([...existingSuppliers, newSupplier])
+      );
 
-    localStorage.setItem(
-      "suppliers",
-      JSON.stringify([...existingSuppliers, newSupplier])
-    );
+      showSuccess("Supplier added successfully!");
 
-    showSuccess("Supplier added successfully!");
-
-    navigate("/suppliers");
+      setTimeout(() => {
+        navigate("/suppliers");
+      }, 700);
+    } catch {
+      showError("Unable to save supplier!");
+    }
   };
-
-  // GLOBAL TAILWIND CLASSES
-  const fieldLabel =
-    "mb-[7px] block text-[13px] font-semibold text-[var(--text-secondary)]";
-
-  const inputClass =
-    "global-input h-[34px] px-[9px] py-0 text-xs";
 
   // EDITOR TOOLBAR
   const EditorToolbar = ({ editorRef }) => {
-    const toolbarButton =
-      "flex h-[25px] w-[25px] shrink-0 items-center justify-center border-0 bg-transparent text-[var(--text-secondary)] transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary-hover)]";
+    const toolbarButton = `flex h-9 w-9 shrink-0 items-center justify-center border transition-colors ${
+      darkMode
+        ? "border-gray-700 bg-[#252538] text-gray-300 hover:bg-purple-700 hover:text-white"
+        : "border-gray-200 bg-gray-50 text-gray-700 hover:bg-purple-700 hover:text-white"
+    }`;
 
     return (
-      <div className="flex min-h-[34px] flex-wrap items-center gap-[3px] border-b border-[var(--border-color)] bg-[var(--bg-tertiary)] px-[7px] py-[3px] max-[420px]:gap-px max-[420px]:px-[3px]">
+      <div className={`flex flex-wrap items-center gap-1 border-b p-2 ${borderClass}`}>
 
         <select
           aria-label="Text style"
@@ -150,7 +190,7 @@ function AddSupplier() {
           onChange={(e) =>
             handleFormat(editorRef, "formatBlock", e.target.value)
           }
-          className="mr-[3px] h-6 w-[75px] cursor-pointer border-0 bg-transparent text-[11px] text-[var(--text-primary)] outline-none"
+          className={`h-9 border px-2 text-sm outline-none ${inputClass}`}
         >
           <option value="P">Normal</option>
           <option value="H1">Heading 1</option>
@@ -217,8 +257,17 @@ function AddSupplier() {
     );
   };
 
+  // EDITOR INPUT
+  const editorClass = `min-h-[150px] w-full p-4 text-sm outline-none ${
+    darkMode
+      ? "bg-[#252538] text-gray-100"
+      : "bg-white text-gray-800"
+  }`;
+
   return (
-    <div className="page-container flex min-h-screen w-full overflow-x-hidden">
+    <div className={`flex min-h-screen w-full overflow-x-hidden ${
+      darkMode ? "bg-[#11111d]" : "bg-gray-50"
+    }`}>
 
       {/* SIDEBAR */}
       <Sidebar
@@ -227,83 +276,70 @@ function AddSupplier() {
         onClose={() => setSidebarOpen(false)}
       />
 
+      {/* NAVBAR */}
+      <Navbar onMenuClick={() => setSidebarOpen(true)} />
+
       {/* MAIN CONTENT */}
-      <main
-        className="
-          page-content
-          ml-[260px]
-          min-h-screen
-          min-w-0
-          w-[calc(100%-260px)]
-          flex-1
-          px-[30px]
-          py-[28px]
-          max-[900px]:px-4
-          max-[900px]:py-5
-          max-[768px]:ml-0
-          max-[768px]:w-full
-          max-[768px]:px-3
-          max-[768px]:pb-[25px]
-          max-[768px]:pt-4
-        "
-      >
+      <main className="ml-0 min-h-screen w-full min-w-0 flex-1 box-border px-4 pb-10 pt-[100px] sm:px-6 lg:ml-[250px] lg:w-[calc(100%-250px)] lg:px-8">
 
         {/* HEADER */}
-        <div className="mb-6 flex items-center gap-[13px]">
+        <div className="mb-7 flex items-center gap-3">
 
           <button
             type="button"
-            className="hidden h-[38px] w-[38px] shrink-0 items-center justify-center border-0 bg-[var(--primary-gradient)] text-white transition-all hover:brightness-125 max-[768px]:flex"
             onClick={() => setSidebarOpen(true)}
             aria-label="Open sidebar"
+            className="hidden shrink-0 items-center justify-center border-0 bg-gradient-to-r from-indigo-700 to-purple-800 p-2 text-white max-lg:flex"
           >
             <Menu size={20} />
           </button>
 
           <button
             type="button"
-            className="flex h-[38px] w-[38px] shrink-0 items-center justify-center border-0 bg-[var(--primary)] text-white transition-all hover:bg-[var(--primary-hover)] max-[768px]:h-8 max-[768px]:w-8"
             onClick={() => navigate(-1)}
             title="Go Back"
+            className="flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 text-white shadow-md transition-all duration-300 hover:brightness-125 active:scale-95"
           >
             <ArrowLeft size={22} />
           </button>
 
-          <h2 className="relative m-0 pl-[13px] text-[22px] font-extrabold text-[var(--text-primary)] before:absolute before:left-0 before:top-[1px] before:h-[25px] before:w-1 before:bg-[var(--primary)] max-[768px]:text-[18px]">
-            Add Supplier
-          </h2>
+          <div>
+            <h1 className={`text-2xl font-bold sm:text-[26px] ${textClass}`}>
+              Add Supplier
+            </h1>
 
+            <p className={`mt-1 text-sm ${mutedClass}`}>
+              Add new supplier information
+            </p>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="space-y-6">
 
           {/* PARTY NAMES */}
-          <section className="mb-[27px] w-full border border-[var(--border-color)] bg-[var(--card-bg)] p-[11px] shadow-[var(--shadow-md)] transition-colors">
+          <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
 
-            <div className="mb-[9px] flex items-center justify-between gap-3 max-[420px]:items-start">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
 
-              <label className="text-sm font-bold text-[var(--text-secondary)] max-[420px]:pt-[7px]">
+              <label className={`text-base font-bold ${textClass}`}>
                 Name of the Party
               </label>
 
               <button
                 type="button"
                 onClick={addPartyName}
-                className="inline-flex min-h-[30px] items-center justify-center gap-[5px] border-0 bg-[var(--primary-gradient)] px-[14px] text-[13px] font-bold text-white shadow-[var(--shadow-sm)] transition-all hover:brightness-110 max-[420px]:px-[9px] max-[420px]:text-xs"
+                className={primaryButton}
               >
-                <Plus size={15} />
+                <Plus size={16} />
                 Add Name
               </button>
 
             </div>
 
-            <div className="flex flex-col gap-[7px]">
-
+            <div className="space-y-3">
               {partyNames.map((name, index) => (
-                <div
-                  className="flex items-center gap-[7px] border border-[var(--border-color)] bg-[var(--input-bg)] p-[5px]"
-                  key={index}
-                >
+                <div className="flex items-center gap-2" key={index}>
+
                   <input
                     type="text"
                     value={name}
@@ -311,7 +347,7 @@ function AddSupplier() {
                       updatePartyName(index, e.target.value)
                     }
                     placeholder={`Enter name ${index + 1}`}
-                    className="h-[30px] min-w-0 flex-1 border border-[var(--input-border)] bg-[var(--input-bg)] px-[9px] text-xs text-[var(--input-text)] outline-none placeholder:text-[var(--input-placeholder)] focus:border-[var(--primary)]"
+                    className={`h-11 min-w-0 flex-1 border px-4 text-sm outline-none focus:ring-1 focus:ring-purple-500 ${inputClass}`}
                   />
 
                   <button
@@ -319,43 +355,40 @@ function AddSupplier() {
                     onClick={() => removePartyName(index)}
                     disabled={partyNames.length === 1}
                     aria-label="Remove party name"
-                    className="flex h-[22px] w-[22px] shrink-0 items-center justify-center border-0 bg-[var(--danger-bg)] text-[var(--danger)] transition-opacity hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-red-600 text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    <X size={15} />
+                    <X size={16} />
                   </button>
+
                 </div>
               ))}
-
             </div>
           </section>
 
           {/* PHONE NUMBERS */}
-          <section className="mb-[27px] w-full border border-[var(--border-color)] bg-[var(--card-bg)] p-[11px] shadow-[var(--shadow-md)] transition-colors">
+          <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
 
-            <div className="mb-[9px] flex items-center justify-between gap-3 max-[420px]:items-start">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
 
-              <label className="text-sm font-bold text-[var(--text-secondary)] max-[420px]:pt-[7px]">
+              <label className={`text-base font-bold ${textClass}`}>
                 Phone Numbers
               </label>
 
               <button
                 type="button"
                 onClick={addPhoneNumber}
-                className="inline-flex min-h-[30px] items-center justify-center gap-[5px] border-0 bg-[var(--primary-gradient)] px-[14px] text-[13px] font-bold text-white shadow-[var(--shadow-sm)] transition-all hover:brightness-110 max-[420px]:px-[9px] max-[420px]:text-xs"
+                className={primaryButton}
               >
-                <Plus size={15} />
+                <Plus size={16} />
                 Add Phone
               </button>
 
             </div>
 
-            <div className="flex flex-col gap-[7px]">
-
+            <div className="space-y-3">
               {phoneNumbers.map((phone, index) => (
-                <div
-                  className="flex items-center gap-[7px] border border-[var(--border-color)] bg-[var(--input-bg)] p-[5px]"
-                  key={index}
-                >
+                <div className="flex items-center gap-2" key={index}>
+
                   <input
                     type="tel"
                     value={phone}
@@ -363,7 +396,7 @@ function AddSupplier() {
                       updatePhoneNumber(index, e.target.value)
                     }
                     placeholder={`Enter phone number ${index + 1}`}
-                    className="h-[30px] min-w-0 flex-1 border border-[var(--input-border)] bg-[var(--input-bg)] px-[9px] text-xs text-[var(--input-text)] outline-none placeholder:text-[var(--input-placeholder)] focus:border-[var(--primary)]"
+                    className={`h-11 min-w-0 flex-1 border px-4 text-sm outline-none focus:ring-1 focus:ring-purple-500 ${inputClass}`}
                   />
 
                   <button
@@ -371,20 +404,23 @@ function AddSupplier() {
                     onClick={() => removePhoneNumber(index)}
                     disabled={phoneNumbers.length === 1}
                     aria-label="Remove phone number"
-                    className="flex h-[22px] w-[22px] shrink-0 items-center justify-center border-0 bg-[var(--danger-bg)] text-[var(--danger)] transition-opacity hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-red-600 text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    <X size={15} />
+                    <X size={16} />
                   </button>
+
                 </div>
               ))}
-
             </div>
           </section>
 
           {/* GST NUMBER */}
-          <div className="mb-[14px] mt-[-15px] flex w-full max-w-[465px] flex-col gap-[6px] max-[768px]:mt-0 max-[768px]:max-w-full">
+          <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
 
-            <label htmlFor="supplier-gst" className={fieldLabel}>
+            <label
+              htmlFor="supplier-gst"
+              className={`mb-3 block text-base font-bold ${textClass}`}
+            >
               GST Number
             </label>
 
@@ -396,20 +432,19 @@ function AddSupplier() {
                 setGstNumber(e.target.value.toUpperCase())
               }
               placeholder="Enter GST Number"
-              className={inputClass}
+              className={`h-11 w-full border px-4 text-sm uppercase outline-none focus:ring-1 focus:ring-purple-500 ${inputClass}`}
             />
 
-          </div>
+          </section>
 
           {/* SHIP TO ADDRESS */}
-          <section className="mb-3 w-full">
+          <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
 
-            <label className="mb-[5px] block text-[13px] font-semibold text-[var(--text-secondary)]">
+            <label className={`mb-3 block text-base font-bold ${textClass}`}>
               Ship To Address
             </label>
 
-            <div className="w-full border border-[var(--border-color)] bg-[var(--card-bg)] text-[var(--text-primary)] transition-colors">
-
+            <div className={`overflow-hidden border ${borderClass}`}>
               <EditorToolbar editorRef={shipEditorRef} />
 
               <div
@@ -420,21 +455,20 @@ function AddSupplier() {
                 aria-label="Ship To Address"
                 aria-multiline="true"
                 data-placeholder="Enter ship to address"
-                className="min-h-[107px] w-full overflow-wrap-anywhere bg-[var(--card-bg)] p-[10px] text-xs leading-[1.5] text-[var(--text-primary)] outline-none [&_img]:h-auto [&_img]:max-w-full"
+                className={editorClass}
               />
-
             </div>
+
           </section>
 
           {/* BILL FROM */}
-          <section className="mb-3 w-full">
+          <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
 
-            <label className="mb-[5px] block text-[13px] font-semibold text-[var(--text-secondary)]">
+            <label className={`mb-3 block text-base font-bold ${textClass}`}>
               Bill From
             </label>
 
-            <div className="w-full border border-[var(--border-color)] bg-[var(--card-bg)] text-[var(--text-primary)] transition-colors">
-
+            <div className={`overflow-hidden border ${borderClass}`}>
               <EditorToolbar editorRef={billEditorRef} />
 
               <div
@@ -444,21 +478,23 @@ function AddSupplier() {
                 role="textbox"
                 aria-label="Bill From"
                 aria-multiline="true"
-                data-placeholder="Enter bill to address"
-                className="min-h-[29px] w-full overflow-wrap-anywhere bg-[var(--card-bg)] p-[10px] text-xs leading-[1.5] text-[var(--text-primary)] outline-none empty:before:italic empty:before:text-[var(--text-muted)] empty:before:content-[attr(data-placeholder)] [&_img]:h-auto [&_img]:max-w-full"
+                data-placeholder="Enter bill from address"
+                className={`${editorClass} empty:before:italic empty:before:text-gray-400 empty:before:content-[attr(data-placeholder)]`}
               />
-
             </div>
+
           </section>
 
-          {/* SUBMIT */}
-          <button
-            type="submit"
-            className="global-btn min-h-[38px] px-[17px] text-[13px] shadow-[var(--shadow-sm)] hover:-translate-y-px max-[768px]:w-full"
-          >
-            <Save size={17} />
-            Add Supplier
-          </button>
+          {/* SAVE BUTTON */}
+          <div className="flex justify-start">
+            <button
+              type="submit"
+              className={`${primaryButton} min-h-12 px-6`}
+            >
+              <Save size={18} />
+              Add Supplier
+            </button>
+          </div>
 
         </form>
       </main>

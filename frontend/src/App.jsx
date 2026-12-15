@@ -17,7 +17,7 @@ import Suppliers from "./Pages/Suppliers/Suppliers";
 import AddSupplier from "./Pages/Suppliers/AddSuppliers/AddSupplier";
 import EditSupplier from "./Pages/Suppliers/EditSupplier/EditSupplier";
 import Tasks from "./Pages/Tasks/Tasks";
-import AddTask from "./Pages/Tasks/AddTask.jsx/AddTask";
+import AddTask from "./Pages/Tasks/AddTask/AddTask.jsx";
 import EditTask from "./Pages/Tasks/EditTask/EditTask";
 
 function App() {

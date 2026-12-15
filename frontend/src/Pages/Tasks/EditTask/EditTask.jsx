@@ -1,26 +1,19 @@
-
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft, Save, Menu } from "lucide-react";
 
-import {
-  ArrowLeft,
-  Save,
-  Menu,
-} from "lucide-react";
-
-import {
-  showSuccess,
-  showError,
-} from "../../../components/Toast.jsx";
-
-import Sidebar from "../../../components/Sidebar/Sidebar";
+import Sidebar from "../../../components/Sidebar/Sidebar.jsx";
+import Navbar from "../../../components/Navbar/Navbar.jsx";
+import { showSuccess, showError } from "../../../components/Toast.jsx";
+import { useTheme } from "../../context/ThemeContext.jsx";
 
 function EditTask() {
   const navigate = useNavigate();
   const { id } = useParams();
+  const { darkMode } = useTheme();
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [task, setTask] = useState(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
     customer: "",
@@ -31,35 +24,34 @@ function EditTask() {
     type: "",
   });
 
-  // LOAD TASK DATA
   useEffect(() => {
-    const savedTasks = JSON.parse(
-      localStorage.getItem("tasks") || "[]"
-    );
+    try {
+      const savedTasks = JSON.parse(localStorage.getItem("tasks") || "[]");
 
-    const existingTask = savedTasks.find(
-      (item) => String(item.id) === String(id)
-    );
+      const existingTask = savedTasks.find(
+        (task) => String(task.id) === String(id),
+      );
 
-    if (!existingTask) {
-      showError("Task not found!");
+      if (existingTask) {
+        setFormData({
+          customer: existingTask.customer || "",
+          alertDate: existingTask.alertDate || "",
+          alertTime: existingTask.alertTime || "",
+          status: existingTask.status || "",
+          note: existingTask.note || "",
+          type: existingTask.type || "",
+        });
+      } else {
+        showError("Task not found!");
+        navigate("/tasks");
+      }
+    } catch (error) {
+      console.error("Error loading task:", error);
+      showError("Unable to load task!");
       navigate("/tasks");
-      return;
     }
-
-    setTask(existingTask);
-
-    setFormData({
-      customer: existingTask.customer || "",
-      alertDate: existingTask.alertDate || "",
-      alertTime: existingTask.alertTime || "",
-      status: existingTask.status || "",
-      note: existingTask.note || "",
-      type: existingTask.type || "",
-    });
   }, [id, navigate]);
 
-  // HANDLE INPUT CHANGE
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -69,341 +61,244 @@ function EditTask() {
     }));
   };
 
-  // UPDATE TASK
   const handleSubmit = (e) => {
     e.preventDefault();
+    setLoading(true);
 
-    const savedTasks = JSON.parse(
-      localStorage.getItem("tasks") || "[]"
-    );
+    try {
+      const savedTasks = JSON.parse(localStorage.getItem("tasks") || "[]");
 
-    const taskIndex = savedTasks.findIndex(
-      (item) => String(item.id) === String(id)
-    );
+      const taskExists = savedTasks.some(
+        (task) => String(task.id) === String(id),
+      );
 
-    if (taskIndex === -1) {
-      showError("Task not found!");
-      return;
-    }
+      if (!taskExists) {
+        showError("Task not found!");
+        setLoading(false);
+        return;
+      }
 
-    const updatedTask = {
-      ...savedTasks[taskIndex],
-      ...formData,
-    };
+      const updatedTasks = savedTasks.map((task) =>
+        String(task.id) === String(id) ? { ...task, ...formData } : task,
+      );
 
-    savedTasks[taskIndex] = updatedTask;
+      localStorage.setItem("tasks", JSON.stringify(updatedTasks));
 
-    localStorage.setItem(
-      "tasks",
-      JSON.stringify(savedTasks)
-    );
-
-    showSuccess("Task updated successfully!");
-
-    setTimeout(() => {
+      showSuccess("Task updated successfully!");
       navigate("/tasks");
-    }, 700);
+    } catch (error) {
+      console.error("Error updating task:", error);
+      showError("Unable to update task!");
+      setLoading(false);
+    }
   };
 
-  // REUSABLE INPUT CLASSES
-  const fieldClass = `
-    min-h-[46px]
-    w-full
-    border
-    border-[var(--input-border)]
-    bg-[var(--input-bg)]
-    px-3.5
-    py-3
-    text-sm
-    text-[var(--input-text)]
-    outline-none
-    transition-all
-    duration-200
-    focus:border-purple-500
-    focus:ring-1
-    focus:ring-purple-500/20
+  const inputClass = `
+    w-full border px-4 py-3 text-sm outline-none transition
+    focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20
+    ${
+      darkMode
+        ? "border-gray-700 bg-gray-800 text-white placeholder-gray-400"
+        : "border-gray-300 bg-white text-gray-800 placeholder-gray-400"
+    }
   `;
 
   const labelClass = `
-    text-sm
-    font-semibold
-    text-[var(--text-secondary)]
+    mb-2 block text-sm font-semibold
+    ${darkMode ? "text-gray-200" : "text-gray-700"}
   `;
 
-  return (
-    <div className="page-container flex min-h-screen w-full overflow-x-hidden">
+  const cardClass = darkMode
+    ? "border-gray-700 bg-gray-900"
+    : "border-gray-200 bg-white";
 
+  const textClass = darkMode ? "text-white" : "text-gray-800";
+
+  const mutedClass = darkMode ? "text-gray-400" : "text-gray-500";
+
+  const primaryButton =
+    "flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-60";
+
+  return (
+    <div
+      className={`flex min-h-screen w-full overflow-x-hidden ${
+        darkMode ? "bg-gray-950" : "bg-gray-50"
+      }`}
+    >
       {/* SIDEBAR */}
       <Sidebar
         activeMenu="Tasks"
-        mobileOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
+        mobileOpen={mobileOpen}
+        onClose={() => setMobileOpen(false)}
       />
 
+      {/* NAVBAR */}
+      <Navbar onMenuClick={() => setMobileOpen(true)} />
+
       {/* MAIN CONTENT */}
-      <main
-        className="
-          page-content
-          ml-[250px]
-          min-h-screen
-          min-w-0
-          flex-1
-          p-7
-          transition-colors
-          duration-300
-          max-[1023px]:ml-0
-          max-[768px]:p-5
-          max-[480px]:p-[15px]
-        "
-      >
-
+      <main className="ml-0 min-h-screen w-full min-w-0 flex-1 box-border px-4 pb-10 pt-[100px] sm:px-6 lg:ml-[250px] lg:w-[calc(100%-250px)] lg:px-8">
         {/* HEADER */}
-        <div className="mb-[30px] flex items-center gap-3.5 max-[480px]:mb-6 max-[480px]:gap-2">
-
-          {/* MOBILE MENU */}
+        <div
+          className={`mb-7 flex items-center gap-3 border-b pb-5 ${
+            darkMode ? "border-gray-700" : "border-gray-200"
+          }`}
+        >
           <button
             type="button"
-            className="
-              hidden
-              h-[42px]
-              w-[42px]
-              shrink-0
-              items-center
-              justify-center
-              border
-              border-[var(--border-color)]
-              bg-[var(--card-bg)]
-              text-[var(--text-primary)]
-              transition-all
-              hover:border-purple-500
-              hover:text-purple-500
-              max-[1023px]:flex
-            "
-            onClick={() => setSidebarOpen(true)}
+            onClick={() => navigate("/tasks")}
+            className="flex h-10 w-10 shrink-0 items-center justify-center bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 text-white shadow-md transition hover:brightness-125"
+            title="Back to Tasks"
+          >
+            <ArrowLeft size={22} />
+          </button>
+          <div className="min-w-0 flex-1">
+            <h1 className={`text-2xl font-bold ${textClass}`}>Edit Task</h1>
+
+            <p className={`mt-1 text-sm ${mutedClass}`}>
+              Update your task information
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="flex items-center justify-center bg-gradient-to-r from-indigo-700 to-purple-700 p-2 text-white lg:hidden"
             aria-label="Open sidebar"
           >
             <Menu size={20} />
           </button>
-
-          {/* BACK BUTTON */}
-          <button
-            type="button"
-            className="
-              flex
-              h-[42px]
-              w-[42px]
-              shrink-0
-              items-center
-              justify-center
-              border
-              border-[var(--border-color)]
-              bg-[var(--card-bg)]
-              text-[var(--text-primary)]
-              transition-all
-              hover:border-purple-500
-              hover:bg-[var(--primary)]
-              hover:text-white
-            "
-            onClick={() => navigate(-1)}
-            title="Go Back"
-          >
-            <ArrowLeft size={22} />
-          </button>
-
-          <h2 className="m-0 text-[25px] font-bold text-[var(--text-primary)] max-[768px]:text-[21px] max-[480px]:text-[19px]">
-            Edit Task
-          </h2>
-
         </div>
 
-        {/* EDIT TASK FORM */}
-        <form onSubmit={handleSubmit}>
+        {/* FORM CARD */}
+        <div
+          className={`w-full border p-4 shadow-sm sm:p-6 lg:p-8 ${cardClass}`}
+        >
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {/* CUSTOMER / DATE / TIME */}
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+              <div>
+                <label className={labelClass}>
+                  Customer <span className="text-red-500">*</span>
+                </label>
 
-          {/* CUSTOMER, DATE AND TIME */}
-          <div className="
-            mb-6
-            grid
-            grid-cols-3
-            gap-[22px]
-            max-[1024px]:grid-cols-2
-            max-[768px]:grid-cols-1
-            max-[768px]:gap-0
-          ">
+                <select
+                  name="customer"
+                  value={formData.customer}
+                  onChange={handleChange}
+                  className={inputClass}
+                  required
+                >
+                  <option value="">Select Customer</option>
+                  <option value="Customer 1">Customer 1</option>
+                  <option value="Customer 2">Customer 2</option>
+                  <option value="Customer 3">Customer 3</option>
+                </select>
+              </div>
 
-            {/* CUSTOMER */}
-            <div className="mb-[22px] flex flex-col gap-[9px]">
+              <div>
+                <label className={labelClass}>
+                  Alert Date <span className="text-red-500">*</span>
+                </label>
 
-              <label className={labelClass}>
-                Customer
-              </label>
+                <input
+                  type="date"
+                  name="alertDate"
+                  value={formData.alertDate}
+                  onChange={handleChange}
+                  className={inputClass}
+                  required
+                />
+              </div>
 
-              <select
-                name="customer"
-                value={formData.customer}
+              <div>
+                <label className={labelClass}>
+                  Alert Time <span className="text-red-500">*</span>
+                </label>
+
+                <input
+                  type="time"
+                  name="alertTime"
+                  value={formData.alertTime}
+                  onChange={handleChange}
+                  className={inputClass}
+                  required
+                />
+              </div>
+            </div>
+
+            {/* STATUS / TYPE */}
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              <div>
+                <label className={labelClass}>
+                  Status <span className="text-red-500">*</span>
+                </label>
+
+                <select
+                  name="status"
+                  value={formData.status}
+                  onChange={handleChange}
+                  className={inputClass}
+                  required
+                >
+                  <option value="">Select Status</option>
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+
+              <div>
+                <label className={labelClass}>
+                  Type <span className="text-red-500">*</span>
+                </label>
+
+                <select
+                  name="type"
+                  value={formData.type}
+                  onChange={handleChange}
+                  className={inputClass}
+                  required
+                >
+                  <option value="">Select Type</option>
+                  <option value="Call">Call</option>
+                  <option value="Meeting">Meeting</option>
+                  <option value="Follow Up">Follow Up</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            {/* NOTE */}
+            <div>
+              <label className={labelClass}>Note</label>
+
+              <textarea
+                name="note"
+                value={formData.note}
                 onChange={handleChange}
-                required
-                className={fieldClass + " cursor-pointer"}
+                rows={5}
+                placeholder="Enter task details..."
+                className={`${inputClass} resize-y`}
+              />
+            </div>
+
+            {/* BUTTONS */}
+            <div
+              className={`flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-start ${
+                darkMode ? "border-gray-700" : "border-gray-200"
+              }`}
+            >
+              <button
+                type="submit"
+                disabled={loading}
+                className={primaryButton}
               >
-                <option value="">Select Customer</option>
-                <option value="Customer 1">Customer 1</option>
-                <option value="Customer 2">Customer 2</option>
-                <option value="Customer 3">Customer 3</option>
-              </select>
-
+                <Save size={17} />
+                {loading ? "Updating..." : "Update Task"}
+              </button>
             </div>
-
-            {/* ALERT DATE */}
-            <div className="mb-[22px] flex flex-col gap-[9px]">
-
-              <label className={labelClass}>
-                Alert Date
-              </label>
-
-              <input
-                type="date"
-                name="alertDate"
-                value={formData.alertDate}
-                onChange={handleChange}
-                required
-                className={fieldClass}
-              />
-
-            </div>
-
-            {/* ALERT TIME */}
-            <div className="mb-[22px] flex flex-col gap-[9px]">
-
-              <label className={labelClass}>
-                Alert Time
-              </label>
-
-              <input
-                type="time"
-                name="alertTime"
-                value={formData.alertTime}
-                onChange={handleChange}
-                required
-                className={fieldClass}
-              />
-
-            </div>
-
-          </div>
-
-          {/* STATUS */}
-          <div className="mb-[22px] flex max-w-[420px] flex-col gap-[9px] max-[768px]:max-w-full">
-
-            <label className={labelClass}>
-              Status
-            </label>
-
-            <select
-              name="status"
-              value={formData.status}
-              onChange={handleChange}
-              required
-              className={fieldClass + " cursor-pointer"}
-            >
-              <option value="">Select Status</option>
-              <option value="Pending">Pending</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Completed">Completed</option>
-            </select>
-
-          </div>
-
-          {/* NOTE */}
-          <div className="mb-[22px] flex w-full flex-col gap-[9px]">
-
-            <label className={labelClass}>
-              Note
-            </label>
-
-            <textarea
-              name="note"
-              value={formData.note}
-              onChange={handleChange}
-              rows="4"
-              placeholder="Enter note"
-              className="
-                min-h-[120px]
-                w-full
-                resize-y
-                border
-                border-[var(--input-border)]
-                bg-[var(--input-bg)]
-                px-3.5
-                py-3
-                text-sm
-                text-[var(--input-text)]
-                outline-none
-                transition-all
-                duration-200
-                placeholder:text-[var(--input-placeholder)]
-                focus:border-purple-500
-                focus:ring-1
-                focus:ring-purple-500/20
-              "
-            />
-
-          </div>
-
-          {/* TYPE */}
-          <div className="mb-[22px] mt-[5px] flex max-w-[420px] flex-col gap-[9px] max-[768px]:max-w-full">
-
-            <label className={labelClass}>
-              Type
-            </label>
-
-            <select
-              name="type"
-              value={formData.type}
-              onChange={handleChange}
-              required
-              className={fieldClass + " cursor-pointer"}
-            >
-              <option value="">Select Type</option>
-              <option value="Call">Call</option>
-              <option value="Meeting">Meeting</option>
-              <option value="Follow Up">Follow Up</option>
-              <option value="Other">Other</option>
-            </select>
-
-          </div>
-
-          {/* UPDATE BUTTON */}
-          <button
-            type="submit"
-            disabled={!task}
-            className="
-              inline-flex
-              min-h-[46px]
-              items-center
-              justify-center
-              gap-[9px]
-              bg-[var(--primary)]
-              px-6
-              text-sm
-              font-semibold
-              text-white
-              transition-all
-              duration-200
-              hover:bg-[var(--primary-hover)]
-              hover:shadow-[var(--shadow-md)]
-              disabled:cursor-not-allowed
-              disabled:opacity-50
-              max-[480px]:w-full
-            "
-            style={{
-              background: "var(--primary-gradient)",
-            }}
-          >
-            <Save size={17} />
-            Update Task
-          </button>
-
-        </form>
-
+          </form>
+        </div>
       </main>
     </div>
   );
