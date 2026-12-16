@@ -1,60 +1,84 @@
 
 import { useNavigate } from "react-router-dom";
-import { AlertTriangle, ArrowLeft, Home } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Home,
+} from "lucide-react";
 
 function NotFound() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-[25px] text-center font-inherit bg-gradient-to-br from-[#f5f0ff] via-[#eee5ff] to-[#e4d9ff] text-[#1e1235]">
-
+    <div
+      className="flex min-h-screen w-full items-center justify-center p-[25px] text-center"
+      style={{
+        background: "var(--app-bg)",
+        color: "var(--app-heading)",
+      }}
+    >
       <div className="w-full max-w-[550px]">
 
         {/* ICON */}
-        <div className="flex items-center justify-center mb-[-8px]">
+        <div className="mb-[-8px] flex items-center justify-center">
           <AlertTriangle
             size={35}
-            className="text-[#6d28d9]"
+            style={{ color: "var(--primary)" }}
           />
         </div>
 
         {/* 404 HEADING */}
-        <h1 className="m-0 text-[clamp(50px,20vw,100px)] leading-none font-extrabold tracking-[-8px] text-[#6d28d9] drop-shadow-[0_0_35px_rgba(139,92,246,0.25)]">
+        <h1
+          className="m-0 text-[clamp(50px,20vw,100px)] font-extrabold leading-none tracking-[-8px]"
+          style={{
+            color: "var(--primary)",
+            textShadow: "0 0 35px rgba(139,92,246,0.25)",
+          }}
+        >
           404
         </h1>
 
         {/* SUB HEADING */}
-        <h2 className="mt-5 mb-3 text-[clamp(24px,5vw,36px)] font-extrabold text-[#241044]">
+        <h2
+          className="mb-3 mt-5 text-[clamp(24px,5vw,36px)] font-extrabold"
+          style={{ color: "var(--app-heading)" }}
+        >
           Page Not Found
         </h2>
 
         {/* DESCRIPTION */}
-        <p className="max-w-[420px] mx-auto text-[15px] leading-[1.7] text-[#625477]">
+        <p
+          className="mx-auto max-w-[420px] text-[15px] leading-[1.7]"
+          style={{ color: "var(--app-muted)" }}
+        >
           Sorry! The page you are looking for doesn't exist
           or is currently unavailable.
         </p>
 
         {/* BUTTONS */}
-        <div className="flex justify-center flex-wrap gap-[15px] mt-[30px] max-[480px]:flex-col">
+        <div className="mt-[30px] flex flex-wrap justify-center gap-[15px] max-[480px]:flex-col">
 
+          {/* GO BACK */}
           <button
+            type="button"
             onClick={() => navigate(-1)}
-            className="min-w-[145px] px-5 py-[13px] inline-flex items-center justify-center gap-[9px] border border-[#7c3aed] bg-gradient-to-br from-[#6d28d9] via-[#9333ea] to-[#7e22ce] text-white text-sm font-bold cursor-pointer transition-all duration-300 hover:bg-gradient-to-br hover:from-[#4c1d95] hover:to-[#7e22ce] hover:shadow-[0_8px_22px_rgba(109,40,217,0.3)] hover:-translate-y-0.5 max-[480px]:w-full"
+            className="global-btn inline-flex min-w-[145px] items-center justify-center gap-[9px] px-5 py-[13px] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-lg max-[480px]:w-full"
           >
             <ArrowLeft size={18} />
             Go Back
           </button>
 
+          {/* DASHBOARD */}
           <button
+            type="button"
             onClick={() => navigate("/dashboard")}
-            className="min-w-[145px] px-5 py-[13px] inline-flex items-center justify-center gap-[9px] border border-[#7c3aed] bg-gradient-to-br from-[#6d28d9] via-[#9333ea] to-[#7e22ce] text-white text-sm font-bold cursor-pointer transition-all duration-300 hover:bg-gradient-to-br hover:from-[#4c1d95] hover:to-[#7e22ce] hover:shadow-[0_8px_22px_rgba(109,40,217,0.3)] hover:-translate-y-0.5 max-[480px]:w-full"
+            className="global-btn inline-flex min-w-[145px] items-center justify-center gap-[9px] px-5 py-[13px] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-lg max-[480px]:w-full"
           >
             <Home size={18} />
             Dashboard
           </button>
 
         </div>
-
       </div>
     </div>
   );

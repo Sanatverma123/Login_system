@@ -16,13 +16,15 @@ import {
 
 import Sidebar from "../../../components/Sidebar/Sidebar.jsx";
 import Navbar from "../../../components/Navbar/Navbar.jsx";
-import { showSuccess, showError } from "../../../components/Toast.jsx";
-import { useTheme } from "../../context/ThemeContext.jsx";
+
+import {
+  showSuccess,
+  showError,
+} from "../../../components/Toast.jsx";
 
 export default function EditEmployee() {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { darkMode } = useTheme();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -56,7 +58,7 @@ export default function EditEmployee() {
       setFormData({
         name: employee.name || "",
         email: employee.email || "",
-        mobile: employee.mobile || employee.phone || "",
+        mobile: employee.mobile || employee.mobileNumber || employee.phone || "",
         address: employee.address || "",
       });
     } catch (error) {
@@ -190,35 +192,48 @@ export default function EditEmployee() {
     }
   };
 
-  // Theme Classes
-  const inputWrapper = `flex min-h-12 w-full items-center gap-3 border px-4 transition-all duration-300 focus-within:border-purple-500 focus-within:ring-2 focus-within:ring-purple-500/10 ${
-    darkMode
-      ? "border-purple-500/30 bg-[#10091d]"
-      : "border-purple-200 bg-[#faf8ff]"
-  }`;
+  // GLOBAL INPUT STYLES
+  const inputWrapper = `
+    flex min-h-12 w-full items-center gap-3
+    rounded-[var(--global-radius)]
+    border border-[var(--app-border)]
+    bg-[var(--app-input)]
+    px-4
+    transition-all duration-300
+    focus-within:border-[var(--primary)]
+    focus-within:ring-2
+    focus-within:ring-[var(--primary)]/10
+  `;
 
-  const inputClass = `w-full min-w-0 border-0 bg-transparent py-3 text-sm outline-none ${
-    darkMode
-      ? "text-purple-50 placeholder:text-gray-500"
-      : "text-[#281344] placeholder:text-gray-400"
-  }`;
+  const inputClass = `
+    w-full min-w-0 border-0 bg-transparent py-3
+    text-sm text-[var(--app-heading)]
+    outline-none
+    placeholder:text-[var(--app-muted)]
+  `;
 
-  const labelClass = `text-sm font-semibold ${
-    darkMode ? "text-purple-100" : "text-[#38234f]"
-  }`;
+  const labelClass = `
+    text-sm font-semibold text-[var(--app-heading)]
+  `;
 
-  const iconClass = `shrink-0 ${
-    darkMode ? "text-purple-400" : "text-purple-700"
-  }`;
+  const iconClass = `
+    shrink-0 text-[var(--primary)]
+  `;
+
+  const buttonClass = `
+    inline-flex min-h-12 items-center justify-center gap-2
+    rounded-[var(--global-radius)]
+    bg-[var(--primary)]
+    px-7 py-3
+    text-sm font-bold text-white
+    shadow-[var(--global-shadow)]
+    transition duration-300
+    hover:bg-[var(--primary-hover)]
+  `;
 
   return (
-    <div
-      className={`min-h-screen w-full transition-colors duration-300 ${
-        darkMode
-          ? "bg-[#0b0615] text-[#f3eaff]"
-          : "bg-[#f7f2fe] text-[#281344]"
-      }`}
-    >
+    <div className="min-h-screen w-full bg-[var(--app-bg)] text-[var(--app-heading)] transition-colors duration-300">
+
       {/* SIDEBAR */}
       <Sidebar
         activeMenu="Employees"
@@ -238,55 +253,37 @@ export default function EditEmployee() {
           <button
             type="button"
             onClick={() => navigate("/employees")}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-gradient-to-r from-[#4c1d95] via-[#7e22ce] to-[#9333ea] text-white transition hover:brightness-110"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
             title="Back to Employees"
           >
             <ArrowLeft size={20} />
           </button>
 
-          <div
-            className={`h-11 w-0.5 shrink-0 ${
-              darkMode ? "bg-purple-500/50" : "bg-purple-200"
-            }`}
-          />
+          <div className="h-11 w-0.5 shrink-0 bg-[var(--app-border)]" />
 
           <div>
-            <h1
-              className={`text-xl font-extrabold tracking-tight sm:text-2xl ${
-                darkMode ? "text-white" : "text-[#251044]"
-              }`}
-            >
+            <h1 className="text-xl font-extrabold tracking-tight text-[var(--app-heading)] sm:text-2xl">
               Edit Employee
             </h1>
 
-            <p
-              className={`mt-1 text-xs sm:text-sm ${
-                darkMode ? "text-purple-300" : "text-gray-500"
-              }`}
-            >
+            <p className="mt-1 text-xs text-[var(--app-muted)] sm:text-sm">
               Update employee information
             </p>
           </div>
+
         </div>
 
-        {/* EMPLOYEE DETAILS FORM */}
+        {/* EMPLOYEE DETAILS CARD */}
         <div>
+
           <form onSubmit={handleSubmit}>
 
             <div className="mb-6">
-              <h2
-                className={`text-lg font-bold ${
-                  darkMode ? "text-white" : "text-[#251044]"
-                }`}
-              >
+              <h2 className="text-lg font-bold text-[var(--app-heading)]">
                 Employee Information
               </h2>
 
-              <p
-                className={`mt-1 text-xs ${
-                  darkMode ? "text-purple-300" : "text-gray-500"
-                }`}
-              >
+              <p className="mt-1 text-xs text-[var(--app-muted)]">
                 Edit the employee details below.
               </p>
             </div>
@@ -295,7 +292,9 @@ export default function EditEmployee() {
 
               {/* NAME */}
               <div className="flex min-w-0 flex-col gap-2">
-                <label className={labelClass}>Employee Name *</label>
+                <label className={labelClass}>
+                  Employee Name *
+                </label>
 
                 <div className={inputWrapper}>
                   <User size={18} className={iconClass} />
@@ -314,7 +313,9 @@ export default function EditEmployee() {
 
               {/* MOBILE */}
               <div className="flex min-w-0 flex-col gap-2">
-                <label className={labelClass}>Mobile Number *</label>
+                <label className={labelClass}>
+                  Mobile Number *
+                </label>
 
                 <div className={inputWrapper}>
                   <Phone size={18} className={iconClass} />
@@ -334,7 +335,9 @@ export default function EditEmployee() {
 
               {/* EMAIL */}
               <div className="flex min-w-0 flex-col gap-2">
-                <label className={labelClass}>Email Address *</label>
+                <label className={labelClass}>
+                  Email Address *
+                </label>
 
                 <div className={inputWrapper}>
                   <Mail size={18} className={iconClass} />
@@ -353,10 +356,15 @@ export default function EditEmployee() {
 
               {/* ADDRESS */}
               <div className="flex min-w-0 flex-col gap-2 min-[651px]:col-span-2">
-                <label className={labelClass}>Address *</label>
+                <label className={labelClass}>
+                  Address *
+                </label>
 
                 <div className={`${inputWrapper} items-start pt-3`}>
-                  <MapPin size={18} className={`mt-1 ${iconClass}`} />
+                  <MapPin
+                    size={18}
+                    className={`mt-1 ${iconClass}`}
+                  />
 
                   <textarea
                     name="address"
@@ -369,53 +377,37 @@ export default function EditEmployee() {
                   />
                 </div>
               </div>
+
             </div>
 
             {/* SAVE DETAILS BUTTON */}
-            <div
-              className={`mt-8 flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-start ${
-                darkMode
-                  ? "border-purple-500/20"
-                  : "border-purple-100"
-              }`}
-            >
-              <button
-                type="submit"
-                className="inline-flex min-h-12 items-center justify-center gap-2 bg-gradient-to-r from-[#6500C9] via-[#7e22ce] to-[#A000FF] px-7 py-3 text-sm font-bold text-white shadow-md transition hover:brightness-110"
-              >
+            <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[var(--app-border)] pt-6 sm:flex-row sm:justify-start">
+
+              <button type="submit" className={buttonClass}>
                 <Save size={18} />
                 Save Changes
               </button>
+
             </div>
           </form>
 
-          {/* PASSWORD SECTION - BELOW SAVE BUTTON */}
-          <div
-            className={`mt-8 border-t pt-7 ${
-              darkMode
-                ? "border-purple-500/20"
-                : "border-purple-100"
-            }`}
-          >
-            <h2
-              className={`text-lg font-bold ${
-                darkMode ? "text-white" : "text-[#251044]"
-              }`}
-            >
+          {/* PASSWORD SECTION */}
+          <div className="mt-8 border-t border-[var(--app-border)] pt-7">
+
+            <h2 className="text-lg font-bold text-[var(--app-heading)]">
               Change Password
             </h2>
 
-            <p
-              className={`mb-5 mt-1 text-xs ${
-                darkMode ? "text-purple-300" : "text-gray-500"
-              }`}
-            >
+            <p className="mb-5 mt-1 text-xs text-[var(--app-muted)]">
               Enter a new password to update employee login details.
             </p>
 
             <form onSubmit={handlePasswordUpdate}>
+
               <div className="flex min-w-0 flex-col gap-2">
-                <label className={labelClass}>New Password *</label>
+                <label className={labelClass}>
+                  New Password *
+                </label>
 
                 <div className={inputWrapper}>
                   <Lock size={18} className={iconClass} />
@@ -431,7 +423,8 @@ export default function EditEmployee() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="shrink-0 text-xs font-bold text-purple-600 hover:text-purple-800"
+                    className="shrink-0 text-[var(--primary)] transition hover:text-[var(--primary-hover)]"
+                    title={showPassword ? "Hide Password" : "Show Password"}
                   >
                     {showPassword ? (
                       <EyeOff size={18} />
@@ -442,16 +435,16 @@ export default function EditEmployee() {
                 </div>
               </div>
 
-              <button
-                type="submit"
-                className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 bg-gradient-to-r from-[#6500C9] via-[#7e22ce] to-[#A000FF] px-7 py-3 text-sm font-bold text-white shadow-md transition hover:brightness-110"
-              >
+              <button type="submit" className={`${buttonClass} mt-6`}>
                 <Lock size={18} />
                 Update Password
               </button>
+
             </form>
           </div>
+
         </div>
+
       </main>
     </div>
   );

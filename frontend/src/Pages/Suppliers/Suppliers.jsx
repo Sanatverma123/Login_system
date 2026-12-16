@@ -18,11 +18,9 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar.jsx";
 import Sidebar from "../../components/Sidebar/Sidebar.jsx";
 import { showSuccess } from "../../components/Toast.jsx";
-import { useTheme } from "../context/ThemeContext.jsx";
 
 function Suppliers() {
   const navigate = useNavigate();
-  const { darkMode } = useTheme();
 
   const [expandedSupplier, setExpandedSupplier] = useState(null);
   const [search, setSearch] = useState("");
@@ -117,42 +115,33 @@ function Suppliers() {
     link.click();
 
     URL.revokeObjectURL(url);
+
     showSuccess("Supplier report downloaded!");
   };
 
-  // THEME CLASSES
-  const cardClass = darkMode
-    ? "border-gray-700 bg-[#191927]"
-    : "border-gray-200 bg-white";
+  // GLOBAL CSS CLASSES
+  const cardClass = "global-card overflow-hidden";
 
-  const textClass = darkMode
-    ? "text-gray-100"
-    : "text-gray-800";
+  const textClass = "text-[var(--app-heading)]";
 
-  const mutedClass = darkMode
-    ? "text-gray-400"
-    : "text-gray-500";
+  const mutedClass = "text-[var(--app-muted)]";
 
-  const rowClass = darkMode
-    ? "hover:bg-[#252538]"
-    : "hover:bg-purple-50";
+  const rowClass =
+    "transition-colors hover:bg-[var(--app-surface-soft)]";
 
-  const borderClass = darkMode
-    ? "border-gray-700"
-    : "border-gray-200";
+  const borderClass = "border-[var(--app-border)]";
 
-  const inputClass = darkMode
-    ? "border-gray-700 bg-[#252538] text-white placeholder:text-gray-500 focus:border-purple-500"
-    : "border-gray-300 bg-white text-gray-800 placeholder:text-gray-400 focus:border-purple-600";
+  const inputClass =
+    "global-input h-11 pl-10";
 
   const iconButton =
-    "flex items-center justify-center border-0 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 p-2 text-white transition-all duration-300 hover:brightness-125 active:scale-95";
+    "flex items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface)] p-2 text-[var(--app-heading)] transition hover:bg-[var(--app-surface-soft)]";
 
   const primaryButton =
-    "inline-flex min-h-11 items-center justify-center gap-2 border-0 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 px-4 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:brightness-125 active:scale-95";
+    "global-btn inline-flex min-h-11 items-center justify-center gap-2 px-4 text-sm";
 
   return (
-    <div className={`flex min-h-screen w-full overflow-x-hidden ${darkMode ? "bg-[#11111d]" : "bg-gray-50"}`}>
+    <div className="flex min-h-screen w-full overflow-x-hidden bg-[var(--app-bg)] text-[var(--app-heading)] transition-colors duration-300">
 
       {/* SIDEBAR */}
       <Sidebar
@@ -176,7 +165,7 @@ function Suppliers() {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="hidden shrink-0 items-center justify-center border-0 bg-gradient-to-r from-indigo-700 to-purple-800 p-2 text-white max-lg:flex"
+              className={`${iconButton} shrink-0 lg:hidden`}
               aria-label="Toggle sidebar"
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -212,7 +201,7 @@ function Suppliers() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search suppliers..."
-                className={`h-11 w-full border px-4 pl-10 text-sm outline-none transition-colors focus:ring-1 focus:ring-purple-500 sm:w-[230px] ${inputClass}`}
+                className={`${inputClass} w-full text-sm sm:w-[230px]`}
               />
             </div>
 
@@ -235,11 +224,12 @@ function Suppliers() {
               <Plus size={19} />
               Add Supplier
             </button>
+
           </div>
         </div>
 
         {/* SUPPLIER TABLE */}
-        <div className={`w-full overflow-hidden border shadow-lg ${cardClass}`}>
+        <div className={`w-full shadow-lg ${cardClass}`}>
 
           <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[850px] border-collapse text-left">
@@ -272,7 +262,7 @@ function Suppliers() {
                     <Fragment key={supplier.id}>
 
                       {/* SUPPLIER ROW */}
-                      <tr className={`transition-colors ${rowClass}`}>
+                      <tr className={rowClass}>
 
                         <td className={`border-b px-5 py-5 text-sm ${borderClass} ${textClass}`}>
                           {supplier.partyNames?.join(", ") || "-"}
@@ -316,9 +306,7 @@ function Suppliers() {
                                   ? "Hide Details"
                                   : "View Details"
                               }
-                               className={`flex items-center justify-center p-2 text-purple-500 transition hover:bg-purple-700 hover:text-white ${
-                                darkMode ? "bg-gray-800" : "bg-purple-50"
-                              }`}
+                              className={`${iconButton} text-purple-500 hover:border-purple-500 hover:bg-purple-700 hover:text-white`}
                               onClick={() =>
                                 setExpandedSupplier(
                                   expandedSupplier === supplier.id
@@ -338,7 +326,7 @@ function Suppliers() {
                             <button
                               type="button"
                               title="Edit"
-                              className="flex items-center justify-center bg-blue-500/10 p-2 text-blue-500 transition hover:bg-blue-600 hover:text-white"
+                              className="flex items-center justify-center border border-blue-500/20 bg-blue-500/10 p-2 text-blue-500 transition hover:bg-blue-600 hover:text-white"
                               onClick={() =>
                                 navigate(`/edit-supplier/${supplier.id}`)
                               }
@@ -350,11 +338,12 @@ function Suppliers() {
                             <button
                               type="button"
                               title="Delete"
-                               className="flex items-center justify-center bg-red-500/10 p-2 text-red-500 transition hover:bg-red-600 hover:text-white"
+                              className="flex items-center justify-center border border-red-500/20 bg-red-500/10 p-2 text-red-500 transition hover:bg-red-600 hover:text-white"
                               onClick={() => handleDelete(supplier.id)}
                             >
                               <Trash2 size={16} />
                             </button>
+
                           </div>
                         </td>
                       </tr>
@@ -366,7 +355,7 @@ function Suppliers() {
                             colSpan="6"
                             className={`border-b p-5 ${borderClass}`}
                           >
-                            <div className={`border p-5 shadow-sm ${darkMode ? "border-gray-700 bg-[#202033]" : "border-gray-200 bg-gray-50"}`}>
+                            <div className="global-card bg-[var(--app-surface-soft)] p-5 shadow-sm">
 
                               <h3 className={`mb-5 border-l-4 border-purple-600 pl-3 text-lg font-bold ${textClass}`}>
                                 Supplier Full Details
@@ -378,6 +367,7 @@ function Suppliers() {
                                   <strong className={`text-sm font-semibold ${mutedClass}`}>
                                     Party Names
                                   </strong>
+
                                   <p className={`mt-2 break-words text-sm ${textClass}`}>
                                     {supplier.partyNames?.join(", ") || "N/A"}
                                   </p>
@@ -387,6 +377,7 @@ function Suppliers() {
                                   <strong className={`text-sm font-semibold ${mutedClass}`}>
                                     Phone Numbers
                                   </strong>
+
                                   <p className={`mt-2 break-words text-sm ${textClass}`}>
                                     {supplier.phoneNumbers?.join(", ") || "N/A"}
                                   </p>
@@ -396,6 +387,7 @@ function Suppliers() {
                                   <strong className={`text-sm font-semibold ${mutedClass}`}>
                                     GST Number
                                   </strong>
+
                                   <p className={`mt-2 break-words text-sm ${textClass}`}>
                                     {supplier.gstNumber || "N/A"}
                                   </p>
@@ -405,6 +397,7 @@ function Suppliers() {
                                   <strong className={`text-sm font-semibold ${mutedClass}`}>
                                     Created At
                                   </strong>
+
                                   <p className={`mt-2 text-sm ${textClass}`}>
                                     {supplier.createdAt
                                       ? new Date(supplier.createdAt).toLocaleDateString()
@@ -416,6 +409,7 @@ function Suppliers() {
                                   <strong className={`text-sm font-semibold ${mutedClass}`}>
                                     Ship To Address
                                   </strong>
+
                                   <div
                                     className={`mt-2 break-words text-sm [&_img]:h-auto [&_img]:max-w-full ${textClass}`}
                                     dangerouslySetInnerHTML={{
@@ -428,6 +422,7 @@ function Suppliers() {
                                   <strong className={`text-sm font-semibold ${mutedClass}`}>
                                     Bill From
                                   </strong>
+
                                   <div
                                     className={`mt-2 break-words text-sm [&_img]:h-auto [&_img]:max-w-full ${textClass}`}
                                     dangerouslySetInnerHTML={{
@@ -441,6 +436,7 @@ function Suppliers() {
                           </td>
                         </tr>
                       )}
+
                     </Fragment>
                   ))
                 ) : (

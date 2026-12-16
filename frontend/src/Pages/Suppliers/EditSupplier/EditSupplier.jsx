@@ -21,15 +21,17 @@ import {
   Menu,
 } from "lucide-react";
 
-import { showSuccess, showError } from "../../../components/Toast.jsx";
+import {
+  showSuccess,
+  showError,
+} from "../../../components/Toast.jsx";
+
 import Navbar from "../../../components/Navbar/Navbar.jsx";
 import Sidebar from "../../../components/Sidebar/Sidebar.jsx";
-import { useTheme } from "../../context/ThemeContext.jsx";
 
 function EditSupplier() {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { darkMode } = useTheme();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -41,24 +43,20 @@ function EditSupplier() {
   const shipEditorRef = useRef(null);
   const billEditorRef = useRef(null);
 
-  // THEME CLASSES
-  const textClass = darkMode ? "text-gray-100" : "text-gray-800";
-  const mutedClass = darkMode ? "text-gray-400" : "text-gray-500";
+  // GLOBAL CSS CLASSES
+  const textClass = "text-[var(--app-heading)]";
+  const mutedClass = "text-[var(--app-muted)]";
+  const borderClass = "border-[var(--app-border)]";
 
-  const inputClass = darkMode
-    ? "border-gray-700 bg-[#252538] text-white placeholder:text-gray-500 focus:border-purple-500"
-    : "border-gray-300 bg-white text-gray-800 placeholder:text-gray-400 focus:border-purple-600";
+  const inputClass = "global-input";
 
-  const sectionClass = darkMode
-    ? "border-gray-700 bg-[#191927]"
-    : "border-gray-200 bg-white";
-
-  const borderClass = darkMode
-    ? "border-gray-700"
-    : "border-gray-200";
+  const sectionClass = "global-card p-5 sm:p-6";
 
   const primaryButton =
-    "inline-flex items-center justify-center gap-2 border-0 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:brightness-125 active:scale-95";
+    "global-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm";
+
+  const toolbarButton =
+    "flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-heading)] transition-colors hover:bg-purple-700 hover:text-white";
 
   // LOAD SUPPLIER DATA
   useEffect(() => {
@@ -119,7 +117,9 @@ function EditSupplier() {
   };
 
   const removePartyName = (index) => {
-    setPartyNames((prev) => prev.filter((_, i) => i !== index));
+    setPartyNames((prev) =>
+      prev.filter((_, i) => i !== index)
+    );
   };
 
   const updatePartyName = (index, value) => {
@@ -134,7 +134,9 @@ function EditSupplier() {
   };
 
   const removePhoneNumber = (index) => {
-    setPhoneNumbers((prev) => prev.filter((_, i) => i !== index));
+    setPhoneNumbers((prev) =>
+      prev.filter((_, i) => i !== index)
+    );
   };
 
   const updatePhoneNumber = (index, value) => {
@@ -213,33 +215,34 @@ function EditSupplier() {
 
     suppliers[supplierIndex] = updatedSupplier;
 
-    localStorage.setItem("suppliers", JSON.stringify(suppliers));
+    try {
+      localStorage.setItem(
+        "suppliers",
+        JSON.stringify(suppliers)
+      );
 
-    showSuccess("Supplier updated successfully!");
+      showSuccess("Supplier updated successfully!");
 
-    setTimeout(() => {
-      navigate("/suppliers");
-    }, 700);
+      setTimeout(() => {
+        navigate("/suppliers");
+      }, 700);
+    } catch {
+      showError("Unable to update supplier!");
+    }
   };
 
   // EDITOR TOOLBAR
   const EditorToolbar = ({ editorRef }) => {
-    const toolbarButton =
-      `flex h-9 w-9 shrink-0 items-center justify-center border transition-colors ${
-        darkMode
-          ? "border-gray-700 bg-[#252538] text-gray-300 hover:bg-purple-700 hover:text-white"
-          : "border-gray-200 bg-gray-50 text-gray-700 hover:bg-purple-700 hover:text-white"
-      }`;
-
     return (
-      <div className={`flex flex-wrap items-center gap-1 border-b p-2 ${borderClass}`}>
+      <div className={`flex flex-wrap items-center gap-1 border-b bg-[var(--app-surface-soft)] p-2 ${borderClass}`}>
+
         <select
           aria-label="Text style"
           defaultValue="P"
           onChange={(e) =>
             handleFormat(editorRef, "formatBlock", e.target.value)
           }
-          className={`h-9 border px-2 text-sm outline-none ${inputClass}`}
+          className="global-input h-9 w-auto min-w-[110px] py-1 text-sm"
         >
           <option value="P">Normal</option>
           <option value="H1">Heading 1</option>
@@ -247,62 +250,119 @@ function EditSupplier() {
           <option value="H3">Heading 3</option>
         </select>
 
-        <button type="button" title="Bold" className={toolbarButton} onClick={() => handleFormat(editorRef, "bold")}>
+        <button
+          type="button"
+          title="Bold"
+          className={toolbarButton}
+          onClick={() => handleFormat(editorRef, "bold")}
+        >
           <Bold size={15} />
         </button>
 
-        <button type="button" title="Italic" className={toolbarButton} onClick={() => handleFormat(editorRef, "italic")}>
+        <button
+          type="button"
+          title="Italic"
+          className={toolbarButton}
+          onClick={() => handleFormat(editorRef, "italic")}
+        >
           <Italic size={15} />
         </button>
 
-        <button type="button" title="Underline" className={toolbarButton} onClick={() => handleFormat(editorRef, "underline")}>
+        <button
+          type="button"
+          title="Underline"
+          className={toolbarButton}
+          onClick={() => handleFormat(editorRef, "underline")}
+        >
           <Underline size={15} />
         </button>
 
-        <button type="button" title="Strikethrough" className={toolbarButton} onClick={() => handleFormat(editorRef, "strikeThrough")}>
+        <button
+          type="button"
+          title="Strikethrough"
+          className={toolbarButton}
+          onClick={() => handleFormat(editorRef, "strikeThrough")}
+        >
           <Strikethrough size={15} />
         </button>
 
-        <button type="button" title="Bullet List" className={toolbarButton} onClick={() => handleFormat(editorRef, "insertUnorderedList")}>
+        <button
+          type="button"
+          title="Bullet List"
+          className={toolbarButton}
+          onClick={() =>
+            handleFormat(editorRef, "insertUnorderedList")
+          }
+        >
           <List size={16} />
         </button>
 
-        <button type="button" title="Numbered List" className={toolbarButton} onClick={() => handleFormat(editorRef, "insertOrderedList")}>
+        <button
+          type="button"
+          title="Numbered List"
+          className={toolbarButton}
+          onClick={() =>
+            handleFormat(editorRef, "insertOrderedList")
+          }
+        >
           <ListOrdered size={16} />
         </button>
 
-        <button type="button" title="Align Left" className={toolbarButton} onClick={() => handleFormat(editorRef, "justifyLeft")}>
+        <button
+          type="button"
+          title="Align Left"
+          className={toolbarButton}
+          onClick={() => handleFormat(editorRef, "justifyLeft")}
+        >
           <AlignLeft size={15} />
         </button>
 
-        <button type="button" title="Align Center" className={toolbarButton} onClick={() => handleFormat(editorRef, "justifyCenter")}>
+        <button
+          type="button"
+          title="Align Center"
+          className={toolbarButton}
+          onClick={() => handleFormat(editorRef, "justifyCenter")}
+        >
           <AlignCenter size={15} />
         </button>
 
-        <button type="button" title="Align Right" className={toolbarButton} onClick={() => handleFormat(editorRef, "justifyRight")}>
+        <button
+          type="button"
+          title="Align Right"
+          className={toolbarButton}
+          onClick={() => handleFormat(editorRef, "justifyRight")}
+        >
           <AlignRight size={15} />
         </button>
 
-        <button type="button" title="Insert Link" className={toolbarButton} onClick={() => handleLink(editorRef)}>
+        <button
+          type="button"
+          title="Insert Link"
+          className={toolbarButton}
+          onClick={() => handleLink(editorRef)}
+        >
           <Link size={15} />
         </button>
 
-        <button type="button" title="Insert Image" className={toolbarButton} onClick={() => handleEditorImage(editorRef)}>
+        <button
+          type="button"
+          title="Insert Image"
+          className={toolbarButton}
+          onClick={() => handleEditorImage(editorRef)}
+        >
           <Image size={15} />
         </button>
+
       </div>
     );
   };
 
   // EDITOR INPUT CLASSES
-  const editorClass = `min-h-[150px] w-full p-4 text-sm outline-none ${
-    darkMode
-      ? "bg-[#252538] text-gray-100"
-      : "bg-white text-gray-800"
-  }`;
+  const editorClass =
+    "min-h-[150px] w-full bg-[var(--app-input)] p-4 text-sm text-[var(--app-heading)] outline-none";
 
   return (
-    <div className={`flex min-h-screen w-full overflow-x-hidden ${darkMode ? "bg-[#11111d]" : "bg-gray-50"}`}>
+    <div className="flex min-h-screen w-full overflow-x-hidden bg-[var(--app-bg)] text-[var(--app-heading)] transition-colors duration-300">
 
       {/* SIDEBAR */}
       <Sidebar
@@ -324,24 +384,24 @@ function EditSupplier() {
             type="button"
             onClick={() => setSidebarOpen(true)}
             aria-label="Open sidebar"
-            className="hidden shrink-0 items-center justify-center border-0 bg-gradient-to-r from-indigo-700 to-purple-800 p-2 text-white max-lg:flex"
+            className="flex shrink-0 items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface)] p-2 text-[var(--app-heading)] lg:hidden"
           >
             <Menu size={20} />
           </button>
 
           <button
             type="button"
-            onClick={() => navigate(-1)}
-            title="Go Back"
-            className="flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 text-white shadow-md transition-all duration-300 hover:brightness-125 active:scale-95"
+            onClick={() => navigate("/suppliers")}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
+            title="Back to Suppliers"
           >
-            <ArrowLeft size={22} />
+            <ArrowLeft size={20} />
           </button>
-
           <div>
             <h1 className={`text-2xl font-bold sm:text-[26px] ${textClass}`}>
               Edit Supplier
             </h1>
+
             <p className={`mt-1 text-sm ${mutedClass}`}>
               Update your supplier information
             </p>
@@ -349,93 +409,117 @@ function EditSupplier() {
         </div>
 
         {!supplier ? (
-          <div className={`border p-8 text-center ${sectionClass} ${mutedClass}`}>
+          <div className={`global-card p-8 text-center ${mutedClass}`}>
             Loading supplier details...
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6">
 
             {/* PARTY NAMES */}
-            <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
+            <section className={sectionClass}>
 
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+
                 <label className={`text-base font-bold ${textClass}`}>
                   Name of the Party
                 </label>
 
-                <button type="button" className={primaryButton} onClick={addPartyName}>
+                <button
+                  type="button"
+                  className={primaryButton}
+                  onClick={addPartyName}
+                >
                   <Plus size={16} />
                   Add Name
                 </button>
+
               </div>
 
               <div className="space-y-3">
                 {partyNames.map((name, index) => (
                   <div className="flex items-center gap-2" key={index}>
+
                     <input
                       type="text"
                       value={name}
-                      onChange={(e) => updatePartyName(index, e.target.value)}
+                      onChange={(e) =>
+                        updatePartyName(index, e.target.value)
+                      }
                       placeholder={`Enter name ${index + 1}`}
-                      className={`h-11 min-w-0 flex-1 border px-4 text-sm outline-none focus:ring-1 focus:ring-purple-500 ${inputClass}`}
+                      className={`${inputClass} min-w-0 flex-1`}
                     />
 
                     <button
                       type="button"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-red-600 text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center border border-red-500/20 bg-red-500/10 text-red-500 transition-colors hover:bg-red-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                       onClick={() => removePartyName(index)}
                       disabled={partyNames.length === 1}
                       aria-label="Remove party name"
                     >
                       <X size={16} />
                     </button>
+
                   </div>
                 ))}
               </div>
             </section>
 
             {/* PHONE NUMBERS */}
-            <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
+            <section className={sectionClass}>
 
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+
                 <label className={`text-base font-bold ${textClass}`}>
                   Phone Numbers
                 </label>
 
-                <button type="button" className={primaryButton} onClick={addPhoneNumber}>
+                <button
+                  type="button"
+                  className={primaryButton}
+                  onClick={addPhoneNumber}
+                >
                   <Plus size={16} />
                   Add Phone
                 </button>
+
               </div>
 
               <div className="space-y-3">
                 {phoneNumbers.map((phone, index) => (
                   <div className="flex items-center gap-2" key={index}>
+
                     <input
                       type="tel"
                       value={phone}
-                      onChange={(e) => updatePhoneNumber(index, e.target.value)}
+                      onChange={(e) =>
+                        updatePhoneNumber(index, e.target.value)
+                      }
                       placeholder={`Enter phone number ${index + 1}`}
-                      className={`h-11 min-w-0 flex-1 border px-4 text-sm outline-none focus:ring-1 focus:ring-purple-500 ${inputClass}`}
+                      className={`${inputClass} min-w-0 flex-1`}
                     />
 
                     <button
                       type="button"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-red-600 text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center border border-red-500/20 bg-red-500/10 text-red-500 transition-colors hover:bg-red-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                       onClick={() => removePhoneNumber(index)}
                       disabled={phoneNumbers.length === 1}
                       aria-label="Remove phone number"
                     >
                       <X size={16} />
                     </button>
+
                   </div>
                 ))}
               </div>
             </section>
 
             {/* GST NUMBER */}
-            <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
-              <label htmlFor="supplier-gst" className={`mb-3 block text-base font-bold ${textClass}`}>
+            <section className={sectionClass}>
+
+              <label
+                htmlFor="supplier-gst"
+                className={`mb-3 block text-base font-bold ${textClass}`}
+              >
                 GST Number
               </label>
 
@@ -443,19 +527,24 @@ function EditSupplier() {
                 id="supplier-gst"
                 type="text"
                 value={gstNumber}
-                onChange={(e) => setGstNumber(e.target.value.toUpperCase())}
+                onChange={(e) =>
+                  setGstNumber(e.target.value.toUpperCase())
+                }
                 placeholder="Enter GST Number"
-                className={`h-11 w-full border px-4 text-sm uppercase outline-none focus:ring-1 focus:ring-purple-500 ${inputClass}`}
+                className={`${inputClass} uppercase`}
               />
+
             </section>
 
             {/* SHIP TO ADDRESS */}
-            <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
+            <section className={sectionClass}>
+
               <label className={`mb-3 block text-base font-bold ${textClass}`}>
                 Ship To Address
               </label>
 
-              <div className={`overflow-hidden border ${borderClass}`}>
+              <div className={`global-card overflow-hidden ${borderClass}`}>
+
                 <EditorToolbar editorRef={shipEditorRef} />
 
                 <div
@@ -467,16 +556,19 @@ function EditSupplier() {
                   aria-label="Ship To Address"
                   aria-multiline="true"
                 />
+
               </div>
             </section>
 
             {/* BILL FROM */}
-            <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
+            <section className={sectionClass}>
+
               <label className={`mb-3 block text-base font-bold ${textClass}`}>
                 Bill From
               </label>
 
-              <div className={`overflow-hidden border ${borderClass}`}>
+              <div className={`global-card overflow-hidden ${borderClass}`}>
+
                 <EditorToolbar editorRef={billEditorRef} />
 
                 <div
@@ -488,11 +580,13 @@ function EditSupplier() {
                   aria-label="Bill From"
                   aria-multiline="true"
                 />
+
               </div>
             </section>
 
             {/* UPDATE BUTTON */}
             <div className="flex justify-start">
+
               <button
                 type="submit"
                 className={`${primaryButton} min-h-12 px-6`}
@@ -501,6 +595,7 @@ function EditSupplier() {
                 <Save size={18} />
                 Update Supplier
               </button>
+
             </div>
 
           </form>

@@ -24,11 +24,9 @@ import {
 import { showSuccess, showError } from "../../../components/Toast.jsx";
 import Sidebar from "../../../components/Sidebar/Sidebar.jsx";
 import Navbar from "../../../components/Navbar/Navbar.jsx";
-import { useTheme } from "../../context/ThemeContext.jsx";
 
 function AddSupplier() {
   const navigate = useNavigate();
-  const { darkMode } = useTheme();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -38,30 +36,6 @@ function AddSupplier() {
 
   const shipEditorRef = useRef(null);
   const billEditorRef = useRef(null);
-
-  // THEME CLASSES
-  const textClass = darkMode
-    ? "text-gray-100"
-    : "text-gray-800";
-
-  const mutedClass = darkMode
-    ? "text-gray-400"
-    : "text-gray-500";
-
-  const sectionClass = darkMode
-    ? "border-gray-700 bg-[#191927]"
-    : "border-gray-200 bg-white";
-
-  const borderClass = darkMode
-    ? "border-gray-700"
-    : "border-gray-200";
-
-  const inputClass = darkMode
-    ? "border-gray-700 bg-[#252538] text-white placeholder:text-gray-500 focus:border-purple-500"
-    : "border-gray-300 bg-white text-gray-800 placeholder:text-gray-400 focus:border-purple-600";
-
-  const primaryButton =
-    "inline-flex min-h-10 items-center justify-center gap-2 border-0 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 px-4 py-2 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:brightness-125 active:scale-95";
 
   // PARTY NAME HANDLERS
   const addPartyName = () => {
@@ -175,14 +149,11 @@ function AddSupplier() {
 
   // EDITOR TOOLBAR
   const EditorToolbar = ({ editorRef }) => {
-    const toolbarButton = `flex h-9 w-9 shrink-0 items-center justify-center border transition-colors ${
-      darkMode
-        ? "border-gray-700 bg-[#252538] text-gray-300 hover:bg-purple-700 hover:text-white"
-        : "border-gray-200 bg-gray-50 text-gray-700 hover:bg-purple-700 hover:text-white"
-    }`;
+    const toolbarButton =
+      "flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface-soft)] text-[var(--app-text)] transition-colors hover:bg-[var(--primary)] hover:text-white";
 
     return (
-      <div className={`flex flex-wrap items-center gap-1 border-b p-2 ${borderClass}`}>
+      <div className="flex flex-wrap items-center gap-1 border-b border-[var(--app-border)] p-2">
 
         <select
           aria-label="Text style"
@@ -190,7 +161,7 @@ function AddSupplier() {
           onChange={(e) =>
             handleFormat(editorRef, "formatBlock", e.target.value)
           }
-          className={`h-9 border px-2 text-sm outline-none ${inputClass}`}
+          className="global-input h-9 w-auto min-w-[110px] py-1 text-sm"
         >
           <option value="P">Normal</option>
           <option value="H1">Heading 1</option>
@@ -257,17 +228,12 @@ function AddSupplier() {
     );
   };
 
-  // EDITOR INPUT
-  const editorClass = `min-h-[150px] w-full p-4 text-sm outline-none ${
-    darkMode
-      ? "bg-[#252538] text-gray-100"
-      : "bg-white text-gray-800"
-  }`;
+  // EDITOR STYLE
+  const editorClass =
+    "min-h-[150px] w-full bg-[var(--app-input)] p-4 text-sm text-[var(--app-heading)] outline-none";
 
   return (
-    <div className={`flex min-h-screen w-full overflow-x-hidden ${
-      darkMode ? "bg-[#11111d]" : "bg-gray-50"
-    }`}>
+    <div className="flex min-h-screen w-full overflow-x-hidden bg-[var(--app-bg)]">
 
       {/* SIDEBAR */}
       <Sidebar
@@ -289,26 +255,26 @@ function AddSupplier() {
             type="button"
             onClick={() => setSidebarOpen(true)}
             aria-label="Open sidebar"
-            className="hidden shrink-0 items-center justify-center border-0 bg-gradient-to-r from-indigo-700 to-purple-800 p-2 text-white max-lg:flex"
+            className="hidden shrink-0 items-center justify-center border-0 bg-[var(--primary)] p-2 text-white hover:bg-[var(--primary-hover)] max-lg:flex"
           >
             <Menu size={20} />
           </button>
 
           <button
             type="button"
-            onClick={() => navigate(-1)}
-            title="Go Back"
-            className="flex h-10 w-10 shrink-0 items-center justify-center border-0 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 text-white shadow-md transition-all duration-300 hover:brightness-125 active:scale-95"
+            onClick={() => navigate("/suppliers")}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
+            title="Back to Suppliers"
           >
-            <ArrowLeft size={22} />
+            <ArrowLeft size={20} />
           </button>
 
           <div>
-            <h1 className={`text-2xl font-bold sm:text-[26px] ${textClass}`}>
+            <h1 className="text-2xl font-bold text-[var(--app-heading)] sm:text-[26px]">
               Add Supplier
             </h1>
 
-            <p className={`mt-1 text-sm ${mutedClass}`}>
+            <p className="mt-1 text-sm text-[var(--app-muted)]">
               Add new supplier information
             </p>
           </div>
@@ -317,18 +283,18 @@ function AddSupplier() {
         <form onSubmit={handleSubmit} className="space-y-6">
 
           {/* PARTY NAMES */}
-          <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
+          <section className="global-card p-5 sm:p-6">
 
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
 
-              <label className={`text-base font-bold ${textClass}`}>
+              <label className="text-base font-bold text-[var(--app-heading)]">
                 Name of the Party
               </label>
 
               <button
                 type="button"
                 onClick={addPartyName}
-                className={primaryButton}
+                className="global-btn inline-flex items-center justify-center gap-2 px-4 text-sm"
               >
                 <Plus size={16} />
                 Add Name
@@ -347,7 +313,7 @@ function AddSupplier() {
                       updatePartyName(index, e.target.value)
                     }
                     placeholder={`Enter name ${index + 1}`}
-                    className={`h-11 min-w-0 flex-1 border px-4 text-sm outline-none focus:ring-1 focus:ring-purple-500 ${inputClass}`}
+                    className="global-input h-11 min-w-0 flex-1 px-4 text-sm"
                   />
 
                   <button
@@ -366,18 +332,18 @@ function AddSupplier() {
           </section>
 
           {/* PHONE NUMBERS */}
-          <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
+          <section className="global-card p-5 sm:p-6">
 
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
 
-              <label className={`text-base font-bold ${textClass}`}>
+              <label className="text-base font-bold text-[var(--app-heading)]">
                 Phone Numbers
               </label>
 
               <button
                 type="button"
                 onClick={addPhoneNumber}
-                className={primaryButton}
+                className="global-btn inline-flex items-center justify-center gap-2 px-4 text-sm"
               >
                 <Plus size={16} />
                 Add Phone
@@ -396,7 +362,7 @@ function AddSupplier() {
                       updatePhoneNumber(index, e.target.value)
                     }
                     placeholder={`Enter phone number ${index + 1}`}
-                    className={`h-11 min-w-0 flex-1 border px-4 text-sm outline-none focus:ring-1 focus:ring-purple-500 ${inputClass}`}
+                    className="global-input h-11 min-w-0 flex-1 px-4 text-sm"
                   />
 
                   <button
@@ -415,11 +381,11 @@ function AddSupplier() {
           </section>
 
           {/* GST NUMBER */}
-          <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
+          <section className="global-card p-5 sm:p-6">
 
             <label
               htmlFor="supplier-gst"
-              className={`mb-3 block text-base font-bold ${textClass}`}
+              className="mb-3 block text-base font-bold text-[var(--app-heading)]"
             >
               GST Number
             </label>
@@ -432,19 +398,19 @@ function AddSupplier() {
                 setGstNumber(e.target.value.toUpperCase())
               }
               placeholder="Enter GST Number"
-              className={`h-11 w-full border px-4 text-sm uppercase outline-none focus:ring-1 focus:ring-purple-500 ${inputClass}`}
+              className="global-input h-11 w-full px-4 text-sm uppercase"
             />
 
           </section>
 
           {/* SHIP TO ADDRESS */}
-          <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
+          <section className="global-card p-5 sm:p-6">
 
-            <label className={`mb-3 block text-base font-bold ${textClass}`}>
+            <label className="mb-3 block text-base font-bold text-[var(--app-heading)]">
               Ship To Address
             </label>
 
-            <div className={`overflow-hidden border ${borderClass}`}>
+            <div className="overflow-hidden border border-[var(--app-border)]">
               <EditorToolbar editorRef={shipEditorRef} />
 
               <div
@@ -462,13 +428,13 @@ function AddSupplier() {
           </section>
 
           {/* BILL FROM */}
-          <section className={`border p-5 shadow-sm sm:p-6 ${sectionClass}`}>
+          <section className="global-card p-5 sm:p-6">
 
-            <label className={`mb-3 block text-base font-bold ${textClass}`}>
+            <label className="mb-3 block text-base font-bold text-[var(--app-heading)]">
               Bill From
             </label>
 
-            <div className={`overflow-hidden border ${borderClass}`}>
+            <div className="overflow-hidden border border-[var(--app-border)]">
               <EditorToolbar editorRef={billEditorRef} />
 
               <div
@@ -479,7 +445,7 @@ function AddSupplier() {
                 aria-label="Bill From"
                 aria-multiline="true"
                 data-placeholder="Enter bill from address"
-                className={`${editorClass} empty:before:italic empty:before:text-gray-400 empty:before:content-[attr(data-placeholder)]`}
+                className={`${editorClass} empty:before:italic empty:before:text-[var(--app-muted)] empty:before:content-[attr(data-placeholder)]`}
               />
             </div>
 
@@ -489,7 +455,7 @@ function AddSupplier() {
           <div className="flex justify-start">
             <button
               type="submit"
-              className={`${primaryButton} min-h-12 px-6`}
+              className="global-btn inline-flex min-h-12 items-center justify-center gap-2 px-6"
             >
               <Save size={18} />
               Add Supplier

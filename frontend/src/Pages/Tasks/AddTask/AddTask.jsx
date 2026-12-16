@@ -5,18 +5,18 @@ import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   Menu,
-  ClipboardList,
   Save,
 } from "lucide-react";
 
 import Sidebar from "../../../components/Sidebar/Sidebar.jsx";
 import Navbar from "../../../components/Navbar/Navbar.jsx";
-import { showSuccess, showError } from "../../../components/Toast.jsx";
-import { useTheme } from "../../context/ThemeContext.jsx";
+import {
+  showSuccess,
+  showError,
+} from "../../../components/Toast.jsx";
 
 function AddTask() {
   const navigate = useNavigate();
-  const { darkMode } = useTheme();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -69,41 +69,13 @@ function AddTask() {
     }
   };
 
-  const inputClass = `
-    w-full border px-4 py-3 text-sm outline-none transition
-    focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20
-    ${
-      darkMode
-        ? "border-gray-700 bg-gray-800 text-white placeholder-gray-400"
-        : "border-gray-300 bg-white text-gray-800 placeholder-gray-400"
-    }
-  `;
-
-  const labelClass = `
-    mb-2 block text-sm font-semibold
-    ${darkMode ? "text-gray-200" : "text-gray-700"}
-  `;
-
-  const cardClass = darkMode
-    ? "border-gray-700 bg-gray-900"
-    : "border-gray-200 bg-white";
-
-  const textClass = darkMode
-    ? "text-white"
-    : "text-gray-800";
-
-  const mutedClass = darkMode
-    ? "text-gray-400"
-    : "text-gray-500";
-
-  const primaryButton =
-    "flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 px-7 py-3 text-sm font-semibold text-white shadow-md transition hover:brightness-125";
-
   return (
     <div
-      className={`flex min-h-screen w-full overflow-x-hidden ${
-        darkMode ? "bg-gray-950" : "bg-gray-50"
-      }`}
+      className="flex min-h-screen w-full overflow-x-hidden"
+      style={{
+        background: "var(--app-bg)",
+        color: "var(--app-heading)",
+      }}
     >
       {/* SIDEBAR */}
       <Sidebar
@@ -119,23 +91,30 @@ function AddTask() {
       <main className="ml-0 min-h-screen w-full min-w-0 flex-1 box-border px-4 pb-10 pt-[100px] sm:px-6 lg:ml-[250px] lg:w-[calc(100%-250px)] lg:px-8">
 
         {/* HEADER */}
-        <div className={`mb-7 flex items-center gap-3 border-b pb-5 ${
-          darkMode ? "border-gray-700" : "border-gray-200"
-        }`}>
+        <div
+          className="mb-7 flex items-center gap-3 border-b pb-5"
+          style={{ borderColor: "var(--app-border)" }}
+        >
           <button
             type="button"
             onClick={() => navigate("/tasks")}
-            className="flex h-10 w-10 shrink-0 items-center justify-center bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 text-white shadow-md transition hover:brightness-125"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
             title="Back to Tasks"
           >
-            <ArrowLeft size={22} />
+            <ArrowLeft size={20} />
           </button>
-
           <div className="min-w-0 flex-1">
-            <h1 className={`text-2xl font-bold ${textClass}`}>
+            <h1
+              className="text-2xl font-bold"
+              style={{ color: "var(--app-heading)" }}
+            >
               Add Task
             </h1>
-            <p className={`mt-1 text-sm ${mutedClass}`}>
+
+            <p
+              className="mt-1 text-sm"
+              style={{ color: "var(--app-muted)" }}
+            >
               Create and manage a new task
             </p>
           </div>
@@ -143,7 +122,7 @@ function AddTask() {
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
-            className="flex items-center justify-center bg-gradient-to-r from-indigo-700 to-purple-700 p-2 text-white lg:hidden"
+            className="global-btn flex items-center justify-center p-2 lg:hidden"
             aria-label="Open sidebar"
           >
             <Menu size={20} />
@@ -151,14 +130,15 @@ function AddTask() {
         </div>
 
         {/* FORM CARD */}
-        <div className={`w-full border p-4 shadow-sm sm:p-6 lg:p-8 ${cardClass}`}>
+        <div>
           <form onSubmit={handleSubmit} className="space-y-6">
 
             {/* CUSTOMER / DATE / TIME */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
 
+              {/* CUSTOMER */}
               <div>
-                <label className={labelClass}>
+                <label className="mb-2 block text-sm font-semibold">
                   Customer <span className="text-red-500">*</span>
                 </label>
 
@@ -166,7 +146,7 @@ function AddTask() {
                   name="customer"
                   value={formData.customer}
                   onChange={handleChange}
-                  className={inputClass}
+                  className="global-input"
                   required
                 >
                   <option value="">Select Customer</option>
@@ -176,8 +156,9 @@ function AddTask() {
                 </select>
               </div>
 
+              {/* ALERT DATE */}
               <div>
-                <label className={labelClass}>
+                <label className="mb-2 block text-sm font-semibold">
                   Alert Date <span className="text-red-500">*</span>
                 </label>
 
@@ -186,13 +167,14 @@ function AddTask() {
                   name="alertDate"
                   value={formData.alertDate}
                   onChange={handleChange}
-                  className={inputClass}
+                  className="global-input"
                   required
                 />
               </div>
 
+              {/* ALERT TIME */}
               <div>
-                <label className={labelClass}>
+                <label className="mb-2 block text-sm font-semibold">
                   Alert Time <span className="text-red-500">*</span>
                 </label>
 
@@ -201,7 +183,7 @@ function AddTask() {
                   name="alertTime"
                   value={formData.alertTime}
                   onChange={handleChange}
-                  className={inputClass}
+                  className="global-input"
                   required
                 />
               </div>
@@ -210,8 +192,9 @@ function AddTask() {
             {/* STATUS / TYPE */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
 
+              {/* STATUS */}
               <div>
-                <label className={labelClass}>
+                <label className="mb-2 block text-sm font-semibold">
                   Status <span className="text-red-500">*</span>
                 </label>
 
@@ -219,7 +202,7 @@ function AddTask() {
                   name="status"
                   value={formData.status}
                   onChange={handleChange}
-                  className={inputClass}
+                  className="global-input"
                   required
                 >
                   <option value="">Select Status</option>
@@ -229,8 +212,9 @@ function AddTask() {
                 </select>
               </div>
 
+              {/* TYPE */}
               <div>
-                <label className={labelClass}>
+                <label className="mb-2 block text-sm font-semibold">
                   Type <span className="text-red-500">*</span>
                 </label>
 
@@ -238,7 +222,7 @@ function AddTask() {
                   name="type"
                   value={formData.type}
                   onChange={handleChange}
-                  className={inputClass}
+                  className="global-input"
                   required
                 >
                   <option value="">Select Type</option>
@@ -252,7 +236,7 @@ function AddTask() {
 
             {/* NOTE */}
             <div>
-              <label className={labelClass}>
+              <label className="mb-2 block text-sm font-semibold">
                 Note
               </label>
 
@@ -262,23 +246,24 @@ function AddTask() {
                 onChange={handleChange}
                 rows={5}
                 placeholder="Enter task details..."
-                className={`${inputClass} resize-y`}
+                className="global-input resize-y"
               />
             </div>
 
             {/* BUTTONS */}
-            <div className={`flex flex-col gap-3 border-t pt-5 sm:flex-row sm:justify-start ${
-              darkMode ? "border-gray-700" : "border-gray-200"
-            }`}>
+            <div
+              className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:justify-start"
+              style={{ borderColor: "var(--app-border)" }}
+            >
               <button
                 type="submit"
-                className={primaryButton}
+                className="global-btn flex items-center justify-center gap-2 px-7"
               >
                 <Save size={17} />
                 Add Task
               </button>
-
             </div>
+
           </form>
         </div>
       </main>

@@ -1,5 +1,7 @@
+
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
 import {
   ArrowLeft,
   Menu,
@@ -13,15 +15,16 @@ import {
 
 import Sidebar from "../../../components/Sidebar/Sidebar.jsx";
 import Navbar from "../../../components/Navbar/Navbar.jsx";
-import { showSuccess, showError } from "../../../components/Toast.jsx";
-import { useTheme } from "../../context/ThemeContext.jsx";
+
+import {
+  showSuccess,
+  showError,
+} from "../../../components/Toast.jsx";
 
 function EditProduct() {
   const navigate = useNavigate();
   const { id } = useParams();
   const descriptionRef = useRef(null);
-
-  const { darkMode } = useTheme();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [image, setImage] = useState("");
@@ -33,31 +36,44 @@ function EditProduct() {
     uom: "",
   });
 
+  // LOAD PRODUCT
   useEffect(() => {
-    const products = JSON.parse(localStorage.getItem("products") || "[]");
+    try {
+      const products = JSON.parse(
+        localStorage.getItem("products") || "[]"
+      );
 
-    const product = products.find((item) => String(item.id) === String(id));
+      const product = products.find(
+        (item) => String(item.id) === String(id)
+      );
 
-    if (!product) {
-      showError("Product not found!");
+      if (!product) {
+        showError("Product not found!");
+        navigate("/products");
+        return;
+      }
+
+      setFormData({
+        hsn: product.hsn || "",
+        rate: product.rate ?? "",
+        uom: product.uom || "",
+      });
+
+      setImage(product.image || "");
+      setImageName(product.imageName || "");
+
+      if (descriptionRef.current) {
+        descriptionRef.current.innerHTML =
+          product.description || "";
+      }
+    } catch (error) {
+      console.error("Product load error:", error);
+      showError("Unable to load product!");
       navigate("/products");
-      return;
-    }
-
-    setFormData({
-      hsn: product.hsn || "",
-      rate: product.rate ?? "",
-      uom: product.uom || "",
-    });
-
-    setImage(product.image || "");
-    setImageName(product.imageName || "");
-
-    if (descriptionRef.current) {
-      descriptionRef.current.innerHTML = product.description || "";
     }
   }, [id, navigate]);
 
+  // HANDLE INPUT CHANGES
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -89,6 +105,7 @@ function EditProduct() {
     reader.readAsDataURL(file);
   };
 
+  // REMOVE IMAGE
   const removeImage = () => {
     setImage("");
     setImageName("");
@@ -109,7 +126,11 @@ function EditProduct() {
       return;
     }
 
-    if (formData.rate === "" || Number(formData.rate) < 0) {
+    if (
+      formData.rate === "" ||
+      !Number.isFinite(Number(formData.rate)) ||
+      Number(formData.rate) < 0
+    ) {
       showError("Please enter a valid rate!");
       return;
     }
@@ -119,57 +140,91 @@ function EditProduct() {
       return;
     }
 
-    const products = JSON.parse(localStorage.getItem("products") || "[]");
+    try {
+      const products = JSON.parse(
+        localStorage.getItem("products") || "[]"
+      );
 
-    const productIndex = products.findIndex(
-      (item) => String(item.id) === String(id),
-    );
+      const productIndex = products.findIndex(
+        (item) => String(item.id) === String(id)
+      );
 
-    if (productIndex === -1) {
-      showError("Product not found!");
-      return;
+      if (productIndex === -1) {
+        showError("Product not found!");
+        return;
+      }
+
+      products[productIndex] = {
+        ...products[productIndex],
+        image,
+        imageName,
+        description: descriptionRef.current?.innerHTML || "",
+        hsn: formData.hsn.trim(),
+        rate: Number(formData.rate),
+        uom: formData.uom,
+        updatedAt: new Date().toISOString(),
+      };
+
+      localStorage.setItem(
+        "products",
+        JSON.stringify(products)
+      );
+
+      showSuccess("Product updated successfully!");
+
+      setTimeout(() => {
+        navigate("/products");
+      }, 700);
+    } catch (error) {
+      console.error("Product update error:", error);
+      showError("Unable to update product!");
     }
-
-    products[productIndex] = {
-      ...products[productIndex],
-      image,
-      imageName,
-      description: descriptionRef.current?.innerHTML || "",
-      hsn: formData.hsn.trim(),
-      rate: Number(formData.rate),
-      uom: formData.uom,
-      updatedAt: new Date().toISOString(),
-    };
-
-    localStorage.setItem("products", JSON.stringify(products));
-
-    showSuccess("Product updated successfully!");
-
-    setTimeout(() => {
-      navigate("/products");
-    }, 700);
   };
 
-  const inputClass = `mt-2 h-11 w-full border px-3 text-sm outline-none transition focus:border-purple-600 ${
-    darkMode
-      ? "border-gray-700 bg-[#252538] text-white placeholder-gray-500"
-      : "border-gray-300 bg-white text-gray-800 placeholder-gray-400"
-  }`;
+  // GLOBAL STYLES
+  const inputClass = `
+    mt-2 h-11 w-full
+    rounded-[var(--global-radius)]
+    border border-[var(--app-border)]
+    bg-[var(--app-input)]
+    px-3 text-sm
+    text-[var(--app-heading)]
+    outline-none transition
+    placeholder:text-[var(--app-muted)]
+    focus:border-[var(--primary)]
+    focus:ring-2 focus:ring-[var(--primary)]/10
+  `;
 
-  const labelClass = `text-sm font-semibold ${
-    darkMode ? "text-gray-200" : "text-gray-700"
-  }`;
+  const labelClass = `
+    text-sm font-semibold text-[var(--app-heading)]
+  `;
 
-  const sectionClass = `border p-5 sm:p-6 ${
-    darkMode ? "border-gray-700 bg-[#1b1b2b]" : "border-gray-200 bg-white"
-  }`;
+  const sectionClass = `
+    global-card w-full p-5 sm:p-6
+    shadow-[var(--global-shadow)]
+  `;
+
+  const iconButtonClass = `
+    flex h-9 w-9 items-center justify-center
+    rounded-[var(--global-radius)]
+    border border-[var(--app-border)]
+    bg-[var(--app-surface-soft)]
+    text-[var(--app-heading)]
+    transition hover:bg-[var(--app-border)]
+  `;
+
+  const primaryButtonClass = `
+    inline-flex h-11 items-center justify-center gap-2
+    rounded-[var(--global-radius)]
+    bg-[var(--primary)]
+    px-7 text-sm font-semibold text-white
+    shadow-[var(--global-shadow)]
+    transition hover:bg-[var(--primary-hover)]
+  `;
 
   return (
-    <div
-      className={`min-h-screen w-full ${
-        darkMode ? "bg-[#11111f] text-white" : "bg-[#f5f6fa] text-gray-900"
-      }`}
-    >
+    <div className="min-h-screen w-full bg-[var(--app-bg)] text-[var(--app-heading)] transition-colors duration-300">
+
       {/* SIDEBAR */}
       <Sidebar
         activeMenu="Products"
@@ -177,95 +232,105 @@ function EditProduct() {
         onClose={() => setSidebarOpen(false)}
       />
 
+      {/* NAVBAR */}
       <Navbar onMenuClick={() => setSidebarOpen(true)} />
 
       {/* MAIN */}
-      <main className="ml-0 min-h-screen w-full box-border px-4 pb-10 pt-[100px] sm:px-6 lg:ml-[250px] lg:w-[calc(100%-250px)] lg:px-8">
+      <main className="ml-0 min-h-screen w-full min-w-0 box-border px-4 pb-10 pt-[100px] sm:px-6 lg:ml-[250px] lg:w-[calc(100%-250px)] lg:px-8">
+
         {/* HEADING */}
         <div className="mb-6 flex items-center gap-3">
+
+          {/* MOBILE MENU */}
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
-            className={`flex h-10 w-10 items-center justify-center border lg:hidden ${
-              darkMode
-                ? "border-gray-700 bg-[#252538]"
-                : "border-gray-300 bg-white"
-            }`}
+            aria-label="Open sidebar"
+            className={`flex h-10 w-10 items-center justify-center rounded-[var(--global-radius)] border border-[var(--app-border)] bg-[var(--app-surface)] lg:hidden`}
           >
             <Menu size={20} />
           </button>
+
+          {/* BACK BUTTON */}
           <button
             type="button"
             onClick={() => navigate(-1)}
             title="Go Back"
-            className="flex h-10 w-10 items-center justify-center border border-purple-700 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 text-white shadow-md transition-all duration-300 hover:from-purple-800 hover:via-violet-800 hover:to-indigo-800 hover:shadow-lg active:scale-95"
+            className="flex h-10 w-10 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
           >
             <ArrowLeft size={22} />
           </button>
-          <div
-            className={`h-9 w-px ${darkMode ? "bg-gray-700" : "bg-gray-300"}`}
-          />
 
+          {/* DIVIDER */}
+          <div className="h-9 w-px bg-[var(--app-border)]" />
+
+          {/* TITLE */}
           <div>
-            <h1 className="text-xl font-bold sm:text-2xl">Edit Product</h1>
-            <p
-              className={`mt-1 text-sm ${
-                darkMode ? "text-gray-400" : "text-gray-500"
-              }`}
-            >
+            <h1 className="text-xl font-bold text-[var(--app-heading)] sm:text-2xl">
+              Edit Product
+            </h1>
+
+            <p className="mt-1 text-sm text-[var(--app-muted)]">
               Update your product information
             </p>
           </div>
+
         </div>
 
         {/* FORM */}
         <form onSubmit={handleSave} className="flex flex-col gap-5">
+
           {/* PRODUCT IMAGE */}
           <section className={sectionClass}>
-            <h3 className="mb-5 text-base font-bold">Product Image</h3>
+            <h3 className="mb-5 text-base font-bold text-[var(--app-heading)]">
+              Product Image
+            </h3>
 
             <div className="flex flex-col items-start gap-4">
+
               {image ? (
                 <div className="relative">
+
                   <img
                     src={image}
                     alt="Product preview"
-                    className="h-36 w-36 border border-gray-300 object-cover"
+                    className="h-36 w-36 rounded-[var(--global-radius)] border border-[var(--app-border)] object-cover"
                   />
 
                   <button
                     type="button"
                     onClick={removeImage}
-                    className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center bg-red-600 text-white"
+                    title="Remove Image"
+                    className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-[var(--global-radius)] bg-red-600 text-white transition hover:bg-red-700"
                   >
                     <X size={16} />
                   </button>
+
                 </div>
               ) : (
-                <label
-                  className={`flex h-36 w-full max-w-xs cursor-pointer flex-col items-center justify-center gap-3 border border-dashed ${
-                    darkMode
-                      ? "border-gray-600 bg-[#252538] text-gray-300 hover:bg-[#303047]"
-                      : "border-gray-300 bg-gray-50 text-gray-600 hover:bg-gray-100"
-                  }`}
-                >
+                <label className="flex h-36 w-full max-w-xs cursor-pointer flex-col items-center justify-center gap-3 rounded-[var(--global-radius)] border border-dashed border-[var(--app-border)] bg-[var(--app-surface-soft)] text-[var(--app-muted)] transition hover:border-[var(--primary)]">
+
                   <Upload size={25} />
+
                   <span className="text-sm font-semibold">
                     Upload Product Image
                   </span>
+
                   <input
                     type="file"
                     accept="image/*"
                     onChange={handleImage}
                     hidden
                   />
+
                 </label>
               )}
 
               {image && (
-                <label className="flex cursor-pointer items-center gap-2 bg-purple-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-purple-800">
+                <label className={primaryButtonClass}>
                   <Upload size={16} />
                   Change Image
+
                   <input
                     type="file"
                     accept="image/*"
@@ -276,34 +341,25 @@ function EditProduct() {
               )}
 
               {imageName && (
-                <p
-                  className={`text-sm ${
-                    darkMode ? "text-gray-400" : "text-gray-500"
-                  }`}
-                >
+                <p className="text-sm text-[var(--app-muted)]">
                   {imageName}
                 </p>
               )}
+
             </div>
           </section>
 
           {/* DESCRIPTION */}
           <section className={sectionClass}>
-            <h3 className="mb-5 text-base font-bold">Product Description</h3>
+            <h3 className="mb-5 text-base font-bold text-[var(--app-heading)]">
+              Product Description
+            </h3>
 
-            <div
-              className={`overflow-hidden border ${
-                darkMode ? "border-gray-700" : "border-gray-300"
-              }`}
-            >
+            <div className="overflow-hidden rounded-[var(--global-radius)] border border-[var(--app-border)]">
+
               {/* TOOLBAR */}
-              <div
-                className={`flex flex-wrap items-center gap-2 border-b p-3 ${
-                  darkMode
-                    ? "border-gray-700 bg-[#252538]"
-                    : "border-gray-200 bg-gray-50"
-                }`}
-              >
+              <div className="flex flex-wrap items-center gap-2 border-b border-[var(--app-border)] bg-[var(--app-surface-soft)] p-3">
+
                 {[
                   { command: "bold", Icon: Bold },
                   { command: "italic", Icon: Italic },
@@ -314,15 +370,13 @@ function EditProduct() {
                     key={command}
                     type="button"
                     onClick={() => formatText(command)}
-                    className={`flex h-9 w-9 items-center justify-center border ${
-                      darkMode
-                        ? "border-gray-700 bg-[#1b1b2b] hover:bg-[#35354d]"
-                        : "border-gray-200 bg-white hover:bg-gray-100"
-                    }`}
+                    className={iconButtonClass}
+                    title={command}
                   >
                     <Icon size={17} />
                   </button>
                 ))}
+
               </div>
 
               {/* EDITOR */}
@@ -331,21 +385,25 @@ function EditProduct() {
                 contentEditable
                 suppressContentEditableWarning
                 data-placeholder="Enter product description..."
-                className={`min-h-[150px] p-4 text-sm outline-none ${
-                  darkMode ? "text-white" : "text-gray-800"
-                }`}
+                className="min-h-[150px] bg-[var(--app-input)] p-4 text-sm text-[var(--app-heading)] outline-none"
               />
+
             </div>
           </section>
 
           {/* PRODUCT DETAILS */}
           <section className={sectionClass}>
-            <h3 className="mb-5 text-base font-bold">Product Details</h3>
+            <h3 className="mb-5 text-base font-bold text-[var(--app-heading)]">
+              Product Details
+            </h3>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+
               {/* HSN */}
               <div>
-                <label className={labelClass}>HSN Code *</label>
+                <label className={labelClass}>
+                  HSN Code *
+                </label>
 
                 <input
                   type="text"
@@ -359,7 +417,9 @@ function EditProduct() {
 
               {/* RATE */}
               <div>
-                <label className={labelClass}>Rate *</label>
+                <label className={labelClass}>
+                  Rate *
+                </label>
 
                 <input
                   type="number"
@@ -375,7 +435,9 @@ function EditProduct() {
 
               {/* UOM */}
               <div>
-                <label className={labelClass}>Unit of Measurement *</label>
+                <label className={labelClass}>
+                  Unit of Measurement *
+                </label>
 
                 <select
                   name="uom"
@@ -393,6 +455,7 @@ function EditProduct() {
                   <option value="NOS">NOS</option>
                 </select>
               </div>
+
             </div>
           </section>
 
@@ -400,11 +463,12 @@ function EditProduct() {
           <div className="flex justify-start gap-3">
             <button
               type="submit"
-              className="flex h-11 items-center justify-center bg-purple-700 px-7 text-sm font-semibold text-white transition hover:bg-purple-800"
+              className={primaryButtonClass}
             >
               Save Changes
             </button>
           </div>
+
         </form>
       </main>
     </div>

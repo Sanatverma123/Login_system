@@ -1,5 +1,7 @@
+
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+
 import {
   ArrowLeft,
   Upload,
@@ -15,19 +17,18 @@ import {
   Image,
   Save,
   Menu,
-  X,
 } from "lucide-react";
 
 import Sidebar from "../../../components/Sidebar/Sidebar.jsx";
 import Navbar from "../../../components/Navbar/Navbar.jsx";
-import { showSuccess, showError } from "../../../components/Toast.jsx";
-import { useTheme } from "../../context/ThemeContext.jsx";
+import {
+  showSuccess,
+  showError,
+} from "../../../components/Toast.jsx";
 
 function AddProduct() {
   const navigate = useNavigate();
   const editorRef = useRef(null);
-
-  const { darkMode } = useTheme();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [image, setImage] = useState("");
@@ -103,7 +104,11 @@ function AddProduct() {
       return;
     }
 
-    if (formData.rate === "" || Number(formData.rate) < 0) {
+    if (
+      formData.rate === "" ||
+      !Number.isFinite(Number(formData.rate)) ||
+      Number(formData.rate) < 0
+    ) {
       showError("Please enter a valid rate!");
       return;
     }
@@ -124,48 +129,42 @@ function AddProduct() {
       createdAt: new Date().toISOString(),
     };
 
-    const existingProducts = JSON.parse(
-      localStorage.getItem("products") || "[]",
-    );
+    try {
+      const existingProducts = JSON.parse(
+        localStorage.getItem("products") || "[]"
+      );
 
-    localStorage.setItem(
-      "products",
-      JSON.stringify([...existingProducts, newProduct]),
-    );
+      localStorage.setItem(
+        "products",
+        JSON.stringify([...existingProducts, newProduct])
+      );
 
-    showSuccess("Product saved successfully!");
+      showSuccess("Product saved successfully!");
 
-    setTimeout(() => {
-      navigate("/products");
-    }, 700);
+      setTimeout(() => {
+        navigate("/products");
+      }, 700);
+    } catch (error) {
+      showError("Unable to save product!");
+    }
   };
 
-  const inputClass = `mt-2 h-11 w-full border px-3 text-sm outline-none focus:border-purple-600 ${
-    darkMode
-      ? "border-gray-700 bg-[#252538] text-white"
-      : "border-gray-300 bg-white text-gray-800"
-  }`;
+  // GLOBAL CSS CLASSES
+  const inputClass =
+    "global-input mt-2";
 
-  const labelClass = `text-sm font-semibold ${
-    darkMode ? "text-gray-200" : "text-gray-700"
-  }`;
+  const labelClass =
+    "text-sm font-semibold text-[var(--app-heading)]";
 
-  const sectionClass = `border p-5 sm:p-6 ${
-    darkMode ? "border-gray-700 bg-[#1b1b2b]" : "border-gray-200 bg-white"
-  }`;
+  const sectionClass =
+    "global-card p-5 sm:p-6";
 
-  const toolbarButtonClass = `flex h-9 w-9 items-center justify-center border transition ${
-    darkMode
-      ? "border-gray-700 bg-[#1b1b2b] hover:bg-[#35354d]"
-      : "border-gray-200 bg-white hover:bg-gray-100"
-  }`;
+  const toolbarButtonClass =
+    "flex h-9 w-9 items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-heading)] transition hover:bg-[var(--app-surface-soft)]";
 
   return (
-    <div
-      className={`min-h-screen w-full ${
-        darkMode ? "bg-[#11111f] text-white" : "bg-[#f5f6fa] text-gray-900"
-      }`}
-    >
+    <div className="min-h-screen w-full bg-[var(--app-bg)] text-[var(--app-heading)] transition-colors duration-300">
+
       {/* SIDEBAR */}
       <Sidebar
         activeMenu="Products"
@@ -178,16 +177,14 @@ function AddProduct() {
 
       {/* MAIN CONTENT */}
       <main className="ml-0 min-h-screen w-full box-border px-4 pb-10 pt-[100px] sm:px-6 lg:ml-[250px] lg:w-[calc(100%-250px)] lg:px-8">
+
         {/* PAGE HEADER */}
         <div className="mb-6 flex items-center gap-3">
+
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
-            className={`flex h-10 w-10 items-center justify-center border lg:hidden ${
-              darkMode
-                ? "border-gray-700 bg-[#252538]"
-                : "border-gray-300 bg-white"
-            }`}
+            className="flex h-10 w-10 items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-heading)] lg:hidden"
           >
             <Menu size={20} />
           </button>
@@ -196,35 +193,39 @@ function AddProduct() {
             type="button"
             onClick={() => navigate(-1)}
             title="Go Back"
-            className="flex h-10 w-10 items-center justify-center border border-purple-700 bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 text-white shadow-md transition-all duration-300 hover:from-purple-800 hover:via-violet-800 hover:to-indigo-800 hover:shadow-lg active:scale-95"
+            className="flex h-10 w-10 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
           >
             <ArrowLeft size={22} />
           </button>
-          <div
-            className={`h-9 w-px ${darkMode ? "bg-gray-700" : "bg-gray-300"}`}
-          />
+
+          <div className="h-9 w-px bg-[var(--app-border)]" />
 
           <div>
-            <h1 className="text-xl font-bold sm:text-2xl">Add Product</h1>
-            <p
-              className={`mt-1 text-sm ${
-                darkMode ? "text-gray-400" : "text-gray-500"
-              }`}
-            >
+            <h1 className="text-xl font-bold text-[var(--app-heading)] sm:text-2xl">
+              Add Product
+            </h1>
+
+            <p className="mt-1 text-sm text-[var(--app-muted)]">
               Add new product information
             </p>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+
           {/* IMAGE UPLOAD */}
           <section className={sectionClass}>
-            <h3 className="mb-5 text-base font-bold">Upload Image</h3>
+
+            <h3 className="mb-5 text-base font-bold text-[var(--app-heading)]">
+              Upload Image
+            </h3>
 
             <div className="flex flex-col items-start gap-4">
-              <label className="flex cursor-pointer items-center gap-2 bg-purple-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-purple-800">
+
+              <label className="global-btn flex cursor-pointer items-center gap-2 px-5 py-3 text-sm">
                 <Upload size={17} />
                 Choose File
+
                 <input
                   type="file"
                   accept="image/*"
@@ -235,64 +236,56 @@ function AddProduct() {
 
               {image ? (
                 <div className="flex flex-wrap items-center gap-4">
+
                   <img
                     src={image}
                     alt="Product Preview"
-                    className="h-28 w-28 border border-gray-300 object-cover"
+                    className="h-28 w-28 border border-[var(--app-border)] object-cover"
                   />
 
                   <div>
-                    <p className="mb-2 max-w-xs break-all text-sm">
+                    <p className="mb-2 max-w-xs break-all text-sm text-[var(--app-heading)]">
                       {imageName}
                     </p>
 
                     <button
                       type="button"
                       onClick={removeImage}
-                      className="bg-red-100 px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-200"
+                      className="border border-red-300 bg-red-50 px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-100"
                     >
                       Remove Image
                     </button>
                   </div>
+
                 </div>
               ) : (
-                <p
-                  className={`text-sm ${
-                    darkMode ? "text-gray-400" : "text-gray-500"
-                  }`}
-                >
+                <p className="text-sm text-[var(--app-muted)]">
                   No image found for this product.
                 </p>
               )}
+
             </div>
           </section>
 
           {/* DESCRIPTION */}
           <section className={sectionClass}>
-            <h3 className="mb-5 text-base font-bold">Product Description</h3>
 
-            <div
-              className={`overflow-hidden border ${
-                darkMode ? "border-gray-700" : "border-gray-300"
-              }`}
-            >
+            <h3 className="mb-5 text-base font-bold text-[var(--app-heading)]">
+              Product Description
+            </h3>
+
+            <div className="overflow-hidden border border-[var(--app-border)]">
+
               {/* EDITOR TOOLBAR */}
-              <div
-                className={`flex flex-wrap items-center gap-2 border-b p-3 ${
-                  darkMode
-                    ? "border-gray-700 bg-[#252538]"
-                    : "border-gray-200 bg-gray-50"
-                }`}
-              >
+              <div className="flex flex-wrap items-center gap-2 border-b border-[var(--app-border)] bg-[var(--app-surface-soft)] p-3">
+
                 <select
                   aria-label="Text style"
                   defaultValue="P"
-                  onChange={(e) => handleFormat("formatBlock", e.target.value)}
-                  className={`h-9 border px-2 text-sm outline-none ${
-                    darkMode
-                      ? "border-gray-700 bg-[#1b1b2b] text-white"
-                      : "border-gray-300 bg-white text-gray-800"
-                  }`}
+                  onChange={(e) =>
+                    handleFormat("formatBlock", e.target.value)
+                  }
+                  className="global-input h-9 w-auto min-w-[110px] py-1 text-sm"
                 >
                   <option value="P">Normal</option>
                   <option value="H1">Heading 1</option>
@@ -389,6 +382,7 @@ function AddProduct() {
                 >
                   <Image size={17} />
                 </button>
+
               </div>
 
               {/* EDITOR AREA */}
@@ -400,18 +394,21 @@ function AddProduct() {
                 aria-label="Product Description"
                 aria-multiline="true"
                 data-placeholder="Enter product description..."
-                className={`min-h-[180px] p-4 text-sm outline-none ${
-                  darkMode ? "text-white" : "text-gray-800"
-                }`}
+                className="min-h-[180px] bg-[var(--app-input)] p-4 text-sm text-[var(--app-heading)] outline-none"
               />
+
             </div>
           </section>
 
-          {/* HSN AND RATE */}
+          {/* PRODUCT DETAILS */}
           <section className={sectionClass}>
-            <h3 className="mb-5 text-base font-bold">Product Details</h3>
+
+            <h3 className="mb-5 text-base font-bold text-[var(--app-heading)]">
+              Product Details
+            </h3>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+
               <div>
                 <label htmlFor="product-hsn" className={labelClass}>
                   HSN/UOM *
@@ -468,19 +465,23 @@ function AddProduct() {
                   <option value="NOS">NOS</option>
                 </select>
               </div>
+
             </div>
           </section>
 
           {/* SAVE BUTTON */}
           <div className="flex justify-start">
+
             <button
               type="submit"
-              className="flex h-11 items-center justify-center gap-2 bg-purple-700 px-7 text-sm font-semibold text-white transition hover:bg-purple-800"
+              className="global-btn flex h-11 items-center justify-center gap-2 px-7 text-sm"
             >
               <Save size={18} />
               Save Product
             </button>
+
           </div>
+
         </form>
       </main>
     </div>

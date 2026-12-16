@@ -88,31 +88,29 @@ function Sidebar({
         className={`
           fixed left-0 top-0 z-50
           flex h-screen w-[250px] flex-col
-          border-r transition-transform duration-300 ease-in-out
-          ${
-            darkMode
-              ? "border-purple-500/20 bg-[#080516] text-purple-100"
-              : "border-[#e2d5f5] bg-gradient-to-b from-[#f3edff] to-white text-[#382052]"
-          }
+          border-r border-[var(--app-border)]
+          bg-[var(--app-bg)] text-[var(--app-heading)]
+          transition-transform duration-300 ease-in-out
           ${mobileOpen ? "translate-x-0" : "-translate-x-full"}
           lg:translate-x-0
         `}
       >
         {/* LOGO */}
         <div
-          className={`
-            relative flex h-[110px] min-h-[110px] items-center justify-center
-            border-b px-5 py-[15px]
-            ${darkMode ? "border-purple-500/20" : "border-[#e2d5f5]"}
-          `}
+          className="
+            relative flex h-[110px] min-h-[110px]
+            items-center justify-center
+            border-b border-[var(--app-border)]
+            px-5 py-[15px]
+          "
         >
           <div
-            className={`
+            className="
               flex h-[78px] w-full items-center justify-center
-              border bg-[#080516] p-2
-              shadow-[0_5px_20px_rgba(80,0,150,0.20)]
-              ${darkMode ? "border-purple-500/20" : "border-[#e2d5f5]"}
-            `}
+              border border-[var(--app-border)]
+              bg-[#080516] p-2
+              shadow-[var(--global-shadow)]
+            "
           >
             <img
               src={logo}
@@ -125,25 +123,14 @@ function Sidebar({
             type="button"
             onClick={closeSidebar}
             aria-label="Close sidebar"
-            className="absolute right-3 top-3 text-[#8050ad] hover:text-purple-700 dark:text-purple-400 dark:hover:text-white lg:hidden"
+            className="absolute right-3 top-3 text-[var(--app-muted)] hover:text-[var(--primary)] lg:hidden"
           >
             <X size={22} />
           </button>
         </div>
 
         {/* NAVIGATION */}
-        <nav
-          className={`
-            min-h-0 flex-1 overflow-y-auto px-2 py-3
-            [&::-webkit-scrollbar]:w-[5px]
-            [&::-webkit-scrollbar-thumb]:rounded-full
-            ${
-              darkMode
-                ? "[&::-webkit-scrollbar-thumb]:bg-purple-400/30"
-                : "[&::-webkit-scrollbar-thumb]:bg-purple-500/35"
-            }
-          `}
-        >
+        <nav className="min-h-0 flex-1 overflow-y-auto px-2 py-3">
           <div className="flex flex-col gap-[7px]">
             {visibleMenuItems.map((item) => {
               const Icon = item.icon;
@@ -159,26 +146,21 @@ function Sidebar({
                   }}
                   className={`
                     flex min-h-[44px] w-full items-center gap-3
+                    rounded-[var(--global-radius)]
                     border px-[15px] py-[11px]
                     text-left text-[13px] font-semibold
                     transition-all duration-300
                     ${
                       active
-                        ? "border-purple-300/30 bg-gradient-to-r from-[#6500d9] via-[#8500ed] to-[#a000ff] text-white shadow-[0_5px_15px_rgba(100,0,180,0.25)]"
-                        : darkMode
-                          ? "border-transparent bg-transparent text-purple-100 hover:bg-purple-500/15"
-                          : "border-transparent bg-transparent text-[#382052] hover:bg-[#f0e7ff]"
+                        ? "border-transparent bg-[var(--primary)] text-white shadow-[var(--global-shadow)]"
+                        : "border-transparent bg-transparent text-[var(--app-heading)] hover:bg-[var(--app-surface-soft)]"
                     }
                   `}
                 >
                   <Icon
                     size={19}
                     className={`shrink-0 ${
-                      active
-                        ? "text-white"
-                        : darkMode
-                          ? "text-[#a78bfa]"
-                          : "text-[#8050ad]"
+                      active ? "text-white" : "text-[var(--app-muted)]"
                     }`}
                   />
 
@@ -191,51 +173,39 @@ function Sidebar({
 
         {/* PROFILE */}
         <div
-          className={`
-            shrink-0 border-t p-3
-            ${
-              darkMode
-                ? "border-purple-500/20 bg-[#080516]"
-                : "border-[#e2d5f5] bg-white"
-            }
-          `}
+          className="
+            shrink-0 border-t border-[var(--app-border)]
+            bg-[var(--app-surface)] p-3
+          "
         >
           <div
-            className={`
-              flex items-center gap-[9px] border p-[9px]
-              ${
-                darkMode
-                  ? "border-purple-500/30 bg-[#1b1030]"
-                  : "border-[#dfcef5] bg-[#f3edff]"
-              }
-            `}
+            className="
+              flex items-center gap-[9px]
+              rounded-[var(--global-radius)]
+              border border-[var(--app-border)]
+              bg-[var(--app-surface-soft)] p-[9px]
+            "
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#8000ff] to-[#d000ff] text-sm font-bold text-white">
+            <div
+              className="
+                flex h-9 w-9 shrink-0 items-center justify-center
+                rounded-full bg-[var(--primary)]
+                text-sm font-bold text-white
+              "
+            >
               {userInitial}
             </div>
 
             <div className="min-w-0 flex-1">
-              <p
-                className={`truncate text-[13px] font-bold ${
-                  darkMode ? "text-purple-100" : "text-[#382052]"
-                }`}
-              >
+              <p className="truncate text-[13px] font-bold text-[var(--app-heading)]">
                 {userName}
               </p>
 
-              <p
-                className={`overflow-hidden text-ellipsis whitespace-nowrap text-[10px] ${
-                  darkMode ? "text-purple-400" : "text-[#8050ad]"
-                }`}
-              >
+              <p className="overflow-hidden text-ellipsis whitespace-nowrap text-[10px] text-[var(--app-muted)]">
                 {userEmail}
               </p>
 
-              <p
-                className={`text-[9px] font-semibold uppercase tracking-wider ${
-                  darkMode ? "text-purple-300" : "text-purple-700"
-                }`}
-              >
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-[var(--primary)]">
                 {user.role || "User"}
               </p>
             </div>
@@ -244,7 +214,13 @@ function Sidebar({
               type="button"
               onClick={handleLogout}
               title="Logout"
-              className="flex h-8 w-8 shrink-0 items-center justify-center bg-gradient-to-r from-[#a455ff] to-[#bc48f7] text-white transition-all duration-300 hover:from-[#a11ee2] hover:to-[#f50035]"
+              className="
+                flex h-8 w-8 shrink-0 items-center justify-center
+                rounded-[var(--global-radius)]
+                bg-[var(--primary)] text-white
+                transition-all duration-300
+                hover:bg-[var(--primary-hover)]
+              "
             >
               <LogOut size={16} />
             </button>

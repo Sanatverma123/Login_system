@@ -1,4 +1,6 @@
+
 import { useState } from "react";
+
 import {
   CalendarDays,
   ClipboardList,
@@ -9,7 +11,6 @@ import {
 } from "lucide-react";
 
 import MainLayout from "../../components/Layout/MainLayout";
-import { useTheme } from "../context/ThemeContext";
 
 const stats = [
   { title: "Today's Quotations", value: "6", icon: ClipboardList },
@@ -39,60 +40,87 @@ const chartData = [
 
 function Dashboard() {
   const [year, setYear] = useState("2026");
-  const { darkMode } = useTheme();
 
   return (
     <MainLayout activeMenu="Dashboard">
       <div
-        className={`min-h-screen p-3 lg:p-5 xl:p-7 transition-colors duration-300 ${
-          darkMode ? "bg-[#080516] text-white" : "bg-[#F7F4FC] text-[#24143D]"
-        }`}
+        className="
+          min-h-screen p-3 lg:p-5 xl:p-7
+          bg-[var(--app-bg)]
+          text-[var(--app-heading)]
+          transition-colors duration-300
+        "
       >
         {/* HEADER */}
-        <header className="relative overflow-hidden px-5 py-5 sm:px-7 sm:py-6 bg-gradient-to-r from-[#24005C] via-[#6500C9] to-[#A000FF] shadow-[0_20px_25px_-5px_rgba(88,28,135,0.30)]">
-          <div className="absolute -right-10 -top-16 w-48 h-48 border-[30px] border-white/10 pointer-events-none" />
+        <header
+          className="
+            relative overflow-hidden
+            rounded-[var(--global-radius)]
+            bg-[var(--primary)]
+            px-5 py-5 sm:px-7 sm:py-6
+            shadow-[var(--global-shadow)]
+          "
+        >
+          <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 border-[30px] border-white/10" />
 
-          <div className="absolute right-32 -bottom-20 w-40 h-40 bg-fuchsia-400/10 blur-[32px] pointer-events-none" />
+          <div className="pointer-events-none absolute -bottom-20 right-32 h-40 w-40 bg-fuchsia-400/10 blur-[32px]" />
 
           <div className="relative z-10">
-            <h2 className="text-lg sm:text-xl font-bold text-white">
+            <h2 className="text-lg font-bold text-white sm:text-xl">
               Good Afternoon! 👋
             </h2>
 
-            <p className="text-purple-100 text-sm mt-2">
+            <p className="mt-2 text-sm text-purple-100">
               Welcome to your Dashboard
             </p>
           </div>
         </header>
 
         {/* PAGE TITLE */}
-        <div className="flex items-center gap-3 mt-7 mb-6">
-          <div className="w-1.5 h-8 bg-gradient-to-b from-[#D000FF] to-[#315BFF]" />
+        <div className="mb-6 mt-7 flex items-center gap-3">
+          <div className="h-8 w-1.5 bg-[var(--primary-hover)]" />
 
-          <h2 className="text-xl font-bold">Dashboard</h2>
+          <h2 className="text-xl font-bold text-[var(--app-heading)]">
+            Dashboard
+          </h2>
         </div>
 
         {/* STATISTICS CARDS */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {stats.map((item, index) => {
             const Icon = item.icon;
 
             return (
               <div
                 key={index}
-                className="relative min-h-[100px] overflow-hidden p-4 border border-purple-500/20 bg-gradient-to-br from-[#21004D] via-[#390078] to-[#7000B8] shadow-[0_10px_15px_-3px_rgba(88,28,135,0.20)] transition-all duration-300 hover:-translate-y-1 hover:border-fuchsia-400/60"
+                className="
+                  dashbord-card relative min-h-[100px]
+                  overflow-hidden p-4
+                  transition-all duration-300
+                "
               >
-                <div className="absolute w-28 h-28 -right-6 -bottom-8 rounded-full bg-fuchsia-400/10" />
+                <div className="absolute -bottom-8 -right-6 h-28 w-28 rounded-full bg-[var(--primary)]/10" />
 
                 <div className="relative z-10 flex items-center gap-3">
-                  <div className="w-12 h-12 shrink-0 flex items-center justify-center text-fuchsia-200 bg-white/10 border border-white/10">
+                  <div
+                    className="
+                      flex h-12 w-12 shrink-0
+                      items-center justify-center
+                      rounded-[var(--global-radius)]
+                      border border-[var(--app-border)]
+                      bg-[var(--app-surface-soft)]
+                      text-[var(--primary)]
+                    "
+                  >
                     <Icon size={23} />
                   </div>
 
                   <div>
-                    <p className="text-[#E9D5FF] text-[13px]">{item.title}</p>
+                    <p className="text-[13px] text-[var(--app)]">
+                      {item.title}
+                    </p>
 
-                    <h3 className="mt-1 text-2xl font-bold text-white">
+                    <h3 className="mt-1 text-2xl font-bold text-[var(--app)]">
                       {item.value}
                     </h3>
                   </div>
@@ -103,12 +131,8 @@ function Dashboard() {
         </section>
 
         {/* YEAR SELECTOR */}
-        <div className="my-8 mb-5">
-          <label
-            className={`block mb-2 text-sm font-semibold ${
-              darkMode ? "text-purple-100" : "text-[#49336B]"
-            }`}
-          >
+        <div className="mb-5 my-8">
+          <label className="mb-2 block text-sm font-semibold text-[var(--app-heading)]">
             Select Year
           </label>
 
@@ -116,11 +140,12 @@ function Dashboard() {
             <select
               value={year}
               onChange={(e) => setYear(e.target.value)}
-              className={`appearance-none w-full h-11 pl-4 pr-10 border outline-none focus:border-fuchsia-500 focus:shadow-[0_0_0_2px_rgba(168,85,247,0.20)] ${
-                darkMode
-                  ? "text-white bg-[#160D29] border-purple-500/30"
-                  : "text-[#24143D] bg-white border-purple-300"
-              }`}
+              className="
+                global-input appearance-none pr-10
+                outline-none
+                focus:border-[var(--primary)]
+                focus:shadow-[0_0_0_2px_var(--app-border)]
+              "
             >
               <option value="2026">2026</option>
               <option value="2025">2025</option>
@@ -130,71 +155,59 @@ function Dashboard() {
 
             <CalendarDays
               size={17}
-              className={`absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none ${
-                darkMode ? "text-purple-200" : "text-purple-600"
-              }`}
+              className="
+                pointer-events-none absolute right-3 top-1/2
+                -translate-y-1/2
+                text-[var(--primary)]
+              "
             />
           </div>
         </div>
 
         {/* MONTHLY OVERVIEW */}
-        <section
-          className={`p-4 sm:p-6 border shadow-[0_20px_25px_-5px_rgba(88,28,135,0.20)] ${
-            darkMode
-              ? "bg-[#100B20] border-purple-500/20"
-              : "bg-white border-purple-200"
-          }`}
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-7">
+        <section className="global-card p-4 shadow-[var(--global-shadow)] sm:p-6">
+          <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="text-lg font-semibold">Monthly Overview</h3>
+              <h3 className="text-lg font-semibold text-[var(--app-heading)]">
+                Monthly Overview
+              </h3>
 
-              <p
-                className={`mt-1 text-xs ${
-                  darkMode ? "text-purple-300" : "text-[#79658F]"
-                }`}
-              >
+              <p className="mt-1 text-xs text-[var(--app-muted)]">
                 Quotations, Performas & Purchase Orders
               </p>
             </div>
 
             <span
-              className={`px-3 py-2 text-xs border ${
-                darkMode
-                  ? "text-purple-300 bg-purple-500/10 border-purple-500/20"
-                  : "text-purple-700 bg-purple-50 border-purple-200"
-              }`}
+              className="
+                rounded-[var(--global-radius)]
+                border border-[var(--app-border)]
+                bg-[var(--app-surface-soft)]
+                px-3 py-2 text-xs
+                text-[var(--app-heading)]
+              "
             >
               Year: {year}
             </span>
           </div>
 
           {/* CHART LEGEND */}
-          <div
-            className={`flex flex-wrap items-center gap-5 mb-6 text-xs ${
-              darkMode ? "text-purple-100" : "text-[#49336B]"
-            }`}
-          >
+          <div className="mb-6 flex flex-wrap items-center gap-5 text-xs text-[var(--app-text)]">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 bg-[#315BFF]" />
+              <span className="h-3 w-3 bg-[#315BFF]" />
               Quotations
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 bg-[#D000FF]" />
+              <span className="h-3 w-3 bg-[#D000FF]" />
               Purchase Orders
             </div>
           </div>
 
           {/* CHART */}
           <div className="w-full overflow-x-auto">
-            <div className="flex min-w-[650px] h-[310px]">
+            <div className="flex h-[310px] min-w-[650px]">
               {/* Y AXIS */}
-              <div
-                className={`w-12 shrink-0 flex flex-col justify-between pr-3 pb-8 text-xs text-right ${
-                  darkMode ? "text-purple-300" : "text-[#79658F]"
-                }`}
-              >
+              <div className="flex w-12 shrink-0 flex-col justify-between pr-3 pb-8 text-right text-xs text-[var(--app-muted)]">
                 <span>245</span>
                 <span>195</span>
                 <span>130</span>
@@ -203,49 +216,47 @@ function Dashboard() {
               </div>
 
               {/* CHART AREA */}
-              <div
-                className={`relative flex-1 border-l border-b ${
-                  darkMode ? "border-purple-500/20" : "border-purple-200"
-                }`}
-              >
+              <div className="relative flex-1 border-b border-l border-[var(--app-border)]">
                 {/* GRID LINES */}
                 <div className="absolute inset-0 flex flex-col justify-between pb-8">
                   {[1, 2, 3, 4, 5].map((line) => (
                     <div
                       key={line}
-                      className={`w-full border-t border-dashed ${
-                        darkMode ? "border-purple-500/20" : "border-purple-200"
-                      }`}
+                      className="w-full border-t border-dashed border-[var(--app-border)]"
                     />
                   ))}
                 </div>
 
                 {/* BARS */}
-                <div className="relative z-10 flex justify-around items-end h-full px-2">
+                <div className="relative z-10 flex h-full items-end justify-around px-2">
                   {chartData.map((item) => (
                     <div
                       key={item.month}
-                      className="flex flex-1 flex-col items-center justify-end h-full"
+                      className="flex h-full flex-1 flex-col items-center justify-end"
                     >
-                      <div className="flex flex-1 items-end justify-center gap-1 w-full">
+                      <div className="flex w-full flex-1 items-end justify-center gap-1">
                         <div
                           title={`${item.month} Quotations`}
                           style={{ height: `${item.blue}%` }}
-                          className="w-4 rounded-t-[3px] bg-gradient-to-t from-[#1741C9] to-[#438DFF] transition duration-300 hover:brightness-125"
+                          className="
+                            w-4 rounded-t-[3px]
+                            bg-gradient-to-t from-[#1741C9] to-[#438DFF]
+                            transition duration-300 hover:brightness-125
+                          "
                         />
 
                         <div
                           title={`${item.month} Purchase Orders`}
                           style={{ height: `${item.purple}%` }}
-                          className="w-4 rounded-t-[3px] bg-gradient-to-t from-[#8100D5] to-[#E000FF] transition duration-300 hover:brightness-125"
+                          className="
+                            w-4 rounded-t-[3px]
+                            bg-gradient-to-t from-[#8100D5] to-[#E000FF]
+                            transition duration-300 hover:brightness-125
+                          "
                         />
                       </div>
 
-                      <span
-                        className={`mt-2 text-[10px] ${
-                          darkMode ? "text-purple-300" : "text-[#79658F]"
-                        }`}
-                      >
+                      <span className="mt-2 text-[10px] text-[var(--app-muted)]">
                         {item.month}
                       </span>
                     </div>
@@ -257,11 +268,7 @@ function Dashboard() {
         </section>
 
         {/* FOOTER */}
-        <footer
-          className={`mt-7 pb-3 text-xs text-center ${
-            darkMode ? "text-purple-400/70" : "text-[#79658F]"
-          }`}
-        >
+        <footer className="mt-7 pb-3 text-center text-xs text-[var(--app-muted)]">
           © {year} . All Rights Reserved.
         </footer>
       </div>

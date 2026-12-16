@@ -16,7 +16,6 @@ import { useNavigate } from "react-router-dom";
 import Sidebar from "../../components/Sidebar/Sidebar.jsx";
 import Navbar from "../../components/Navbar/Navbar.jsx";
 import { showSuccess } from "../../components/Toast.jsx";
-import { useTheme } from "../context/ThemeContext.jsx";
 
 const initialCustomers = [
   {
@@ -86,7 +85,6 @@ const initialCustomers = [
 
 function Customers() {
   const navigate = useNavigate();
-  const { darkMode } = useTheme();
 
   const [customers, setCustomers] = useState(() => {
     try {
@@ -111,7 +109,7 @@ function Customers() {
   const [search, setSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Filter Customers
+  // Search Customers
   const filteredCustomers = useMemo(() => {
     return customers.filter((customer) =>
       Object.values(customer).some((value) =>
@@ -181,6 +179,7 @@ function Customers() {
 
     link.href = url;
     link.download = "customers-report.csv";
+
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -188,33 +187,9 @@ function Customers() {
     URL.revokeObjectURL(url);
   };
 
-  // Common Classes
-  const inputClass = `h-11 w-full border px-4 text-sm outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 ${
-    darkMode
-      ? "border-purple-500/30 bg-[#17102A] text-white placeholder:text-purple-300"
-      : "border-purple-200 bg-white text-gray-800 placeholder:text-gray-400"
-  }`;
-
-  const headingClass = darkMode
-    ? "text-white"
-    : "text-[#382052]";
-
-  const mutedClass = darkMode
-    ? "text-[#c4b5fd]"
-    : "text-gray-500";
-
-  const tableTextClass = darkMode
-    ? "text-[#ddd6fe]"
-    : "text-gray-700";
-
   return (
-    <div
-      className={`min-h-screen w-full transition-colors duration-300 ${
-        darkMode
-          ? "bg-[#0B0718] text-white"
-          : "bg-[#F8F5FF] text-[#382052]"
-      }`}
-    >
+    <div className="min-h-screen w-full bg-[var(--app-bg)] text-[var(--app-heading)] transition-colors duration-300">
+
       {/* SIDEBAR */}
       <Sidebar
         activeMenu="Customers"
@@ -237,7 +212,7 @@ function Customers() {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="flex items-center justify-center bg-[#6500C9] p-2 text-white lg:hidden"
+              className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] p-2 text-white lg:hidden"
               aria-label="Toggle sidebar"
             >
               {mobileOpen ? (
@@ -247,16 +222,16 @@ function Customers() {
               )}
             </button>
 
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-gradient-to-br from-[#9333ea] to-[#d946ef] text-white shadow-lg">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--secondary)] text-white shadow-[var(--global-shadow)]">
               <Users size={21} />
             </div>
 
             <div>
-              <h1 className={`text-[21px] font-bold sm:text-2xl ${headingClass}`}>
+              <h1 className="text-[21px] font-bold text-[var(--app-heading)] sm:text-2xl">
                 All Customers
               </h1>
 
-              <p className={`mt-1 text-sm ${mutedClass}`}>
+              <p className="mt-1 text-sm text-[var(--app-muted)]">
                 Manage your customer information
               </p>
             </div>
@@ -271,7 +246,7 @@ function Customers() {
 
               <Search
                 size={18}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-purple-400"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--primary)]"
               />
 
               <input
@@ -279,7 +254,7 @@ function Customers() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by name, mobile or email..."
-                className={`${inputClass} pl-10 sm:w-[260px]`}
+                className="global-input pl-10 sm:w-[260px]"
               />
 
             </div>
@@ -288,7 +263,7 @@ function Customers() {
             <button
               type="button"
               onClick={downloadReport}
-              className="flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-gradient-to-r from-[#6500D9] to-[#8500ED] px-4 text-sm font-semibold text-white shadow-md transition hover:brightness-110"
+              className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[var(--global-radius)] bg-[var(--primary)] px-4 text-sm font-semibold text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
             >
               <Download size={18} />
               Download Reports
@@ -298,7 +273,7 @@ function Customers() {
             <button
               type="button"
               onClick={() => navigate("/add-customer")}
-              className="flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-gradient-to-r from-[#A000FF] to-[#D000FF] px-4 text-sm font-semibold text-white shadow-md transition hover:brightness-110"
+              className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[var(--global-radius)] bg-[var(--primary-hover)] px-4 text-sm font-semibold text-white shadow-[var(--global-shadow)] transition hover:brightness-110"
             >
               <Plus size={19} />
               Add Customer
@@ -309,33 +284,29 @@ function Customers() {
 
         {/* CUSTOMER COUNT */}
         <div className="mb-5 flex items-center justify-between">
-          <p className={`text-sm ${mutedClass}`}>
+
+          <p className="text-sm text-[var(--app-muted)]">
             Total Customers:{" "}
-            <span className="font-bold text-purple-500">
+            <span className="font-bold text-[var(--primary)]">
               {customers.length}
             </span>
           </p>
 
-          <p className={`text-sm ${mutedClass}`}>
+          <p className="text-sm text-[var(--app-muted)]">
             Showing {filteredCustomers.length} results
           </p>
+
         </div>
 
         {/* CUSTOMER TABLE */}
-        <div
-          className={`overflow-hidden border shadow-sm transition-colors duration-300 ${
-            darkMode
-              ? "border-purple-500/20 bg-[#130D22]"
-              : "border-purple-100 bg-white"
-          }`}
-        >
+        <div className="global-card overflow-hidden shadow-[var(--global-shadow)]">
 
           <div className="w-full overflow-x-auto">
 
             <table className="w-full min-w-[1000px] border-collapse text-left">
 
               {/* TABLE HEADER */}
-              <thead className="bg-gradient-to-r from-[#6500D9] to-[#8500ED] text-white">
+              <thead className="bg-[var(--primary)] text-white">
 
                 <tr>
                   <th className="whitespace-nowrap px-5 py-4 text-sm font-semibold">
@@ -377,44 +348,32 @@ function Customers() {
 
                     <tr
                       key={customer.id}
-                      className={`border-b transition duration-300 ${
-                        darkMode
-                          ? "border-purple-500/10 hover:bg-purple-500/10"
-                          : "border-purple-100 hover:bg-purple-50"
-                      }`}
+                      className="border-b border-[var(--app-border)] transition duration-300 hover:bg-[var(--app-surface-soft)]"
                     >
 
-                      <td className={`px-5 py-5 text-sm font-semibold ${
-                        darkMode ? "text-[#f3e8ff]" : "text-[#382052]"
-                      }`}>
+                      <td className="px-5 py-5 text-sm font-semibold text-[var(--app-heading)]">
                         {customer.name}
                       </td>
 
-                      <td className={`px-5 py-5 text-sm ${tableTextClass}`}>
+                      <td className="px-5 py-5 text-sm text-[var(--app-text)]">
                         {customer.phone}
                       </td>
 
                       <td className="px-5 py-5 text-sm">
-                        <span
-                          className={`inline-block border px-3 py-1 text-xs ${
-                            darkMode
-                              ? "border-purple-500/20 bg-purple-500/15 text-[#f0abfc]"
-                              : "border-purple-200 bg-purple-50 text-purple-700"
-                          }`}
-                        >
+                        <span className="inline-block rounded-[var(--global-radius)] border border-[var(--app-border)] bg-[var(--app-surface-soft)] px-3 py-1 text-xs font-medium text-[var(--primary)]">
                           {customer.source}
                         </span>
                       </td>
 
-                      <td className={`px-5 py-5 text-sm ${tableTextClass}`}>
+                      <td className="px-5 py-5 text-sm text-[var(--app-text)]">
                         {customer.email || "-"}
                       </td>
 
-                      <td className={`px-5 py-5 text-sm ${tableTextClass}`}>
+                      <td className="px-5 py-5 text-sm text-[var(--app-text)]">
                         {customer.createdBy}
                       </td>
 
-                      <td className={`max-w-[220px] px-5 py-5 text-sm ${tableTextClass}`}>
+                      <td className="max-w-[220px] px-5 py-5 text-sm text-[var(--app-text)]">
                         {customer.address}
                       </td>
 
@@ -429,7 +388,7 @@ function Customers() {
                             onClick={() =>
                               navigate(`/customer/${customer.id}`)
                             }
-                            className="flex items-center justify-center bg-purple-500/15 p-2 text-purple-500 transition hover:bg-purple-700 hover:text-white"
+                            className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] p-2 text-[var(--primary)] transition hover:bg-[var(--primary)] hover:text-white"
                           >
                             <Eye size={16} />
                           </button>
@@ -440,7 +399,7 @@ function Customers() {
                             onClick={() =>
                               navigate(`/edit-customer/${customer.id}`)
                             }
-                            className="flex items-center justify-center bg-blue-500/15 p-2 text-blue-500 transition hover:bg-blue-600 hover:text-white"
+                            className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] p-2 text-blue-500 transition hover:bg-blue-600 hover:text-white"
                           >
                             <Pencil size={16} />
                           </button>
@@ -449,7 +408,7 @@ function Customers() {
                             type="button"
                             title="Delete"
                             onClick={() => handleDelete(customer.id)}
-                            className="flex items-center justify-center bg-red-500/10 p-2 text-red-500 transition hover:bg-red-600 hover:text-white"
+                            className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] p-2 text-red-500 transition hover:bg-red-600 hover:text-white"
                           >
                             <Trash2 size={16} />
                           </button>
@@ -466,7 +425,7 @@ function Customers() {
                   <tr>
                     <td
                       colSpan="7"
-                      className={`px-4 py-12 text-center ${mutedClass}`}
+                      className="px-4 py-12 text-center text-[var(--app-muted)]"
                     >
                       No customers found.
                     </td>

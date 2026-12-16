@@ -4,27 +4,86 @@
 @import "tailwindcss";
 
 /* =================================
-   GLOBAL VARIABLES
+   1. GLOBAL DESIGN SETTINGS
 ================================= */
 
 :root {
-  --primary: #4f46e5;
-  --primary-dark: #6500c9;
-  --purple: #7c3aed;
+  /* BRAND COLORS */
+  --primary: #6500c9;
+  --primary-hover: #8500ed;
+  --secondary: #7c3aed;
 
-  --background: #E4D9FF;
-  --white: #ffffff;
+  /* GLOBAL SHAPE */
+  --global-radius: 0px;
+  --global-shadow: 0 4px 15px rgba(50, 20, 90, 0.05);
 
-  --heading: #0f172a;
-  --text: #64748b;
-  --border: #e2e8f0;
-  --input-bg: #f8fafc;
-
+  /* FONT */
   --font-main: 'Inter', sans-serif;
+  --font-size: 14px;
+
+  /* COMMON SIZES */
+  --input-height: 44px;
+  --button-height: 42px;
+
+  /* TRANSITION */
+  --global-transition: 0.25s ease;
 }
 
 /* =================================
-   GLOBAL RESET
+   2. LIGHT THEME
+================================= */
+
+:root {
+  color-scheme: light;
+
+  --app-bg: #f5f1ff;
+  --app-surface: #ffffff;
+  --app-surface-soft: #e6defa;
+  --app-card-surface: #6500c9;
+
+  --app: #ffffff;
+  --app-heading: #17112b;
+  --app-text: #b4b2c0;
+  --app-muted: #817995;
+
+  --app-border: #e5ddf3;
+  --app-input: #ffffff;
+
+  --dash-bg: #f5f1ff;
+  --dash-panel: #ffffff;
+  --dash-text: #211538;
+  --dash-muted: #625477;
+  --dash-border: #ded2f0;
+}
+
+/* =================================
+   3. DARK THEME
+================================= */
+
+html.dark {
+  color-scheme: dark;
+
+  --app-bg: #080516;
+  --app-surface: #100b20;
+  --app-surface-soft: #160d29;
+
+  --app: #ffffff;
+  --app-heading: #ffffff;
+  --app-text: #c4b5fd;
+  --app-muted: #a78bfa;
+
+  --app-border: rgb(168 85 247 / 25%);
+  --app-input: #0d071a;
+
+  --dash-bg: #080516;
+  --dash-panel: #100b20;
+  --dash-text: #ffffff;
+  --dash-muted: #c4b5fd;
+  --dash-border: rgb(168 85 247 / 20%);
+}
+
+/* =================================
+   4. GLOBAL RESET
 ================================= */
 
 *,
@@ -32,10 +91,6 @@
 *::after {
   box-sizing: border-box;
 }
-
-/* =================================
-   HTML & BODY
-================================= */
 
 html {
   min-height: 100%;
@@ -47,13 +102,16 @@ body {
   min-height: 100vh;
   width: 100%;
   font-family: var(--font-main);
-  background: var(--background);
-  color: var(--heading);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  font-size: var(--font-size);
+  background: var(--app-bg);
+  color: var(--app-heading);
+  transition:
+    background-color var(--global-transition),
+    color var(--global-transition);
 }
 
 /* =================================
-   GLOBAL ELEMENTS
+   5. GLOBAL ELEMENTS
 ================================= */
 
 button,
@@ -72,55 +130,92 @@ svg {
   max-width: 100%;
 }
 
+a {
+  color: var(--primary);
+}
+
 /* =================================
-   DARK / LIGHT THEME
+   6. GLOBAL COMPONENT CLASSES
 ================================= */
 
-:root {
-  color-scheme: light;
-
-  --app-bg: #f5f1ff;
-  --app-surface: #ffffff;
-  --app-surface-soft: #f8f5ff;
-  --app-heading: #17112b;
-  --app-text: #5b5470;
-  --app-muted: #817995;
-  --app-border: #e5ddf3;
-  --app-input: #ffffff;
-
-  --dash-bg: #f5f1ff;
-  --dash-panel: #ffffff;
-  --dash-text: #211538;
-  --dash-muted: #625477;
-  --dash-border: #ded2f0;
+/* CARDS */
+.dashbord-card {
+  background: linear-gradient(
+    135deg,
+    #21004d 0%,
+    #390078 50%,
+    #7000b8 100%
+  );
+  border: 1px solid rgb(168 85 247 / 20%);
+  border-radius: var(--global-radius);
+  box-shadow: 0 10px 15px -3px rgba(88, 28, 135, 0.20);
+  transition: var(--global-transition);
+}
+.dashbord-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(232 121 249 / 60%);
 }
 
-html.dark {
-  color-scheme: dark;
-
-  --app-bg: #080516;
-  --app-surface: #100b20;
-  --app-surface-soft: #160d29;
-  --app-heading: #ffffff;
-  --app-text: #c4b5fd;
-  --app-muted: #a78bfa;
-  --app-border: rgb(168 85 247 / 25%);
-  --app-input: #0d071a;
-
-  --dash-bg: #080516;
-  --dash-panel: #100b20;
-  --dash-text: #ffffff;
-  --dash-muted: #c4b5fd;
-  --dash-border: rgb(168 85 247 / 20%);
+.global-card {
+  background: var(--app-surface);
+  color: var(--app-heading);
+  border: 1px solid var(--app-border);
+  border-radius: var(--global-radius);
+  box-shadow: var(--global-shadow);
+  transition: var(--global-transition);
 }
 
-body {
-  background: var(--app-bg);
+/* BUTTONS */
+
+.global-btn {
+  min-height: var(--button-height);
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--global-radius);
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  transition: var(--global-transition);
+}
+
+.global-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* INPUTS */
+
+.global-input {
+  width: 100%;
+  min-height: var(--input-height);
+  padding: 10px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--global-radius);
+  background: var(--app-input);
+  color: var(--app-heading);
+  outline: none;
+}
+
+.global-input:focus {
+  border-color: var(--primary);
+}
+
+/* TABLES */
+
+.global-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--app-surface);
   color: var(--app-heading);
 }
 
+.global-table th,
+.global-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--app-border);
+}
+
 /* =================================
-   GLOBAL TRANSITIONS
+   7. GLOBAL TRANSITIONS
 ================================= */
 
 button,
@@ -128,13 +223,14 @@ input,
 select,
 textarea,
 a {
-  transition: background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+  transition:
+    background-color var(--global-transition),
+    color var(--global-transition),
+    border-color var(--global-transition);
 }
 
 /* =================================
-   SCROLLBAR
+   8. SCROLLBAR
 ================================= */
 
 * {

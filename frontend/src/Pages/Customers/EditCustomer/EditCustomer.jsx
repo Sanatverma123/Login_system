@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
 import {
   User,
   Phone,
@@ -13,13 +14,15 @@ import {
 
 import Sidebar from "../../../components/Sidebar/Sidebar.jsx";
 import Navbar from "../../../components/Navbar/Navbar.jsx";
-import { showSuccess, showError } from "../../../components/Toast.jsx";
-import { useTheme } from "../../context/ThemeContext.jsx";
+
+import {
+  showSuccess,
+  showError,
+} from "../../../components/Toast.jsx";
 
 function EditCustomer() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { darkMode } = useTheme();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -115,35 +118,37 @@ function EditCustomer() {
     }
   };
 
-  // Theme Classes
-  const inputWrapper = `flex w-full min-h-12 items-center gap-3 border px-4 transition-all duration-300 focus-within:border-purple-500 focus-within:ring-2 focus-within:ring-purple-500/10 ${
-    darkMode
-      ? "border-purple-500/30 bg-[#10091d]"
-      : "border-purple-200 bg-[#faf8ff]"
-  }`;
+  // Global Input Styles
+  const inputWrapper = `
+    flex min-h-12 w-full items-center gap-3
+    rounded-[var(--global-radius)]
+    border border-[var(--app-border)]
+    bg-[var(--app-input)]
+    px-4
+    transition-all duration-300
+    focus-within:border-[var(--primary)]
+    focus-within:ring-2
+    focus-within:ring-[var(--primary)]/10
+  `;
 
-  const inputClass = `w-full min-w-0 border-0 bg-transparent py-3 text-sm outline-none ${
-    darkMode
-      ? "text-purple-50 placeholder:text-gray-500"
-      : "text-[#281344] placeholder:text-gray-400"
-  }`;
+  const inputClass = `
+    w-full min-w-0 border-0 bg-transparent py-3
+    text-sm text-[var(--app-heading)]
+    outline-none
+    placeholder:text-[var(--app-muted)]
+  `;
 
-  const labelClass = `text-sm font-semibold ${
-    darkMode ? "text-purple-100" : "text-[#30243e]"
-  }`;
+  const labelClass = `
+    text-sm font-semibold text-[var(--app-heading)]
+  `;
 
-  const iconClass = `shrink-0 ${
-    darkMode ? "text-purple-400" : "text-purple-700"
-  }`;
+  const iconClass = `
+    shrink-0 text-[var(--primary)]
+  `;
 
   return (
-    <div
-      className={`min-h-screen w-full transition-colors duration-300 ${
-        darkMode
-          ? "bg-[#080516] text-[#f3e8ff]"
-          : "bg-[#faf4fc] text-[#21152f]"
-      }`}
-    >
+    <div className="min-h-screen w-full bg-[var(--app-bg)] text-[var(--app-heading)] transition-colors duration-300">
+
       {/* SIDEBAR */}
       <Sidebar
         activeMenu="Customers"
@@ -160,29 +165,26 @@ function EditCustomer() {
         {/* HEADER */}
         <div className="mb-7 flex items-center gap-3 sm:gap-5">
 
+          {/* BACK BUTTON */}
           <button
             type="button"
             onClick={() => navigate("/customers")}
-            className="flex h-10 w-10 shrink-0 items-center justify-center bg-gradient-to-r from-[#6500C9] to-[#A000FF] text-white transition hover:brightness-110"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
             title="Back to Customers"
           >
             <ArrowLeft size={20} />
           </button>
 
-          <div className={`h-10 w-0.5 ${
-            darkMode ? "bg-purple-500/50" : "bg-purple-200"
-          }`} />
+          {/* DIVIDER */}
+          <div className="h-10 w-0.5 shrink-0 bg-[var(--app-border)]" />
 
+          {/* HEADING */}
           <div>
-            <h1 className={`text-xl font-extrabold sm:text-2xl ${
-              darkMode ? "text-white" : "text-[#251044]"
-            }`}>
+            <h1 className="text-xl font-extrabold text-[var(--app-heading)] sm:text-2xl">
               Edit Customer
             </h1>
 
-            <p className={`mt-1 text-xs sm:text-sm ${
-              darkMode ? "text-purple-300" : "text-gray-500"
-            }`}>
+            <p className="mt-1 text-xs text-[var(--app-muted)] sm:text-sm">
               Update customer information below.
             </p>
           </div>
@@ -190,11 +192,7 @@ function EditCustomer() {
         </div>
 
         {/* FORM CARD */}
-        <div className={`w-full border p-4 shadow-sm transition-colors duration-300 sm:p-6 lg:p-8 ${
-          darkMode
-            ? "border-purple-500/20 bg-[#130d20]"
-            : "border-purple-100 bg-white"
-        }`}>
+        <div>
 
           <form onSubmit={handleSubmit}>
 
@@ -299,7 +297,10 @@ function EditCustomer() {
                 </label>
 
                 <div className={`${inputWrapper} items-start pt-3`}>
-                  <MapPin size={18} className={`mt-1 ${iconClass}`} />
+                  <MapPin
+                    size={18}
+                    className={`mt-1 ${iconClass}`}
+                  />
 
                   <textarea
                     name="address"
@@ -315,17 +316,11 @@ function EditCustomer() {
             </div>
 
             {/* FORM ACTIONS */}
-            <div className={`mt-7 flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-start ${
-              darkMode
-                ? "border-purple-500/20"
-                : "border-purple-100"
-            }`}>
-
-             
+            <div className="mt-7 flex flex-col-reverse gap-3 border-t border-[var(--app-border)] pt-6 sm:flex-row sm:justify-start">
 
               <button
                 type="submit"
-                className="inline-flex min-h-12 items-center justify-center gap-2 bg-gradient-to-r from-[#6500C9] via-[#7e22ce] to-[#A000FF] px-7 py-3 text-sm font-bold text-white shadow-md transition hover:brightness-110"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--global-radius)] bg-[var(--primary)] px-7 py-3 text-sm font-bold text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
               >
                 <Save size={18} />
                 Save Changes
