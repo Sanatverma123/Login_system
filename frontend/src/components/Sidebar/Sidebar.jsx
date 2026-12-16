@@ -25,12 +25,24 @@ const menuItems = [
   { name: "Products", icon: Package, path: "/products" },
   { name: "Suppliers", icon: Store, path: "/suppliers" },
   { name: "Tasks", icon: ClipboardList, path: "/tasks" },
-  { name: "Employees", icon: UserRound, path: "/employees" },
+  { name: "Employees", icon: UserRound, path: "/employees", adminOnly: true },
   { name: "Performa Invoice", icon: FileText, path: "/performa-invoice" },
   { name: "Quotation", icon: FileText, path: "/quotation" },
   { name: "Purchase Orders", icon: ShoppingCart, path: "/purchase-orders" },
   { name: "WhatsApp", icon: MessageCircle, path: "/whatsapp" },
 ];
+
+function getLoggedInUser() {
+  try {
+    const savedUser =
+      localStorage.getItem("loggedInUser") ||
+      sessionStorage.getItem("loggedInUser");
+
+    return savedUser ? JSON.parse(savedUser) : {};
+  } catch {
+    return {};
+  }
+}
 
 function Sidebar({
   activeMenu = "Dashboard",
@@ -40,8 +52,21 @@ function Sidebar({
   const navigate = useNavigate();
   const { darkMode } = useTheme();
 
+  const user = getLoggedInUser();
+  const isAdmin = user.role === "admin";
+
+  const visibleMenuItems = menuItems.filter(
+    (item) => !item.adminOnly || isAdmin
+  );
+
+  const userName = user.name || user.username || "User";
+  const userEmail = user.email || "";
+  const userInitial = userName.charAt(0).toUpperCase();
+
   const handleLogout = () => {
     localStorage.removeItem("loggedInUser");
+    sessionStorage.removeItem("loggedInUser");
+
     showSuccess("Logged out successfully!");
     navigate("/login");
   };
@@ -64,9 +89,10 @@ function Sidebar({
           fixed left-0 top-0 z-50
           flex h-screen w-[250px] flex-col
           border-r transition-transform duration-300 ease-in-out
-          ${darkMode
-            ? "border-purple-500/20 bg-[#080516] text-purple-100"
-            : "border-[#e2d5f5] bg-gradient-to-b from-[#f3edff] to-white text-[#382052]"
+          ${
+            darkMode
+              ? "border-purple-500/20 bg-[#080516] text-purple-100"
+              : "border-[#e2d5f5] bg-gradient-to-b from-[#f3edff] to-white text-[#382052]"
           }
           ${mobileOpen ? "translate-x-0" : "-translate-x-full"}
           lg:translate-x-0
@@ -111,14 +137,15 @@ function Sidebar({
             min-h-0 flex-1 overflow-y-auto px-2 py-3
             [&::-webkit-scrollbar]:w-[5px]
             [&::-webkit-scrollbar-thumb]:rounded-full
-            ${darkMode
-              ? "[&::-webkit-scrollbar-thumb]:bg-purple-400/30"
-              : "[&::-webkit-scrollbar-thumb]:bg-purple-500/35"
+            ${
+              darkMode
+                ? "[&::-webkit-scrollbar-thumb]:bg-purple-400/30"
+                : "[&::-webkit-scrollbar-thumb]:bg-purple-500/35"
             }
           `}
         >
           <div className="flex flex-col gap-[7px]">
-            {menuItems.map((item) => {
+            {visibleMenuItems.map((item) => {
               const Icon = item.icon;
               const active = activeMenu === item.name;
 
@@ -166,32 +193,34 @@ function Sidebar({
         <div
           className={`
             shrink-0 border-t p-3
-            ${darkMode
-              ? "border-purple-500/20 bg-[#080516]"
-              : "border-[#e2d5f5] bg-white"
+            ${
+              darkMode
+                ? "border-purple-500/20 bg-[#080516]"
+                : "border-[#e2d5f5] bg-white"
             }
           `}
         >
           <div
             className={`
               flex items-center gap-[9px] border p-[9px]
-              ${darkMode
-                ? "border-purple-500/30 bg-[#1b1030]"
-                : "border-[#dfcef5] bg-[#f3edff]"
+              ${
+                darkMode
+                  ? "border-purple-500/30 bg-[#1b1030]"
+                  : "border-[#dfcef5] bg-[#f3edff]"
               }
             `}
           >
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#8000ff] to-[#d000ff] text-sm font-bold text-white">
-              A
+              {userInitial}
             </div>
 
             <div className="min-w-0 flex-1">
               <p
-                className={`text-[13px] font-bold ${
+                className={`truncate text-[13px] font-bold ${
                   darkMode ? "text-purple-100" : "text-[#382052]"
                 }`}
               >
-                Admin
+                {userName}
               </p>
 
               <p
@@ -199,7 +228,15 @@ function Sidebar({
                   darkMode ? "text-purple-400" : "text-[#8050ad]"
                 }`}
               >
-                admin@example.com
+                {userEmail}
+              </p>
+
+              <p
+                className={`text-[9px] font-semibold uppercase tracking-wider ${
+                  darkMode ? "text-purple-300" : "text-purple-700"
+                }`}
+              >
+                {user.role || "User"}
               </p>
             </div>
 

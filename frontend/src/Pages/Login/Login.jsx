@@ -40,37 +40,70 @@ function Login() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!formData.email.trim() || !formData.password) {
+    const email = formData.email.trim().toLowerCase();
+    const password = formData.password;
+
+    if (!email || !password) {
       showError("Please enter email and password!");
       return;
     }
 
-    if (
-      formData.email.trim().toLowerCase() !== ADMIN_EMAIL ||
-      formData.password !== ADMIN_PASSWORD
-    ) {
+    let userData = null;
+
+    // ADMIN LOGIN
+    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+      userData = {
+        id: "admin",
+        name: "Admin",
+        username: "Admin",
+        email: ADMIN_EMAIL,
+        role: "admin",
+      };
+    } else {
+      // EMPLOYEE LOGIN
+      let employees = [];
+
+      try {
+        employees = JSON.parse(localStorage.getItem("employees") || "[]");
+      } catch {
+        employees = [];
+      }
+
+      const employee = employees.find(
+        (item) =>
+          item.email?.trim().toLowerCase() === email &&
+          item.password === password
+      );
+
+      if (employee) {
+        userData = {
+          id: employee.id,
+          name: employee.name || "Employee",
+          username: employee.name || "Employee",
+          email: employee.email,
+          role: "employee",
+        };
+      }
+    }
+
+    if (!userData) {
       showError("Invalid email or password!");
       return;
     }
 
-    const userData = {
-      name: "Admin",
-      username: "Admin",
-      email: ADMIN_EMAIL,
-    };
-
-    // Remove old login data
+    // Clear previous login
     localStorage.removeItem("loggedInUser");
     sessionStorage.removeItem("loggedInUser");
 
-    // Save login data
-    if (formData.remember) {
-      localStorage.setItem("loggedInUser", JSON.stringify(userData));
-    } else {
-      sessionStorage.setItem("loggedInUser", JSON.stringify(userData));
-    }
+    // Save current login
+    const storage = formData.remember ? localStorage : sessionStorage;
+    storage.setItem("loggedInUser", JSON.stringify(userData));
 
-    showSuccess("Login successful! Welcome back.");
+    showSuccess(
+      userData.role === "admin"
+        ? "Admin login successful!"
+        : "Employee login successful!"
+    );
 
     navigate("/dashboard");
   };
@@ -81,7 +114,6 @@ function Login() {
 
         {/* LEFT PANEL */}
         <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-700 via-violet-700 to-purple-900 p-10 text-white lg:flex xl:p-14">
-
           <div className="absolute -right-28 -top-28 h-80 w-80 rounded-full border border-white/10" />
           <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full border border-white/10" />
 
@@ -118,7 +150,6 @@ function Login() {
 
         {/* RIGHT PANEL */}
         <div className="flex w-full items-center justify-center bg-white px-5 py-10 sm:px-10 lg:w-1/2 lg:px-12 xl:px-20">
-
           <div className="w-full max-w-[430px]">
 
             {/* MOBILE LOGO */}
@@ -205,7 +236,7 @@ function Login() {
 
               {/* REMEMBER */}
               <div className="flex items-center justify-between">
-                <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-100">
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
                   <input
                     type="checkbox"
                     name="remember"
@@ -234,7 +265,6 @@ function Login() {
               <ShieldCheck size={16} className="text-purple-600" />
               Your information is protected and secure.
             </div>
-
           </div>
         </div>
       </div>

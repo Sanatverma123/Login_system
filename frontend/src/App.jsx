@@ -1,5 +1,11 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+
 import { ThemeProvider } from "./Pages/context/ThemeContext";
 
 import Customers from "./Pages/Customers/Customers";
@@ -20,6 +26,29 @@ import Tasks from "./Pages/Tasks/Tasks";
 import AddTask from "./Pages/Tasks/AddTask/AddTask.jsx";
 import EditTask from "./Pages/Tasks/EditTask/EditTask";
 import Employees from "./Pages/Employees/Employees";
+import AddEmployee from "./Pages/Employees/AddEmployee/AddEmployee";
+import EditEmployee from "./Pages/Employees/EditEmployee/EditEmployee";
+
+// ADMIN ACCESS CHECK
+function AdminRoute({ children }) {
+  let user = {};
+
+  try {
+    const savedUser =
+      localStorage.getItem("loggedInUser") ||
+      sessionStorage.getItem("loggedInUser");
+
+    user = savedUser ? JSON.parse(savedUser) : {};
+  } catch {
+    user = {};
+  }
+
+  if (user.role !== "admin") {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return children;
+}
 
 function App() {
   return (
@@ -30,6 +59,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Login />} />
           <Route path="/login" element={<Login />} />
+
           <Route path="/dashboard" element={<Dashboard />} />
 
           <Route path="/customers" element={<Customers />} />
@@ -49,7 +79,33 @@ function App() {
           <Route path="/add-task" element={<AddTask />} />
           <Route path="/edit-task/:id" element={<EditTask />} />
 
-          <Route path="/employees" element={<Employees />} />
+          {/* ADMIN ONLY EMPLOYEE ROUTES */}
+          <Route
+            path="/employees"
+            element={
+              <AdminRoute>
+                <Employees />
+              </AdminRoute>
+            }
+          />
+
+          <Route
+            path="/add-employee"
+            element={
+              <AdminRoute>
+                <AddEmployee />
+              </AdminRoute>
+            }
+          />
+
+          <Route
+            path="/edit-employee/:id"
+            element={
+              <AdminRoute>
+                <EditEmployee />
+              </AdminRoute>
+            }
+          />
 
           <Route path="*" element={<NotFound />} />
         </Routes>
