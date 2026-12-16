@@ -14,19 +14,36 @@ function Navbar({ onMenuClick }) {
   const { darkMode, toggleTheme } = useTheme();
 
   useEffect(() => {
-    try {
-      setUser(
-        JSON.parse(localStorage.getItem("loggedInUser") || "{}")
-      );
-    } catch {
-      setUser({});
-    }
+    const loadUser = () => {
+      try {
+        const savedUser =
+          localStorage.getItem("loggedInUser") ||
+          sessionStorage.getItem("loggedInUser");
+
+        setUser(savedUser ? JSON.parse(savedUser) : {});
+      } catch {
+        setUser({});
+      }
+    };
+
+    loadUser();
+
+    window.addEventListener("storage", loadUser);
+
+    return () => {
+      window.removeEventListener("storage", loadUser);
+    };
   }, []);
 
+  // USER NAME
   const username =
-    user.name || user.username || user.fullName || "Admin";
+    user.name ||
+    user.username ||
+    user.fullName ||
+    "User";
 
-  const email = user.email || "admin@gmail.com";
+  // USER EMAIL
+  const email = user.email || "";
 
   return (
     <header
@@ -70,8 +87,9 @@ function Navbar({ onMenuClick }) {
           <UserCircle size={25} />
         </div>
 
-        {/* USER INFO */}
+        {/* USER NAME AND EMAIL */}
         <div className="min-w-0">
+
           <h3
             className={`
               m-0 truncate text-[15px] font-bold
@@ -91,6 +109,7 @@ function Navbar({ onMenuClick }) {
           >
             {email}
           </p>
+
         </div>
       </div>
 
