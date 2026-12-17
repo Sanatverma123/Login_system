@@ -1,10 +1,4 @@
-
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import { ThemeProvider } from "./Pages/context/ThemeContext";
 
@@ -28,6 +22,9 @@ import EditTask from "./Pages/Tasks/EditTask/EditTask";
 import Employees from "./Pages/Employees/Employees";
 import AddEmployee from "./Pages/Employees/AddEmployee/AddEmployee";
 import EditEmployee from "./Pages/Employees/EditEmployee/EditEmployee";
+import PerformaInvoice from "./Pages/PerformaInvoice/PerformaInvoice.jsx";
+import NewPerforma from "./Pages/PerformaInvoice/NewPerforma/NewPerforma.jsx";
+import InvoicePDF from "./Pages/PerformaInvoice/InvoicePDF.jsx";
 
 // ADMIN ACCESS CHECK
 function AdminRoute({ children }) {
@@ -78,6 +75,10 @@ function App() {
           <Route path="/tasks" element={<Tasks />} />
           <Route path="/add-task" element={<AddTask />} />
           <Route path="/edit-task/:id" element={<EditTask />} />
+
+          <Route path="/performa-invoice" element={<PerformaInvoice />} />
+          <Route path="/add-performa-invoice" element={<NewPerforma />} />
+          <Route path="/performa-invoice/pdf" element={<InvoicePDF />} />
 
           {/* ADMIN ONLY EMPLOYEE ROUTES */}
           <Route
