@@ -205,14 +205,14 @@ function Employees() {
 
               <Search
                 size={19}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--app-muted)]"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--app-muted)]"
               />
 
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search employees..."
+                placeholder="       Search employees..."
                 className="global-input h-11 pl-11 sm:w-[230px]"
               />
 

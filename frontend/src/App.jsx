@@ -77,7 +77,7 @@ function App() {
           <Route path="/edit-task/:id" element={<EditTask />} />
 
           <Route path="/performa-invoice" element={<PerformaInvoice />} />
-          <Route path="/add-performa-invoice" element={<NewPerforma />} />
+          <Route path="/add-invoice" element={<NewPerforma />} />
           <Route path="/performa-invoice/pdf" element={<InvoicePDF />} />
 
           {/* ADMIN ONLY EMPLOYEE ROUTES */}

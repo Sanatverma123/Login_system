@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import {
   Search,
   Download,
@@ -10,6 +10,7 @@ import {
   Eye,
   Pencil,
   Trash2,
+  EyeOff,
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
@@ -31,6 +32,16 @@ function Products() {
 
   const [search, setSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // EXPANDED PRODUCT
+  const [expandedProductId, setExpandedProductId] = useState(null);
+
+  // TOGGLE PRODUCT DETAILS
+  const handleView = (id) => {
+    setExpandedProductId((previousId) =>
+      String(previousId) === String(id) ? null : id
+    );
+  };
 
   // SEARCH PRODUCTS
   const filteredProducts = useMemo(() => {
@@ -68,6 +79,10 @@ function Products() {
       "products",
       JSON.stringify(updatedProducts)
     );
+
+    if (String(expandedProductId) === String(id)) {
+      setExpandedProductId(null);
+    }
 
     showSuccess("Product deleted successfully!");
   };
@@ -179,7 +194,7 @@ function Products() {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className={`flex h-10 w-10 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white transition hover:bg-[var(--primary-hover)] lg:hidden`}
+              className="flex h-10 w-10 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white transition hover:bg-[var(--primary-hover)] lg:hidden"
               aria-label="Toggle sidebar"
             >
               {mobileOpen ? (
@@ -276,101 +291,240 @@ function Products() {
               {/* TABLE BODY */}
               <tbody>
                 {filteredProducts.length > 0 ? (
-                  filteredProducts.map((product) => (
-                    <tr
-                      key={product.id}
-                      className={rowClass}
-                    >
+                  filteredProducts.map((product) => {
+                    const isExpanded =
+                      String(expandedProductId) === String(product.id);
 
-                      {/* IMAGE */}
-                      <td className="px-5 py-4">
-                        {product.image ? (
-                          <img
-                            src={product.image}
-                            alt={product.imageName || "Product"}
-                            className="h-12 w-12 rounded-[var(--global-radius)] border border-[var(--app-border)] object-cover"
-                          />
-                        ) : (
-                          <div className="flex h-12 w-12 items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] text-[var(--app-muted)]">
-                            <Package size={20} />
-                          </div>
+                    return (
+                      <Fragment key={product.id}>
+
+                        {/* MAIN PRODUCT ROW */}
+                        <tr className={rowClass}>
+
+                          {/* IMAGE */}
+                          <td className="px-5 py-4">
+                            {product.image ? (
+                              <img
+                                src={product.image}
+                                alt={product.imageName || "Product"}
+                                className="h-12 w-12 rounded-[var(--global-radius)] border border-[var(--app-border)] object-cover"
+                              />
+                            ) : (
+                              <div className="flex h-12 w-12 items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] text-[var(--app-muted)]">
+                                <Package size={20} />
+                              </div>
+                            )}
+                          </td>
+
+                          {/* DESCRIPTION */}
+                          <td className={`max-w-xs px-5 py-4 text-sm ${textClass}`}>
+                            <div
+                              className="line-clamp-2"
+                              dangerouslySetInnerHTML={{
+                                __html: product.description || "-",
+                              }}
+                            />
+                          </td>
+
+                          {/* HSN */}
+                          <td className={`px-5 py-4 text-sm ${textClass}`}>
+                            {product.hsn || "-"}
+                          </td>
+
+                          {/* RATE */}
+                          <td className={`px-5 py-4 text-sm font-semibold ${textClass}`}>
+                            {product.rate ?? "-"}
+                          </td>
+
+                          {/* UOM */}
+                          <td className="px-5 py-4">
+                            <span className="inline-block rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] px-3 py-1 text-xs font-semibold text-[var(--primary)]">
+                              {product.uom || "-"}
+                            </span>
+                          </td>
+
+                          {/* ACTIONS */}
+                          <td className="px-5 py-4">
+                            <div className="flex items-center gap-2">
+
+                              {/* VIEW */}
+                              <button
+                                type="button"
+                                title={isExpanded ? "Hide Details" : "View Details"}
+                                onClick={() => handleView(product.id)}
+                                className={`flex h-9 w-9 items-center justify-center rounded-[var(--global-radius)] transition ${
+                                  isExpanded
+                                    ? "bg-blue-600 text-white"
+                                    : "bg-blue-500/10 text-blue-500 hover:bg-blue-600 hover:text-white"
+                                }`}
+                              >
+                                {isExpanded ? (
+                                  <EyeOff size={16} />
+                                ) : (
+                                  <Eye size={16} />
+                                )}
+                              </button>
+
+                              {/* EDIT */}
+                              <button
+                                type="button"
+                                title="Edit"
+                                onClick={() =>
+                                  navigate(`/edit-product/${product.id}`)
+                                }
+                                className="flex h-9 w-9 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)]/10 text-[var(--primary)] transition hover:bg-[var(--primary)] hover:text-white"
+                              >
+                                <Pencil size={16} />
+                              </button>
+
+                              {/* DELETE */}
+                              <button
+                                type="button"
+                                title="Delete"
+                                onClick={() => handleDelete(product.id)}
+                                className="flex h-9 w-9 items-center justify-center rounded-[var(--global-radius)] bg-red-500/10 text-red-500 transition hover:bg-red-600 hover:text-white"
+                              >
+                                <Trash2 size={16} />
+                              </button>
+
+                            </div>
+                          </td>
+
+                        </tr>
+
+                        {/* EXPANDED PRODUCT DETAILS */}
+                        {isExpanded && (
+                          <tr className="border-b border-[var(--app-border)] bg-[var(--app-surface-soft)]">
+                            <td colSpan={6} className="px-5 py-6">
+
+                              <div className="w-full">
+
+                                {/* DETAILS HEADER */}
+                                <div className="mb-5 flex items-center gap-2">
+                                  <div className="flex h-9 w-9 items-center justify-center bg-[var(--primary)] text-white">
+                                    <Package size={18} />
+                                  </div>
+
+                                  <div>
+                                    <h3 className={`font-bold ${textClass}`}>
+                                      Product Details
+                                    </h3>
+
+                                    <p className={`text-xs ${mutedClass}`}>
+                                      Complete product information
+                                    </p>
+                                  </div>
+                                </div>
+
+                                {/* DETAILS CONTENT */}
+                                <div className="grid grid-cols-1 gap-5 md:grid-cols-[180px_1fr]">
+
+                                  {/* PRODUCT IMAGE */}
+                                  <div>
+                                    <p className={`mb-2 text-xs font-semibold uppercase ${mutedClass}`}>
+                                      Product Image
+                                    </p>
+
+                                    {product.image ? (
+                                      <img
+                                        src={product.image}
+                                        alt={product.imageName || "Product"}
+                                        className="h-40 w-full border border-[var(--app-border)] bg-[var(--app-surface)] object-contain p-2"
+                                      />
+                                    ) : (
+                                      <div className="flex h-40 w-full items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-muted)]">
+                                        <Package size={35} />
+                                      </div>
+                                    )}
+                                  </div>
+
+                                  {/* PRODUCT INFORMATION */}
+                                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                                    {/* IMAGE NAME */}
+                                    <div className="border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
+                                      <p className={`mb-2 text-xs font-semibold uppercase ${mutedClass}`}>
+                                        Image Name
+                                      </p>
+
+                                      <p className={`break-words text-sm font-medium ${textClass}`}>
+                                        {product.imageName || "-"}
+                                      </p>
+                                    </div>
+
+                                    {/* HSN */}
+                                    <div className="border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
+                                      <p className={`mb-2 text-xs font-semibold uppercase ${mutedClass}`}>
+                                        HSN Code
+                                      </p>
+
+                                      <p className={`text-sm font-medium ${textClass}`}>
+                                        {product.hsn || "-"}
+                                      </p>
+                                    </div>
+
+                                    {/* RATE */}
+                                    <div className="border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
+                                      <p className={`mb-2 text-xs font-semibold uppercase ${mutedClass}`}>
+                                        Product Rate
+                                      </p>
+
+                                      <p className="text-sm font-bold text-[var(--primary)]">
+                                        {product.rate ?? "-"}
+                                      </p>
+                                    </div>
+
+                                    {/* UOM */}
+                                    <div className="border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
+                                      <p className={`mb-2 text-xs font-semibold uppercase ${mutedClass}`}>
+                                        Unit of Measurement
+                                      </p>
+
+                                      <p className={`text-sm font-medium ${textClass}`}>
+                                        {product.uom || "-"}
+                                      </p>
+                                    </div>
+
+                                    {/* PRODUCT ID */}
+                                    <div className="border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
+                                      <p className={`mb-2 text-xs font-semibold uppercase ${mutedClass}`}>
+                                        Product ID
+                                      </p>
+
+                                      <p className={`text-sm font-medium ${textClass}`}>
+                                        {product.id || "-"}
+                                      </p>
+                                    </div>
+
+                                    {/* DESCRIPTION */}
+                                    <div className="border border-[var(--app-border)] bg-[var(--app-surface)] p-4 sm:col-span-2 lg:col-span-3">
+                                      <p className={`mb-2 text-xs font-semibold uppercase ${mutedClass}`}>
+                                        Complete Description
+                                      </p>
+
+                                      <div
+                                        className={`break-words text-sm leading-6 ${textClass}`}
+                                        dangerouslySetInnerHTML={{
+                                          __html: product.description || "-",
+                                        }}
+                                      />
+                                    </div>
+
+                                  </div>
+                                </div>
+
+                              </div>
+                            </td>
+                          </tr>
                         )}
-                      </td>
 
-                      {/* DESCRIPTION */}
-                      <td className={`max-w-xs px-5 py-4 text-sm ${textClass}`}>
-                        <div
-                          className="line-clamp-2"
-                          dangerouslySetInnerHTML={{
-                            __html: product.description || "-",
-                          }}
-                        />
-                      </td>
-
-                      {/* HSN */}
-                      <td className={`px-5 py-4 text-sm ${textClass}`}>
-                        {product.hsn || "-"}
-                      </td>
-
-                      {/* RATE */}
-                      <td className={`px-5 py-4 text-sm font-semibold ${textClass}`}>
-                        {product.rate ?? "-"}
-                      </td>
-
-                      {/* UOM */}
-                      <td className="px-5 py-4">
-                        <span className="inline-block rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] px-3 py-1 text-xs font-semibold text-[var(--primary)]">
-                          {product.uom || "-"}
-                        </span>
-                      </td>
-
-                      {/* ACTIONS */}
-                      <td className="px-5 py-4">
-                        <div className="flex items-center gap-2">
-
-                          {/* VIEW */}
-                          <button
-                            type="button"
-                            title="View"
-                            onClick={() =>
-                              navigate(`/product/${product.id}`)
-                            }
-                            className="flex h-9 w-9 items-center justify-center rounded-[var(--global-radius)] bg-blue-500/10 text-blue-500 transition hover:bg-blue-600 hover:text-white"
-                          >
-                            <Eye size={16} />
-                          </button>
-
-                          {/* EDIT */}
-                          <button
-                            type="button"
-                            title="Edit"
-                            onClick={() =>
-                              navigate(`/edit-product/${product.id}`)
-                            }
-                            className="flex h-9 w-9 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)]/10 text-[var(--primary)] transition hover:bg-[var(--primary)] hover:text-white"
-                          >
-                            <Pencil size={16} />
-                          </button>
-
-                          {/* DELETE */}
-                          <button
-                            type="button"
-                            title="Delete"
-                            onClick={() => handleDelete(product.id)}
-                            className="flex h-9 w-9 items-center justify-center rounded-[var(--global-radius)] bg-red-500/10 text-red-500 transition hover:bg-red-600 hover:text-white"
-                          >
-                            <Trash2 size={16} />
-                          </button>
-
-                        </div>
-                      </td>
-
-                    </tr>
-                  ))
+                      </Fragment>
+                    );
+                  })
                 ) : (
                   <tr>
                     <td
-                      colSpan="6"
+                      colSpan={6}
                       className={`px-5 py-12 text-center text-sm ${mutedClass}`}
                     >
                       No Products found.

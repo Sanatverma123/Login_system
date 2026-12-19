@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import {
   FileText,
   Plus,
-  Search,
   Download,
   Trash2,
   Menu,
@@ -13,6 +12,7 @@ import {
 
 import Sidebar from "../../components/Sidebar/Sidebar.jsx";
 import Navbar from "../../components/Navbar/Navbar.jsx";
+import Tope from "./Tope.jsx";
 
 import {
   showSuccess,
@@ -26,6 +26,28 @@ function PerformaInvoice() {
   const [invoices, setInvoices] = useState([]);
   const [search, setSearch] = useState("");
 
+  // GENERATE INVOICE NUMBER
+  const generateInvoiceNumber = (number) => {
+    return `PI-${String(number).padStart(3, "0")}`;
+  };
+
+  // GET NEXT INVOICE NUMBER
+  const getNextInvoiceNumber = (invoiceList) => {
+    const existingNumbers = invoiceList
+      .map((invoice) => {
+        const number =
+          invoice.invoiceNumber || invoice.invoiceNo || "";
+
+        const match = String(number).match(/^PI-(\d+)$/i);
+
+        return match ? Number(match[1]) : 0;
+      });
+
+    const highestNumber = Math.max(0, ...existingNumbers);
+
+    return generateInvoiceNumber(highestNumber + 1);
+  };
+
   // LOAD INVOICES
   useEffect(() => {
     try {
@@ -33,9 +55,50 @@ function PerformaInvoice() {
         localStorage.getItem("performaInvoices") || "[]"
       );
 
-      setInvoices(
-        Array.isArray(savedInvoices) ? savedInvoices : []
+      if (!Array.isArray(savedInvoices)) {
+        setInvoices([]);
+        return;
+      }
+
+      // Assign numbers only to invoices without a number
+      let nextNumber = Math.max(
+        0,
+        ...savedInvoices.map((invoice) => {
+          const number =
+            invoice.invoiceNumber || invoice.invoiceNo || "";
+
+          const match = String(number).match(/^PI-(\d+)$/i);
+
+          return match ? Number(match[1]) : 0;
+        })
       );
+
+      const updatedInvoices = savedInvoices.map((invoice) => {
+        const existingNumber =
+          invoice.invoiceNumber || invoice.invoiceNo;
+
+        if (existingNumber) {
+          return {
+            ...invoice,
+            invoiceNumber: existingNumber,
+          };
+        }
+
+        nextNumber += 1;
+
+        return {
+          ...invoice,
+          invoiceNumber: generateInvoiceNumber(nextNumber),
+        };
+      });
+
+      localStorage.setItem(
+        "performaInvoices",
+        JSON.stringify(updatedInvoices)
+      );
+
+      setInvoices(updatedInvoices);
+
     } catch (error) {
       console.error("Unable to load invoices:", error);
       setInvoices([]);
@@ -52,10 +115,7 @@ function PerformaInvoice() {
         .map((item) =>
           typeof item === "string"
             ? item
-            : item.productName ||
-              item.name ||
-              item.product ||
-              ""
+            : item.productName || item.name || item.product || ""
         )
         .filter(Boolean)
         .join(", ");
@@ -98,11 +158,7 @@ function PerformaInvoice() {
 
   // DELETE INVOICE
   const handleDelete = (id) => {
-    if (
-      !window.confirm(
-        "Are you sure you want to delete this invoice?"
-      )
-    ) {
+    if (!window.confirm("Are you sure you want to delete this invoice?")) {
       return;
     }
 
@@ -117,11 +173,18 @@ function PerformaInvoice() {
       );
 
       setInvoices(updatedInvoices);
+
       showSuccess("Invoice deleted successfully!");
+
     } catch (error) {
       console.error("Delete invoice error:", error);
       showError("Unable to delete invoice!");
     }
+  };
+
+  // DOWNLOAD EXCEL
+  const handleDownloadExcel = () => {
+    showError("Excel download function is not connected yet.");
   };
 
   return (
@@ -140,22 +203,15 @@ function PerformaInvoice() {
       {/* MAIN CONTENT */}
       <main className="ml-0 min-h-screen w-full min-w-0 flex-1 box-border px-4 pb-10 pt-[100px] sm:px-6 lg:ml-[250px] lg:w-[calc(100%-250px)] lg:px-8">
 
+        {/* TOP COMPONENT */}
+        <Tope
+          onSearch={(value) => setSearch(value)}
+          onDownloadExcel={handleDownloadExcel}
+          totalInvoices={invoices.length}
+        />
+
         {/* PAGE HEADER */}
         <div className="mb-6 flex flex-wrap items-center gap-3 border-b border-[var(--app-border)] pb-5">
-
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[var(--app-surface-soft)] text-[var(--primary)]">
-            <FileText size={25} />
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-bold text-[var(--app-heading)]">
-              Performa Invoice
-            </h1>
-
-            <p className="mt-1 text-sm text-[var(--app-muted)]">
-              Manage your performa invoices.
-            </p>
-          </div>
 
           {/* MOBILE MENU */}
           <button
@@ -167,43 +223,18 @@ function PerformaInvoice() {
             <Menu size={20} />
           </button>
 
-          {/* SEARCH */}
-          <div className="relative w-full sm:w-[280px]">
-            <Search
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--app-muted)]"
-            />
-
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search invoice..."
-              className="global-input pl-10"
-            />
-          </div>
-
-          {/* NEW INVOICE */}
-          <button
-            type="button"
-            onClick={() => navigate("/add-performa-invoice")}
-            className="global-btn flex items-center justify-center gap-2"
-          >
-            <Plus size={18} />
-            New Invoice
-          </button>
         </div>
 
         {/* INVOICE TABLE */}
         <div className="global-card w-full overflow-hidden">
 
-         
-          {/* TABLE */}
           <div className="w-full overflow-x-auto">
+
             <table className="global-table min-w-[1050px] text-left">
 
               <thead>
                 <tr className="bg-[var(--primary)] text-white">
+
                   <th className="text-xs font-semibold uppercase">
                     Invoice No.
                   </th>
@@ -227,36 +258,39 @@ function PerformaInvoice() {
                   <th className="text-center text-xs font-semibold uppercase">
                     Actions
                   </th>
+
                 </tr>
               </thead>
 
               <tbody>
+
                 {filteredInvoices.length > 0 ? (
+
                   filteredInvoices.map((invoice, index) => (
+
                     <tr key={invoice.id ?? index}>
 
+                      {/* INVOICE NUMBER */}
                       <td className="font-semibold text-[var(--app-heading)]">
-                        {invoice.invoiceNumber ||
-                          invoice.invoiceNo ||
-                          `PI-${invoice.id ?? index + 1}`}
+                        {invoice.invoiceNumber || invoice.invoiceNo || "—"}
                       </td>
 
+                      {/* CUSTOMER */}
                       <td className="text-[var(--app-heading)]">
-                        {invoice.customerName ||
-                          invoice.customer ||
-                          "—"}
+                        {invoice.customerName || invoice.customer || "—"}
                       </td>
 
+                      {/* PRODUCTS */}
                       <td className="max-w-[250px] whitespace-normal text-[var(--app-text)]">
                         {getProducts(invoice) || "—"}
                       </td>
 
+                      {/* DATE */}
                       <td className="text-[var(--app-text)]">
-                        {invoice.date ||
-                          invoice.invoiceDate ||
-                          "—"}
+                        {invoice.date || invoice.invoiceDate || "—"}
                       </td>
 
+                      {/* PAYMENT */}
                       <td className="text-[var(--app-text)]">
                         {invoice.paymentMode ||
                           invoice.modeOfPayment ||
@@ -288,9 +322,13 @@ function PerformaInvoice() {
 
                         </div>
                       </td>
+
                     </tr>
+
                   ))
+
                 ) : (
+
                   <tr>
                     <td colSpan={6} className="py-14 text-center">
 
@@ -314,9 +352,7 @@ function PerformaInvoice() {
                         {!search && (
                           <button
                             type="button"
-                            onClick={() =>
-                              navigate("/add-performa-invoice")
-                            }
+                            onClick={() => navigate("/add-invoice")}
                             className="global-btn mt-2 flex items-center gap-2"
                           >
                             <Plus size={17} />
@@ -325,11 +361,16 @@ function PerformaInvoice() {
                         )}
 
                       </div>
+
                     </td>
                   </tr>
+
                 )}
+
               </tbody>
+
             </table>
+
           </div>
 
           {/* TABLE FOOTER */}
@@ -338,6 +379,7 @@ function PerformaInvoice() {
           </div>
 
         </div>
+
       </main>
     </div>
   );

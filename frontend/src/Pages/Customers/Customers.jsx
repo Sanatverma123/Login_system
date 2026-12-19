@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import {
   Search,
   Download,
@@ -8,6 +8,7 @@ import {
   X,
   Users,
   Eye,
+  EyeOff,
   Pencil,
   Trash2,
 } from "lucide-react";
@@ -109,6 +110,9 @@ function Customers() {
   const [search, setSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Expanded customer row
+  const [expandedCustomerId, setExpandedCustomerId] = useState(null);
+
   // Search Customers
   const filteredCustomers = useMemo(() => {
     return customers.filter((customer) =>
@@ -119,6 +123,13 @@ function Customers() {
       )
     );
   }, [customers, search]);
+
+  // Toggle Customer Details
+  const handleView = (id) => {
+    setExpandedCustomerId((previousId) =>
+      String(previousId) === String(id) ? null : id
+    );
+  };
 
   // Delete Customer
   const handleDelete = (id) => {
@@ -138,6 +149,10 @@ function Customers() {
       "customers",
       JSON.stringify(updatedCustomers)
     );
+
+    if (String(expandedCustomerId) === String(id)) {
+      setExpandedCustomerId(null);
+    }
 
     showSuccess("Customer deleted successfully!");
   };
@@ -252,7 +267,10 @@ function Customers() {
               <input
                 type="text"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setExpandedCustomerId(null);
+                }}
                 placeholder="Search by name, mobile or email..."
                 className="global-input pl-10 sm:w-[260px]"
               />
@@ -344,82 +362,199 @@ function Customers() {
               <tbody>
 
                 {filteredCustomers.length > 0 ? (
-                  filteredCustomers.map((customer) => (
+                  filteredCustomers.map((customer) => {
+                    const isExpanded =
+                      String(expandedCustomerId) === String(customer.id);
 
-                    <tr
-                      key={customer.id}
-                      className="border-b border-[var(--app-border)] transition duration-300 hover:bg-[var(--app-surface-soft)]"
-                    >
+                    return (
+                      <Fragment key={customer.id}>
 
-                      <td className="px-5 py-5 text-sm font-semibold text-[var(--app-heading)]">
-                        {customer.name}
-                      </td>
+                        {/* CUSTOMER MAIN ROW */}
+                        <tr className="border-b border-[var(--app-border)] transition duration-300 hover:bg-[var(--app-surface-soft)]">
 
-                      <td className="px-5 py-5 text-sm text-[var(--app-text)]">
-                        {customer.phone}
-                      </td>
+                          <td className="px-5 py-5 text-sm font-semibold text-[var(--app-heading)]">
+                            {customer.name || "-"}
+                          </td>
 
-                      <td className="px-5 py-5 text-sm">
-                        <span className="inline-block rounded-[var(--global-radius)] border border-[var(--app-border)] bg-[var(--app-surface-soft)] px-3 py-1 text-xs font-medium text-[var(--primary)]">
-                          {customer.source}
-                        </span>
-                      </td>
+                          <td className="px-5 py-5 text-sm text-[var(--app-muted)]">
+                            {customer.phone || "-"}
+                          </td>
 
-                      <td className="px-5 py-5 text-sm text-[var(--app-text)]">
-                        {customer.email || "-"}
-                      </td>
+                          <td className="px-5 py-5 text-sm">
+                            <span className="inline-block rounded-[var(--global-radius)] border border-[var(--app-border)] bg-[var(--app-surface-soft)] px-3 py-1 text-xs font-medium text-[var(--primary)]">
+                              {customer.source || "-"}
+                            </span>
+                          </td>
 
-                      <td className="px-5 py-5 text-sm text-[var(--app-text)]">
-                        {customer.createdBy}
-                      </td>
+                          <td className="px-5 py-5 text-sm text-[var(--app-muted)]">
+                            {customer.email || "-"}
+                          </td>
 
-                      <td className="max-w-[220px] px-5 py-5 text-sm text-[var(--app-text)]">
-                        {customer.address}
-                      </td>
+                          <td className="px-5 py-5 text-sm text-[var(--app-muted)]">
+                            {customer.createdBy || "-"}
+                          </td>
 
-                      {/* ACTION BUTTONS */}
-                      <td className="px-5 py-5">
+                          <td className="max-w-[220px] px-5 py-5 text-sm text-[var(--app-muted)]">
+                            {customer.address || "-"}
+                          </td>
 
-                        <div className="flex items-center gap-2">
+                          {/* ACTION BUTTONS */}
+                          <td className="px-5 py-5">
 
-                          <button
-                            type="button"
-                            title="View"
-                            onClick={() =>
-                              navigate(`/customer/${customer.id}`)
-                            }
-                            className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] p-2 text-[var(--primary)] transition hover:bg-[var(--primary)] hover:text-white"
-                          >
-                            <Eye size={16} />
-                          </button>
+                            <div className="flex items-center gap-2">
 
-                          <button
-                            type="button"
-                            title="Edit"
-                            onClick={() =>
-                              navigate(`/edit-customer/${customer.id}`)
-                            }
-                            className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] p-2 text-blue-500 transition hover:bg-blue-600 hover:text-white"
-                          >
-                            <Pencil size={16} />
-                          </button>
+                              {/* VIEW BUTTON */}
+                              <button
+                                type="button"
+                                title={isExpanded ? "Hide Details" : "View Details"}
+                                aria-label={isExpanded ? "Hide customer details" : "View customer details"}
+                                aria-expanded={isExpanded}
+                                onClick={() => handleView(customer.id)}
+                                className={`flex items-center justify-center rounded-[var(--global-radius)] p-2 transition ${
+                                  isExpanded
+                                    ? "bg-[var(--primary)] text-white"
+                                    : "bg-[var(--app-surface-soft)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white"
+                                }`}
+                              >
+                                {isExpanded ? (
+                                  <EyeOff size={16} />
+                                ) : (
+                                  <Eye size={16} />
+                                )}
+                              </button>
 
-                          <button
-                            type="button"
-                            title="Delete"
-                            onClick={() => handleDelete(customer.id)}
-                            className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] p-2 text-red-500 transition hover:bg-red-600 hover:text-white"
-                          >
-                            <Trash2 size={16} />
-                          </button>
+                              {/* EDIT BUTTON */}
+                              <button
+                                type="button"
+                                title="Edit"
+                                onClick={() =>
+                                  navigate(`/edit-customer/${customer.id}`)
+                                }
+                                className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] p-2 text-blue-500 transition hover:bg-blue-600 hover:text-white"
+                              >
+                                <Pencil size={16} />
+                              </button>
 
-                        </div>
+                              {/* DELETE BUTTON */}
+                              <button
+                                type="button"
+                                title="Delete"
+                                onClick={() => handleDelete(customer.id)}
+                                className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] p-2 text-red-500 transition hover:bg-red-600 hover:text-white"
+                              >
+                                <Trash2 size={16} />
+                              </button>
 
-                      </td>
+                            </div>
 
-                    </tr>
+                          </td>
 
-                  ))
+                        </tr>
+
+                        {/* EXPANDED CUSTOMER DETAILS */}
+                        {isExpanded && (
+                          <tr className="border-b border-[var(--app-border)] bg-[var(--app-surface-soft)]">
+
+                            <td colSpan={7} className="px-5 py-6">
+
+                              <div className="overflow-hidden rounded-[var(--global-radius)] border border-[var(--app-border)] bg-[var(--app-surface)]">
+
+                                {/* DETAILS HEADER */}
+                                <div className="flex flex-col justify-between gap-2 border-b border-[var(--app-border)] bg-[var(--app-surface-soft)] px-5 py-4 sm:flex-row sm:items-center">
+                                  <div>
+                                    <h3 className="text-base font-bold text-[var(--app-heading)]">
+                                      Customer Details
+                                    </h3>
+
+                                    <p className="mt-1 text-xs text-[var(--app-muted)]">
+                                      Complete information of this customer
+                                    </p>
+                                  </div>
+
+                                  <span className="w-fit border border-[var(--app-border)] px-3 py-1 text-xs font-semibold text-[var(--primary)]">
+                                    Customer ID: {customer.id}
+                                  </span>
+                                </div>
+
+                                {/* DETAILS CONTENT */}
+                                <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3">
+
+                                  <div>
+                                    <p className="mb-1 text-xs font-medium text-[var(--app-muted)]">
+                                      Name of the Party
+                                    </p>
+                                    <p className="break-words text-sm font-semibold text-[var(--app-heading)]">
+                                      {customer.name || "-"}
+                                    </p>
+                                  </div>
+
+                                  <div>
+                                    <p className="mb-1 text-xs font-medium text-[var(--app-muted)]">
+                                      Phone Number
+                                    </p>
+                                    <p className="break-words text-sm font-semibold text-[var(--app-heading)]">
+                                      {customer.phone || "-"}
+                                    </p>
+                                  </div>
+
+                                  <div>
+                                    <p className="mb-1 text-xs font-medium text-[var(--app-muted)]">
+                                      Email Address
+                                    </p>
+                                    <p className="break-words text-sm font-semibold text-[var(--app-heading)]">
+                                      {customer.email || "-"}
+                                    </p>
+                                  </div>
+
+                                  <div>
+                                    <p className="mb-1 text-xs font-medium text-[var(--app-muted)]">
+                                      Customer Source
+                                    </p>
+                                    <p className="break-words text-sm font-semibold text-[var(--app-heading)]">
+                                      {customer.source || "-"}
+                                    </p>
+                                  </div>
+
+                                  <div>
+                                    <p className="mb-1 text-xs font-medium text-[var(--app-muted)]">
+                                      Created By
+                                    </p>
+                                    <p className="break-words text-sm font-semibold text-[var(--app-heading)]">
+                                      {customer.createdBy || "-"}
+                                    </p>
+                                  </div>
+
+                                  <div>
+                                    <p className="mb-1 text-xs font-medium text-[var(--app-muted)]">
+                                      Customer ID
+                                    </p>
+                                    <p className="break-words text-sm font-semibold text-[var(--app-heading)]">
+                                      {customer.id}
+                                    </p>
+                                  </div>
+
+                                  {/* FULL ADDRESS */}
+                                  <div className="sm:col-span-2 lg:col-span-3">
+                                    <p className="mb-1 text-xs font-medium text-[var(--app-muted)]">
+                                      Complete Address
+                                    </p>
+                                    <p className="break-words text-sm font-semibold leading-6 text-[var(--app-heading)]">
+                                      {customer.address || "-"}
+                                    </p>
+                                  </div>
+
+                                </div>
+
+                              </div>
+
+                            </td>
+
+                          </tr>
+                        )}
+
+                      </Fragment>
+                    );
+                  })
                 ) : (
 
                   <tr>
