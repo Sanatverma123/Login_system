@@ -154,15 +154,6 @@ function Tasks() {
 
           <div className="flex items-center gap-3">
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="flex items-center justify-center bg-[var(--primary)] p-2 text-white transition hover:bg-[var(--primary-hover)] lg:hidden"
-              aria-label="Toggle sidebar"
-            >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-
             <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--primary)] text-white shadow-md">
               <ClipboardList size={22} />
             </div>
@@ -194,7 +185,7 @@ function Tasks() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search tasks..."
+                placeholder="      Search tasks..."
                 className="global-input h-11 w-full py-2 pl-11 pr-4 text-sm sm:w-[230px]"
               />
 

@@ -148,15 +148,6 @@ function EditTask() {
 
           </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            className="flex items-center justify-center bg-[var(--primary)] p-2 text-white hover:bg-[var(--primary-hover)] lg:hidden"
-            aria-label="Open sidebar"
-          >
-            <Menu size={20} />
-          </button>
-
         </div>
 
         {/* FORM CARD */}

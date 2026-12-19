@@ -189,21 +189,6 @@ function Products() {
         <div className="mb-7 flex flex-col justify-between gap-5 xl:flex-row xl:items-center">
 
           <div className="flex items-center gap-3">
-
-            {/* MOBILE MENU */}
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white transition hover:bg-[var(--primary-hover)] lg:hidden"
-              aria-label="Toggle sidebar"
-            >
-              {mobileOpen ? (
-                <X size={20} />
-              ) : (
-                <Menu size={20} />
-              )}
-            </button>
-
             {/* ICON */}
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)]">
               <Package size={22} />

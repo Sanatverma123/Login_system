@@ -382,15 +382,6 @@ function EditSupplier() {
 
           <button
             type="button"
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Open sidebar"
-            className="flex shrink-0 items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface)] p-2 text-[var(--app-heading)] lg:hidden"
-          >
-            <Menu size={20} />
-          </button>
-
-          <button
-            type="button"
             onClick={() => navigate("/suppliers")}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
             title="Back to Suppliers"

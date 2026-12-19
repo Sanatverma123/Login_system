@@ -241,16 +241,6 @@ function EditProduct() {
         {/* HEADING */}
         <div className="mb-6 flex items-center gap-3">
 
-          {/* MOBILE MENU */}
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Open sidebar"
-            className={`flex h-10 w-10 items-center justify-center rounded-[var(--global-radius)] border border-[var(--app-border)] bg-[var(--app-surface)] lg:hidden`}
-          >
-            <Menu size={20} />
-          </button>
-
           {/* BACK BUTTON */}
           <button
             type="button"

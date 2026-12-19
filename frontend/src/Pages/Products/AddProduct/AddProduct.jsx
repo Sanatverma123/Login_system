@@ -183,14 +183,6 @@ function AddProduct() {
 
           <button
             type="button"
-            onClick={() => setSidebarOpen(true)}
-            className="flex h-10 w-10 items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-heading)] lg:hidden"
-          >
-            <Menu size={20} />
-          </button>
-
-          <button
-            type="button"
             onClick={() => navigate(-1)}
             title="Go Back"
             className="flex h-10 w-10 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"

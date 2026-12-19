@@ -172,15 +172,6 @@ function Employees() {
           {/* PAGE TITLE */}
           <div className="flex items-center gap-3">
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] p-2 text-white transition hover:bg-[var(--primary-hover)] lg:hidden"
-              aria-label="Toggle sidebar"
-            >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)]">
               <Users size={22} />
             </div>

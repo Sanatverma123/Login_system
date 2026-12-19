@@ -4,8 +4,6 @@ import {
   Search,
   Download,
   Plus,
-  Menu,
-  X,
   Users,
   Eye,
   EyeOff,
@@ -109,8 +107,6 @@ function Customers() {
 
   const [search, setSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  // Expanded customer row
   const [expandedCustomerId, setExpandedCustomerId] = useState(null);
 
   // Search Customers
@@ -221,22 +217,7 @@ function Customers() {
         {/* HEADER */}
         <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
 
-          {/* TITLE */}
           <div className="flex items-center gap-3">
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] p-2 text-white lg:hidden"
-              aria-label="Toggle sidebar"
-            >
-              {mobileOpen ? (
-                <X size={20} />
-              ) : (
-                <Menu size={20} />
-              )}
-            </button>
-
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--secondary)] text-white shadow-[var(--global-shadow)]">
               <Users size={21} />
             </div>
@@ -250,7 +231,6 @@ function Customers() {
                 Manage your customer information
               </p>
             </div>
-
           </div>
 
           {/* ACTIONS */}
@@ -258,7 +238,6 @@ function Customers() {
 
             {/* SEARCH */}
             <div className="relative min-w-0 flex-1">
-
               <Search
                 size={18}
                 className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--primary)]"
@@ -274,7 +253,6 @@ function Customers() {
                 placeholder="Search by name, mobile or email..."
                 className="global-input pl-10 sm:w-[260px]"
               />
-
             </div>
 
             {/* DOWNLOAD */}
@@ -296,13 +274,11 @@ function Customers() {
               <Plus size={19} />
               Add Customer
             </button>
-
           </div>
         </div>
 
         {/* CUSTOMER COUNT */}
         <div className="mb-5 flex items-center justify-between">
-
           <p className="text-sm text-[var(--app-muted)]">
             Total Customers:{" "}
             <span className="font-bold text-[var(--primary)]">
@@ -313,19 +289,15 @@ function Customers() {
           <p className="text-sm text-[var(--app-muted)]">
             Showing {filteredCustomers.length} results
           </p>
-
         </div>
 
         {/* CUSTOMER TABLE */}
         <div className="global-card overflow-hidden shadow-[var(--global-shadow)]">
-
           <div className="w-full overflow-x-auto">
-
             <table className="w-full min-w-[1000px] border-collapse text-left">
 
               {/* TABLE HEADER */}
               <thead className="bg-[var(--primary)] text-white">
-
                 <tr>
                   <th className="whitespace-nowrap px-5 py-4 text-sm font-semibold">
                     Name of the Party
@@ -355,12 +327,10 @@ function Customers() {
                     Action
                   </th>
                 </tr>
-
               </thead>
 
               {/* TABLE BODY */}
               <tbody>
-
                 {filteredCustomers.length > 0 ? (
                   filteredCustomers.map((customer) => {
                     const isExpanded =
@@ -400,37 +370,41 @@ function Customers() {
 
                           {/* ACTION BUTTONS */}
                           <td className="px-5 py-5">
-
                             <div className="flex items-center gap-2">
 
                               {/* VIEW BUTTON */}
                               <button
                                 type="button"
-                                title={isExpanded ? "Hide Details" : "View Details"}
-                                aria-label={isExpanded ? "Hide customer details" : "View customer details"}
+                                title={
+                                  isExpanded
+                                    ? "Hide Details"
+                                    : "View Details"
+                                }
+                                aria-label={
+                                  isExpanded
+                                    ? "Hide customer details"
+                                    : "View customer details"
+                                }
                                 aria-expanded={isExpanded}
                                 onClick={() => handleView(customer.id)}
-                                className={`flex items-center justify-center rounded-[var(--global-radius)] p-2 transition ${
-                                  isExpanded
-                                    ? "bg-[var(--primary)] text-white"
-                                    : "bg-[var(--app-surface-soft)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white"
-                                }`}
+                                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--primary)] transition-all duration-200 hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-white"
                               >
                                 {isExpanded ? (
-                                  <EyeOff size={16} />
+                                  <EyeOff size={17} />
                                 ) : (
-                                  <Eye size={16} />
+                                  <Eye size={17} />
                                 )}
                               </button>
 
                               {/* EDIT BUTTON */}
                               <button
                                 type="button"
-                                title="Edit"
+                                title="Edit Customer"
+                                aria-label="Edit customer"
                                 onClick={() =>
                                   navigate(`/edit-customer/${customer.id}`)
                                 }
-                                className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] p-2 text-blue-500 transition hover:bg-blue-600 hover:text-white"
+                                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-blue-500/30 bg-[var(--app-surface)] text-blue-500 transition-all duration-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
                               >
                                 <Pencil size={16} />
                               </button>
@@ -438,23 +412,21 @@ function Customers() {
                               {/* DELETE BUTTON */}
                               <button
                                 type="button"
-                                title="Delete"
+                                title="Delete Customer"
+                                aria-label="Delete customer"
                                 onClick={() => handleDelete(customer.id)}
-                                className="flex items-center justify-center rounded-[var(--global-radius)] bg-[var(--app-surface-soft)] p-2 text-red-500 transition hover:bg-red-600 hover:text-white"
+                                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-red-500/30 bg-[var(--app-surface)] text-red-500 transition-all duration-200 hover:border-red-600 hover:bg-red-600 hover:text-white"
                               >
                                 <Trash2 size={16} />
                               </button>
 
                             </div>
-
                           </td>
-
                         </tr>
 
                         {/* EXPANDED CUSTOMER DETAILS */}
                         {isExpanded && (
                           <tr className="border-b border-[var(--app-border)] bg-[var(--app-surface-soft)]">
-
                             <td colSpan={7} className="px-5 py-6">
 
                               <div className="overflow-hidden rounded-[var(--global-radius)] border border-[var(--app-border)] bg-[var(--app-surface)]">
@@ -544,11 +516,8 @@ function Customers() {
                                   </div>
 
                                 </div>
-
                               </div>
-
                             </td>
-
                           </tr>
                         )}
 
@@ -556,22 +525,17 @@ function Customers() {
                     );
                   })
                 ) : (
-
                   <tr>
                     <td
-                      colSpan="7"
+                      colSpan={7}
                       className="px-4 py-12 text-center text-[var(--app-muted)]"
                     >
                       No customers found.
                     </td>
                   </tr>
-
                 )}
-
               </tbody>
-
             </table>
-
           </div>
         </div>
 

@@ -213,16 +213,6 @@ function PerformaInvoice() {
         {/* PAGE HEADER */}
         <div className="mb-6 flex flex-wrap items-center gap-3 border-b border-[var(--app-border)] pb-5">
 
-          {/* MOBILE MENU */}
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            className="global-btn flex items-center justify-center p-2 lg:hidden"
-            aria-label="Open sidebar"
-          >
-            <Menu size={20} />
-          </button>
-
         </div>
 
         {/* INVOICE TABLE */}

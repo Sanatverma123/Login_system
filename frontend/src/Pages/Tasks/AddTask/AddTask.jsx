@@ -119,14 +119,6 @@ function AddTask() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            className="global-btn flex items-center justify-center p-2 lg:hidden"
-            aria-label="Open sidebar"
-          >
-            <Menu size={20} />
-          </button>
         </div>
 
         {/* FORM CARD */}

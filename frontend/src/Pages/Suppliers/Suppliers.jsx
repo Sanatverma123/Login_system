@@ -161,16 +161,6 @@ function Suppliers() {
 
           {/* HEADING */}
           <div className="flex min-w-0 items-center gap-3">
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className={`${iconButton} shrink-0 lg:hidden`}
-              aria-label="Toggle sidebar"
-            >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-
             <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 text-white shadow-md">
               <Package size={22} />
             </div>
@@ -200,7 +190,7 @@ function Suppliers() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search suppliers..."
+                placeholder="    Search suppliers..."
                 className={`${inputClass} w-full text-sm sm:w-[230px]`}
               />
             </div>
