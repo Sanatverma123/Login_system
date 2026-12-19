@@ -250,7 +250,7 @@ function Customers() {
                   setSearch(e.target.value);
                   setExpandedCustomerId(null);
                 }}
-                placeholder="Search by name, mobile or email..."
+                placeholder="     Search by name, mobile or email..."
                 className="global-input pl-10 sm:w-[260px]"
               />
             </div>
