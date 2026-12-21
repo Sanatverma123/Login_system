@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   CalendarDays,
@@ -12,16 +12,45 @@ import {
 
 import MainLayout from "../../components/Layout/MainLayout";
 
-const stats = [
-  { title: "Today's Quotations", value: "6", icon: ClipboardList },
-  { title: "Monthly Quotations", value: "63", icon: ClipboardList },
-  { title: "Today's PIs", value: "10", icon: FileText },
-  { title: "Monthly PIs", value: "41", icon: FileText },
-  { title: "Today's POs", value: "0", icon: ShoppingCart },
-  { title: "Monthly POs", value: "0", icon: ShoppingCart },
-  { title: "Today's Reminders", value: "0", icon: Bell },
-  { title: "Total Customers", value: "2787", icon: Users },
-];
+function readRows(...keys) {
+  for (const key of keys) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(value)) return value;
+    } catch { /* try next legacy key */ }
+  }
+  return [];
+}
+function dateOf(row) {
+  const raw = row?.date || row?.createdAt || row?.created_at || row?.invoiceDate || row?.quotationDate;
+  if (!raw) return null;
+  const date = new Date(raw);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+function countInMonth(rows, now) {
+  return rows.filter((row) => { const d = dateOf(row); return d && d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); }).length;
+}
+function countToday(rows, now) {
+  return rows.filter((row) => { const d = dateOf(row); return d && d.toDateString() === now.toDateString(); }).length;
+}
+function getStats() {
+  const now = new Date();
+  const quotations = readRows("quotations", "quotation", "quotes");
+  const invoices = readRows("performaInvoices", "performaInvoice", "invoices");
+  const orders = readRows("purchaseOrders", "purchase-orders", "purchase_orders");
+  const reminders = readRows("reminders");
+  const customers = readRows("customers");
+  return [
+    { title: "Today's Quotations", value: countToday(quotations, now), icon: ClipboardList },
+    { title: "Monthly Quotations", value: countInMonth(quotations, now), icon: ClipboardList },
+    { title: "Today's PIs", value: countToday(invoices, now), icon: FileText },
+    { title: "Monthly PIs", value: countInMonth(invoices, now), icon: FileText },
+    { title: "Today's POs", value: countToday(orders, now), icon: ShoppingCart },
+    { title: "Monthly POs", value: countInMonth(orders, now), icon: ShoppingCart },
+    { title: "Today's Reminders", value: countToday(reminders, now), icon: Bell },
+    { title: "Total Customers", value: customers.length, icon: Users },
+  ];
+}
 
 const chartData = [
   { month: "Jan", blue: 88, purple: 55 },
@@ -39,7 +68,15 @@ const chartData = [
 ];
 
 function Dashboard() {
-  const [year, setYear] = useState("2026");
+  const [year, setYear] = useState(String(new Date().getFullYear()));
+  const [stats, setStats] = useState(getStats);
+  useEffect(() => {
+    const refresh = () => setStats(getStats());
+    window.addEventListener("storage", refresh);
+    window.addEventListener("focus", refresh);
+    const timer = window.setInterval(refresh, 1000);
+    return () => { window.removeEventListener("storage", refresh); window.removeEventListener("focus", refresh); window.clearInterval(timer); };
+  }, []);
 
   return (
     <MainLayout activeMenu="Dashboard">

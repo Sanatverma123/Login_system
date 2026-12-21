@@ -1,3 +1,4 @@
+import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 import { Fragment, useMemo, useState } from "react";
 import {
@@ -83,6 +84,7 @@ const initialCustomers = [
 ];
 
 function Customers() {
+  const isSuperAdmin = getCurrentUser()?.role === ROLE.SUPER_ADMIN;
   const navigate = useNavigate();
 
   const [customers, setCustomers] = useState(() => {
@@ -410,7 +412,7 @@ function Customers() {
                               </button>
 
                               {/* DELETE BUTTON */}
-                              <button
+                              {isSuperAdmin && <button
                                 type="button"
                                 title="Delete Customer"
                                 aria-label="Delete customer"
@@ -418,7 +420,7 @@ function Customers() {
                                 className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-red-500/30 bg-[var(--app-surface)] text-red-500 transition-all duration-200 hover:border-red-600 hover:bg-red-600 hover:text-white"
                               >
                                 <Trash2 size={16} />
-                              </button>
+                              </button>}
 
                             </div>
                           </td>

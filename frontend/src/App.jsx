@@ -25,27 +25,9 @@ import EditEmployee from "./Pages/Employees/EditEmployee/EditEmployee";
 import PerformaInvoice from "./Pages/PerformaInvoice/PerformaInvoice.jsx";
 import NewPerforma from "./Pages/PerformaInvoice/NewPerforma/NewPerforma.jsx";
 import InvoicePDF from "./Pages/PerformaInvoice/InvoicePDF.jsx";
+import ProtectedRoute from "./routes/ProtectedRoute.jsx";
+import { ROLE } from "./utils/permissions.js";
 
-// ADMIN ACCESS CHECK
-function AdminRoute({ children }) {
-  let user = {};
-
-  try {
-    const savedUser =
-      localStorage.getItem("loggedInUser") ||
-      sessionStorage.getItem("loggedInUser");
-
-    user = savedUser ? JSON.parse(savedUser) : {};
-  } catch {
-    user = {};
-  }
-
-  if (user.role !== "admin") {
-    return <Navigate to="/dashboard" replace />;
-  }
-
-  return children;
-}
 
 function App() {
   return (
@@ -57,19 +39,19 @@ function App() {
           <Route path="/" element={<Login />} />
           <Route path="/login" element={<Login />} />
 
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route element={<ProtectedRoute />}><Route path="/dashboard" element={<Dashboard />} />
 
           <Route path="/customers" element={<Customers />} />
-          <Route path="/theme-settings" element={<ThemeSettings />} />
+          <Route path="/theme-settings" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><ThemeSettings /></ProtectedRoute>} />
           <Route path="/add-customer" element={<AddCustomer />} />
           <Route path="/edit-customer/:id" element={<EditCustomer />} />
 
           <Route path="/products" element={<Products />} />
-          <Route path="/add-product" element={<AddProduct />} />
+          <Route path="/add-product" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><AddProduct /></ProtectedRoute>} />
           <Route path="/edit-product/:id" element={<EditProduct />} />
 
           <Route path="/suppliers" element={<Suppliers />} />
-          <Route path="/add-supplier" element={<AddSupplier />} />
+          <Route path="/add-supplier" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><AddSupplier /></ProtectedRoute>} />
           <Route path="/edit-supplier/:id" element={<EditSupplier />} />
 
           <Route path="/tasks" element={<Tasks />} />
@@ -77,38 +59,18 @@ function App() {
           <Route path="/edit-task/:id" element={<EditTask />} />
 
           <Route path="/performa-invoice" element={<PerformaInvoice />} />
-          <Route path="/add-invoice" element={<NewPerforma />} />
+          <Route path="/add-invoice" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><NewPerforma /></ProtectedRoute>} />
           <Route path="/performa-invoice/pdf" element={<InvoicePDF />} />
 
           {/* ADMIN ONLY EMPLOYEE ROUTES */}
-          <Route
-            path="/employees"
-            element={
-              <AdminRoute>
-                <Employees />
-              </AdminRoute>
-            }
-          />
+          <Route path="/employees" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><Employees /></ProtectedRoute>} />
 
-          <Route
-            path="/add-employee"
-            element={
-              <AdminRoute>
-                <AddEmployee />
-              </AdminRoute>
-            }
-          />
+          <Route path="/add-employee" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><AddEmployee /></ProtectedRoute>} />
 
-          <Route
-            path="/edit-employee/:id"
-            element={
-              <AdminRoute>
-                <EditEmployee />
-              </AdminRoute>
-            }
-          />
+          <Route path="/edit-employee/:id" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><EditEmployee /></ProtectedRoute>} />
 
           <Route path="*" element={<NotFound />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </ThemeProvider>

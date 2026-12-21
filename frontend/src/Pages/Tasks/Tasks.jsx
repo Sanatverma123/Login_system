@@ -1,3 +1,4 @@
+import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 import { Fragment, useMemo, useState } from "react";
 import {
@@ -20,6 +21,7 @@ import Sidebar from "../../components/Sidebar/Sidebar.jsx";
 import { showSuccess } from "../../components/Toast.jsx";
 
 function Tasks() {
+  const isSuperAdmin = getCurrentUser()?.role === ROLE.SUPER_ADMIN;
   const navigate = useNavigate();
 
   const [expandedTask, setExpandedTask] = useState(null);
@@ -315,14 +317,14 @@ function Tasks() {
                             </button>
 
                             {/* DELETE */}
-                            <button
+                            {isSuperAdmin && <button
                               type="button"
                               title="Delete"
                               onClick={() => handleDelete(task.id)}
                               className="flex items-center justify-center bg-red-500/10 p-2 text-red-500 transition hover:bg-red-600 hover:text-white"
                             >
                               <Trash2 size={16} />
-                            </button>
+                            </button>}
 
                           </div>
                         </td>

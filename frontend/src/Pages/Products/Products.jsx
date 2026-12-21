@@ -1,3 +1,4 @@
+import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 import { Fragment, useMemo, useState } from "react";
 import {
@@ -20,6 +21,7 @@ import Sidebar from "../../components/Sidebar/Sidebar.jsx";
 import { showSuccess } from "../../components/Toast.jsx";
 
 function Products() {
+  const isSuperAdmin = getCurrentUser()?.role === ROLE.SUPER_ADMIN;
   const navigate = useNavigate();
 
   const [products, setProducts] = useState(() => {
@@ -363,14 +365,14 @@ function Products() {
                               </button>
 
                               {/* DELETE */}
-                              <button
+                              {isSuperAdmin && <button
                                 type="button"
                                 title="Delete"
                                 onClick={() => handleDelete(product.id)}
                                 className="flex h-9 w-9 items-center justify-center rounded-[var(--global-radius)] bg-red-500/10 text-red-500 transition hover:bg-red-600 hover:text-white"
                               >
                                 <Trash2 size={16} />
-                              </button>
+                              </button>}
 
                             </div>
                           </td>

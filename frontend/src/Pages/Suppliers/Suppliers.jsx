@@ -1,3 +1,4 @@
+import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 import { Fragment, useMemo, useState } from "react";
 import {
@@ -20,6 +21,7 @@ import Sidebar from "../../components/Sidebar/Sidebar.jsx";
 import { showSuccess } from "../../components/Toast.jsx";
 
 function Suppliers() {
+  const isSuperAdmin = getCurrentUser()?.role === ROLE.SUPER_ADMIN;
   const navigate = useNavigate();
 
   const [expandedSupplier, setExpandedSupplier] = useState(null);
@@ -325,14 +327,14 @@ function Suppliers() {
                             </button>
 
                             {/* DELETE */}
-                            <button
+                            {isSuperAdmin && <button
                               type="button"
                               title="Delete"
                               className="flex items-center justify-center border border-red-500/20 bg-red-500/10 p-2 text-red-500 transition hover:bg-red-600 hover:text-white"
                               onClick={() => handleDelete(supplier.id)}
                             >
                               <Trash2 size={16} />
-                            </button>
+                            </button>}
 
                           </div>
                         </td>

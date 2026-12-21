@@ -57,7 +57,7 @@ function Login() {
         name: "Admin",
         username: "Admin",
         email: ADMIN_EMAIL,
-        role: "admin",
+        role: "superAdmin",
       };
     } else {
       // EMPLOYEE LOGIN
@@ -81,7 +81,7 @@ function Login() {
           name: employee.name || "Employee",
           username: employee.name || "Employee",
           email: employee.email,
-          role: "employee",
+          role: "executive",
         };
       }
     }
@@ -100,9 +100,9 @@ function Login() {
     storage.setItem("loggedInUser", JSON.stringify(userData));
 
     showSuccess(
-      userData.role === "admin"
-        ? "Admin login successful!"
-        : "Employee login successful!"
+      userData.role === "superAdmin"
+        ? "SuperAdmin login successful!"
+        : "Executive login successful!"
     );
 
     navigate("/dashboard");

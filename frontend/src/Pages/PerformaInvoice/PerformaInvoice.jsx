@@ -1,3 +1,4 @@
+import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -20,6 +21,7 @@ import {
 } from "../../components/Toast.jsx";
 
 function PerformaInvoice() {
+  const isSuperAdmin = getCurrentUser()?.role === ROLE.SUPER_ADMIN;
   const navigate = useNavigate();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -301,14 +303,14 @@ function PerformaInvoice() {
                             <Download size={17} />
                           </button>
 
-                          <button
+                          {isSuperAdmin && <button
                             type="button"
                             title="Delete Invoice"
                             onClick={() => handleDelete(invoice.id)}
                             className="flex h-9 w-9 items-center justify-center border border-red-500/20 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white"
                           >
                             <Trash2 size={17} />
-                          </button>
+                          </button>}
 
                         </div>
                       </td>

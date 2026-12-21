@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import logo from "../../img/Logo.png";
+import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
@@ -33,15 +34,7 @@ const menuItems = [
 ];
 
 function getLoggedInUser() {
-  try {
-    const savedUser =
-      localStorage.getItem("loggedInUser") ||
-      sessionStorage.getItem("loggedInUser");
-
-    return savedUser ? JSON.parse(savedUser) : {};
-  } catch {
-    return {};
-  }
+  return getCurrentUser() || {};
 }
 
 function Sidebar({
@@ -53,11 +46,12 @@ function Sidebar({
   const { darkMode } = useTheme();
 
   const user = getLoggedInUser();
-  const isAdmin = user.role === "admin";
+  const isAdmin = user.role === ROLE.SUPER_ADMIN;
 
-  const visibleMenuItems = menuItems.filter(
-    (item) => !item.adminOnly || isAdmin
-  );
+  const visibleMenuItems = menuItems.filter((item) => {
+    if (item.adminOnly && !isAdmin) return false;
+    return true;
+  });
 
   const userName = user.name || user.username || "User";
   const userEmail = user.email || "";
