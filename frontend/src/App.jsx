@@ -27,7 +27,9 @@ import NewPerforma from "./Pages/PerformaInvoice/NewPerforma/NewPerforma.jsx";
 import InvoicePDF from "./Pages/PerformaInvoice/InvoicePDF.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import { ROLE } from "./utils/permissions.js";
-
+import Quotation from "./Pages/Quotation/Quotation.jsx";
+import CreateQuotation from "./Pages/Quotation/AddQuotation/AddQuotation.jsx";
+import PurchaseOrders from "./Pages/PurchaseOrders/PurchaseOrders.jsx";
 
 function App() {
   return (
@@ -64,10 +66,12 @@ function App() {
 
           {/* ADMIN ONLY EMPLOYEE ROUTES */}
           <Route path="/employees" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><Employees /></ProtectedRoute>} />
-
           <Route path="/add-employee" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><AddEmployee /></ProtectedRoute>} />
-
           <Route path="/edit-employee/:id" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><EditEmployee /></ProtectedRoute>} />
+
+          <Route path="/quotation"element={<ProtectedRoute><Quotation /></ProtectedRoute> }/>
+          <Route path="/add-quotation"element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><CreateQuotation /></ProtectedRoute>}/>
+           <Route path="/purchase-orders" element={<ProtectedRoute><PurchaseOrders /></ProtectedRoute>}/>
 
           <Route path="*" element={<NotFound />} />
           </Route>
