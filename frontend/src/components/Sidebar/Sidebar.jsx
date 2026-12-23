@@ -1,5 +1,5 @@
 
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { showSuccess } from "../Toast";
 import { useTheme } from "../../Pages/context/ThemeContext.jsx";
 
@@ -43,7 +43,26 @@ function Sidebar({
   onClose,
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { darkMode } = useTheme();
+
+  // Active menu is always derived from the current route.
+  // This also keeps Add/Edit pages highlighted under their parent menu.
+  const routeActiveMenu = (() => {
+    const path = location.pathname.endsWith("/") ? location.pathname.slice(0, -1) || "/dashboard" : location.pathname;
+    if (path === "/dashboard") return "Dashboard";
+    if (path.startsWith("/customers") || path === "/add-customer") return "Customers";
+    if (path.startsWith("/products") || path === "/add-product") return "Products";
+    if (path.startsWith("/suppliers") || path === "/add-supplier") return "Suppliers";
+    if (path.startsWith("/tasks") || path === "/add-task") return "Tasks";
+    if (path.startsWith("/employees") || path === "/add-employee") return "Employees";
+    if (path.startsWith("/performa-invoice") || path === "/add-invoice") return "Performa Invoice";
+    if (path.startsWith("/quotation") || path === "/add-quotation") return "Quotation";
+    if (path.startsWith("/purchase-orders") || path === "/add-purchase-order") return "Purchase Orders";
+    if (path.startsWith("/whatsapp")) return "WhatsApp";
+    if (path === "/theme-settings") return "Dashboard";
+    return activeMenu;
+  })();
 
   const user = getLoggedInUser();
   const isAdmin = user.role === ROLE.SUPER_ADMIN;
@@ -128,7 +147,7 @@ function Sidebar({
           <div className="flex flex-col gap-[7px]">
             {visibleMenuItems.map((item) => {
               const Icon = item.icon;
-              const active = activeMenu === item.name;
+              const active = routeActiveMenu === item.name;
 
               return (
                 <button

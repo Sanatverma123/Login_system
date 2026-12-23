@@ -49,6 +49,8 @@ function Products() {
   const filteredProducts = useMemo(() => {
     return products.filter((product) =>
       [
+        product.productName,
+        product.name,
         product.description,
         product.hsn,
         product.rate,
@@ -92,6 +94,7 @@ function Products() {
   // DOWNLOAD REPORT
   const downloadReport = () => {
     const headers = [
+      "Product Name",
       "Image Name",
       "Description",
       "HSN/UOM",
@@ -100,6 +103,7 @@ function Products() {
     ];
 
     const rows = filteredProducts.map((product) => [
+      product.productName || product.name || "",
       product.imageName,
       product.description?.replace(/<[^>]*>/g, ""),
       product.hsn,
@@ -259,7 +263,7 @@ function Products() {
                 <tr className="bg-[var(--primary)] text-white">
                   {[
                     "Image",
-                    "Description",
+                    "Product / Description",
                     "HSN/UOM",
                     "Rate",
                     "UOM",
@@ -305,12 +309,17 @@ function Products() {
 
                           {/* DESCRIPTION */}
                           <td className={`max-w-xs px-5 py-4 text-sm ${textClass}`}>
-                            <div
-                              className="line-clamp-2"
-                              dangerouslySetInnerHTML={{
-                                __html: product.description || "-",
-                              }}
-                            />
+                            <div className="flex flex-col gap-1">
+                              <span className="font-semibold text-[var(--app-heading)]">
+                                {product.productName || product.name || "Unnamed Product"}
+                              </span>
+                              <div
+                                className="line-clamp-2 text-xs text-[var(--app-muted)]"
+                                dangerouslySetInnerHTML={{
+                                  __html: product.description || "No description",
+                                }}
+                              />
+                            </div>
                           </td>
 
                           {/* HSN */}

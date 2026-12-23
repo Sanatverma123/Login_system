@@ -30,6 +30,7 @@ import { ROLE } from "./utils/permissions.js";
 import Quotation from "./Pages/Quotation/Quotation.jsx";
 import CreateQuotation from "./Pages/Quotation/AddQuotation/AddQuotation.jsx";
 import PurchaseOrders from "./Pages/PurchaseOrders/PurchaseOrders.jsx";
+import AddPurchase from "./Pages/PurchaseOrders/AddPurchase/AdPurchase.jsx";
 
 function App() {
   return (
@@ -71,7 +72,9 @@ function App() {
 
           <Route path="/quotation"element={<ProtectedRoute><Quotation /></ProtectedRoute> }/>
           <Route path="/add-quotation"element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><CreateQuotation /></ProtectedRoute>}/>
+
            <Route path="/purchase-orders" element={<ProtectedRoute><PurchaseOrders /></ProtectedRoute>}/>
+           <Route path="/add-purchase-order" element={<AddPurchase />}/>
 
           <Route path="*" element={<NotFound />} />
           </Route>

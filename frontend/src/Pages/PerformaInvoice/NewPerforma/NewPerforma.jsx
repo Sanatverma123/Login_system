@@ -102,8 +102,18 @@ function NewPerforma() {
 
   // GET PRODUCT NAME
   const getProductName = (product) => {
-    return String(product.description || product.name || "")
-      .replace(/<[^>]*>/g, "")
+    const savedName =
+      product.productName ||
+      product.name ||
+      product.itemName ||
+      "";
+
+    if (savedName) return String(savedName);
+
+    return String(product.description || "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/\s+/g, " ")
       .trim();
   };
 

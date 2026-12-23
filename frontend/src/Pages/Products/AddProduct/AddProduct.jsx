@@ -35,6 +35,7 @@ function AddProduct() {
   const [imageName, setImageName] = useState("");
 
   const [formData, setFormData] = useState({
+    productName: "",
     hsn: "",
     rate: "",
     uom: "",
@@ -99,8 +100,13 @@ function AddProduct() {
 
     const description = editorRef.current?.innerHTML || "";
 
+    if (!formData.productName.trim()) {
+      showError("Please enter product name!");
+      return;
+    }
+
     if (!formData.hsn.trim()) {
-      showError("Please enter HSN/UOM!");
+      showError("Please enter HSN code!");
       return;
     }
 
@@ -120,6 +126,8 @@ function AddProduct() {
 
     const newProduct = {
       id: Date.now(),
+      productName: formData.productName.trim(),
+      name: formData.productName.trim(),
       image,
       imageName,
       description,
@@ -130,9 +138,14 @@ function AddProduct() {
     };
 
     try {
-      const existingProducts = JSON.parse(
+      const parsedProducts = JSON.parse(
         localStorage.getItem("products") || "[]"
       );
+      const existingProducts = Array.isArray(parsedProducts)
+        ? parsedProducts
+        : Array.isArray(parsedProducts?.products)
+          ? parsedProducts.products
+          : [];
 
       localStorage.setItem(
         "products",
@@ -400,6 +413,23 @@ function AddProduct() {
             </h3>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+              <div className="md:col-span-2">
+                <label htmlFor="product-name" className={labelClass}>
+                  Product Name *
+                </label>
+
+                <input
+                  id="product-name"
+                  type="text"
+                  name="productName"
+                  value={formData.productName}
+                  onChange={handleChange}
+                  placeholder="Enter product name"
+                  className={inputClass}
+                  required
+                />
+              </div>
 
               <div>
                 <label htmlFor="product-hsn" className={labelClass}>

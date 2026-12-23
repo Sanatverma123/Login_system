@@ -177,9 +177,13 @@ export default function AddQuotation() {
       updated[index] = {
         ...updated[index],
         productId: product.id,
-        productName: product.name || product.productName || "",
+        productName:
+          product.productName ||
+          product.name ||
+          product.itemName ||
+          String(product.description || "").replace(/<[^>]*>/g, " ").trim(),
         description: product.description || "",
-        rate: Number(product.rate || product.price || 0),
+        rate: Number(product.purchaseRate ?? product.rate ?? product.price ?? 0),
         gst: Number(product.gst || 18),
       };
 
@@ -734,7 +738,11 @@ export default function AddQuotation() {
                             key={item.id || i}
                             value={item.id}
                           >
-                            {item.name || item.productName}
+                            {item.productName ||
+                              item.name ||
+                              item.itemName ||
+                              String(item.description || "").replace(/<[^>]*>/g, " ").trim() ||
+                              `Product ${i + 1}`}
                           </option>
                         ))}
                       </select>

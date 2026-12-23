@@ -31,6 +31,7 @@ function EditProduct() {
   const [imageName, setImageName] = useState("");
 
   const [formData, setFormData] = useState({
+    productName: "",
     hsn: "",
     rate: "",
     uom: "",
@@ -54,6 +55,7 @@ function EditProduct() {
       }
 
       setFormData({
+        productName: product.productName || product.name || "",
         hsn: product.hsn || "",
         rate: product.rate ?? "",
         uom: product.uom || "",
@@ -121,6 +123,11 @@ function EditProduct() {
   const handleSave = (e) => {
     e.preventDefault();
 
+    if (!formData.productName.trim()) {
+      showError("Please enter product name!");
+      return;
+    }
+
     if (!formData.hsn.trim()) {
       showError("Please enter HSN code!");
       return;
@@ -156,6 +163,8 @@ function EditProduct() {
 
       products[productIndex] = {
         ...products[productIndex],
+        productName: formData.productName.trim(),
+        name: formData.productName.trim(),
         image,
         imageName,
         description: descriptionRef.current?.innerHTML || "",
@@ -388,6 +397,22 @@ function EditProduct() {
             </h3>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+              <div className="md:col-span-2">
+                <label htmlFor="edit-product-name" className={labelClass}>
+                  Product Name *
+                </label>
+                <input
+                  id="edit-product-name"
+                  type="text"
+                  name="productName"
+                  value={formData.productName}
+                  onChange={handleChange}
+                  placeholder="Enter product name"
+                  className={inputClass}
+                  required
+                />
+              </div>
 
               {/* HSN */}
               <div>
