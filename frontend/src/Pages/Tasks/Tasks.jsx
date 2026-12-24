@@ -28,6 +28,7 @@ function Tasks() {
   const [expandedTask, setExpandedTask] = useState(null);
   const [search, setSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [view, setView] = useState("table");
 
   const [tasks, setTasks] = useState(() => {
     try {
@@ -54,6 +55,19 @@ function Tasks() {
       );
     });
   }, [tasks, search]);
+
+  const updateTaskStatus = (taskId, status) => {
+    const updated = tasks.map((task) => String(task.id) === String(taskId) ? { ...task, status } : task);
+    setTasks(updated);
+    localStorage.setItem("tasks", JSON.stringify(updated));
+    showSuccess(`Task moved to ${status}.`);
+  };
+
+  const statusColumns = [
+    { title: "Pending", value: "Pending", style: "border-amber-400" },
+    { title: "In Progress", value: "In Progress", style: "border-blue-500" },
+    { title: "Completed", value: "Completed", style: "border-green-500" },
+  ];
 
   // DELETE TASK
   const handleDelete = async (id) => {
@@ -217,6 +231,47 @@ function Tasks() {
           </div>
         </div>
 
+        {/* VIEW SWITCH */}
+        <div className="mb-4 flex justify-end">
+          <div className="inline-flex border border-[var(--app-border)] bg-[var(--app-surface)] p-1">
+            <button type="button" onClick={() => setView("table")} className={`px-4 py-2 text-sm font-semibold ${view === "table" ? "bg-[var(--primary)] text-white" : "text-[var(--app-muted)]"}`}>Table View</button>
+            <button type="button" onClick={() => setView("board")} className={`px-4 py-2 text-sm font-semibold ${view === "board" ? "bg-[var(--primary)] text-white" : "text-[var(--app-muted)]"}`}>Board View</button>
+          </div>
+        </div>
+
+        {view === "board" ? (
+          <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            {statusColumns.map((column) => {
+              const columnTasks = filteredTasks.filter((task) => {
+                const status = String(task.status || "Pending").toLowerCase().replace(/[-_]/g, " ");
+                return status === column.value.toLowerCase() || (column.value === "In Progress" && status === "inprogress");
+              });
+              return <div key={column.value} className={`min-h-[320px] border-t-4 ${column.style} bg-[var(--app-surface-soft)] p-3`}
+                onDragOver={(event) => event.preventDefault()}
+                onDrop={(event) => { event.preventDefault(); const id = event.dataTransfer.getData("text/task-id"); if (id) updateTaskStatus(id, column.value); }}>
+                <div className="mb-4 flex items-center justify-between"><h3 className="font-bold text-[var(--app-heading)]">{column.title}</h3><span className="bg-[var(--app-bg)] px-2 py-1 text-xs">{columnTasks.length}</span></div>
+                <div className="space-y-3">
+                  {columnTasks.map((task) => <article key={task.id} draggable onDragStart={(event) => event.dataTransfer.setData("text/task-id", String(task.id))} className="cursor-grab border border-[var(--app-border)] bg-[var(--app-bg)] p-4 shadow-sm active:cursor-grabbing">
+                    <div className="flex items-start justify-between gap-2"><h4 className="font-semibold text-[var(--app-heading)]">{task.customer || "No customer"}</h4><span className="text-[10px] text-[var(--app-muted)]">{task.type || "Task"}</span></div>
+                    <p className="mt-2 whitespace-pre-wrap break-words text-sm text-[var(--app-muted)]">{task.note || "No description added."}</p>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--app-border)] pt-3">
+                      <span className="text-xs text-[var(--app-muted)]">{task.alertDate || "No due date"} {task.alertTime || ""}</span>
+                      <select aria-label="Change task status" value={column.value} onChange={(event) => updateTaskStatus(task.id, event.target.value)} className="global-input h-8 w-auto min-w-0 px-2 text-xs">
+                        {statusColumns.map((option) => <option key={option.value} value={option.value}>{option.title}</option>)}
+                      </select>
+                    </div>
+                    <div className="mt-3 flex gap-2">
+                      <button type="button" onClick={() => navigate(`/edit-task/${task.id}`)} className="text-xs font-semibold text-[var(--primary)]">Edit task</button>
+                      {isSuperAdmin && <button type="button" onClick={() => handleDelete(task.id)} className="text-xs font-semibold text-red-500">Delete</button>}
+                    </div>
+                  </article>)}
+                  {!columnTasks.length && <p className="border border-dashed border-[var(--app-border)] p-6 text-center text-sm text-[var(--app-muted)]">No tasks here. Drag a task into this column.</p>}
+                </div>
+              </div>;
+            })}
+          </section>
+        ) : (
+        <>
         {/* TASK TABLE */}
         <div className="global-card overflow-hidden">
 
@@ -424,6 +479,8 @@ function Tasks() {
         <p className="mt-4 text-sm text-[var(--app-muted)]">
           Showing {filteredTasks.length} of {tasks.length} tasks
         </p>
+        </>
+        )}
 
       </main>
     </div>
