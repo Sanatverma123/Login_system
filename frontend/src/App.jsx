@@ -7,6 +7,7 @@ import Login from "./Pages/Login/Login";
 import ThemeSettings from "./Pages/ThemeSettings/ThemeSettings";
 import Dashboard from "./Pages/DashBoard/Dashboard";
 import Toast from "./components/Toast";
+import ConfirmDeleteModal from "./components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import AddCustomer from "./Pages/Customers/AddCustomer/AddCustomer";
 import EditCustomer from "./Pages/Customers/EditCustomer/EditCustomer";
 import NotFound from "./Pages/NotFound/NotFound";
@@ -31,12 +32,18 @@ import Quotation from "./Pages/Quotation/Quotation.jsx";
 import CreateQuotation from "./Pages/Quotation/AddQuotation/AddQuotation.jsx";
 import PurchaseOrders from "./Pages/PurchaseOrders/PurchaseOrders.jsx";
 import AddPurchase from "./Pages/PurchaseOrders/AddPurchase/AdPurchase.jsx";
+import CampaignDashboard from "./Pages/WhatsApp/CampaignDashboard";
+import Campaigns from "./Pages/WhatsApp/Campaigns";
+import CreateCampaign from "./Pages/WhatsApp/CreateCampaign";
+import Templates from "./Pages/WhatsApp/Templates";
+import CampaignReports from "./Pages/WhatsApp/CampaignReports";
 
 function App() {
   return (
     <ThemeProvider>
       <BrowserRouter basename="/Login_system">
         <Toast />
+        <ConfirmDeleteModal />
 
         <Routes>
           <Route path="/" element={<Login />} />
@@ -76,6 +83,14 @@ function App() {
            <Route path="/purchase-orders" element={<ProtectedRoute><PurchaseOrders /></ProtectedRoute>}/>
            <Route path="/add-purchase-order" element={<AddPurchase />}/>
 
+           <Route path="/whatsapp" element={<CampaignDashboard />}/>
+           <Route path="/whatsapp/dashboard" element={<CampaignDashboard />}/>
+           <Route path="/whatsapp/campaigns" element={<Campaigns />}/>
+           <Route path="/whatsapp/create" element={<CreateCampaign />}/>  
+           <Route path="/whatsapp/templates" element={<Templates />}/>
+           <Route path="/whatsapp/reports" element={<CampaignReports />}/>
+          
+           
           <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

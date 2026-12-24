@@ -1,3 +1,4 @@
+import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 
 import { Fragment, useMemo, useState } from "react";
 
@@ -57,8 +58,8 @@ function Employees() {
   }, [employees, search]);
 
   // DELETE EMPLOYEE
-  const handleDelete = (id) => {
-    const confirmed = window.confirm(
+  const handleDelete = async (id) => {
+    const confirmed = await confirmDelete(
       "Are you sure you want to delete this employee?"
     );
 

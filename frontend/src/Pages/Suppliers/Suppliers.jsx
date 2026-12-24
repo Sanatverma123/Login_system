@@ -1,3 +1,4 @@
+import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 import { Fragment, useMemo, useState } from "react";
@@ -57,8 +58,8 @@ function Suppliers() {
   }, [suppliers, search]);
 
   // DELETE SUPPLIER
-  const handleDelete = (id) => {
-    if (!window.confirm("Are you sure you want to delete this supplier?")) {
+  const handleDelete = async (id) => {
+    if (!await confirmDelete("Are you sure you want to delete this supplier?")) {
       return;
     }
 

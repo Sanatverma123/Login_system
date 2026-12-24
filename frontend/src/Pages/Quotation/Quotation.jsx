@@ -1,3 +1,4 @@
+import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -175,7 +176,7 @@ export default function Quotation() {
   );
 
   // DELETE QUOTATION
-  const handleDelete = (quotation) => {
+  const handleDelete = async (quotation) => {
     if (!quotation) return;
 
     const quotationNo =
@@ -183,7 +184,7 @@ export default function Quotation() {
       quotation.quotationNumber ||
       "this quotation";
 
-    const confirmed = window.confirm(
+    const confirmed = await confirmDelete(
       `Are you sure you want to delete ${quotationNo}?`
     );
 

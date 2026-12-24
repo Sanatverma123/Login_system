@@ -1,3 +1,4 @@
+import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 import { Fragment, useMemo, useState } from "react";
@@ -130,12 +131,12 @@ function Customers() {
   };
 
   // Delete Customer
-  const handleDelete = (id) => {
-    const confirmDelete = window.confirm(
+  const handleDelete = async (id) => {
+    const confirmed = await confirmDelete(
       "Are you sure you want to delete this customer?"
     );
 
-    if (!confirmDelete) return;
+    if (!confirmed) return;
 
     const updatedCustomers = customers.filter(
       (customer) => String(customer.id) !== String(id)

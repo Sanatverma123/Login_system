@@ -1,3 +1,4 @@
+import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 import { Fragment, useMemo, useState } from "react";
@@ -66,12 +67,12 @@ function Products() {
   }, [products, search]);
 
   // DELETE PRODUCT
-  const handleDelete = (id) => {
-    const confirmDelete = window.confirm(
+  const handleDelete = async (id) => {
+    const confirmed = await confirmDelete(
       "Are you sure you want to delete this product?"
     );
 
-    if (!confirmDelete) return;
+    if (!confirmed) return;
 
     const updatedProducts = products.filter(
       (product) => String(product.id) !== String(id)

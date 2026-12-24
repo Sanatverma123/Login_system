@@ -1,3 +1,4 @@
+import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -190,8 +191,8 @@ export default function PurchaseOrders() {
   };
 
   // Delete Order
-  const handleDelete = (order) => {
-    const confirmed = window.confirm(`Delete ${getVoucher(order)}?`);
+  const handleDelete = async (order) => {
+    const confirmed = await confirmDelete(`Delete ${getVoucher(order)}?`);
 
     if (!confirmed) return;
 

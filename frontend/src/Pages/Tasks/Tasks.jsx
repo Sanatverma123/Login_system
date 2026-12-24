@@ -1,3 +1,4 @@
+import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 import { Fragment, useMemo, useState } from "react";
@@ -55,8 +56,8 @@ function Tasks() {
   }, [tasks, search]);
 
   // DELETE TASK
-  const handleDelete = (id) => {
-    const confirmed = window.confirm(
+  const handleDelete = async (id) => {
+    const confirmed = await confirmDelete(
       "Are you sure you want to delete this task?"
     );
 

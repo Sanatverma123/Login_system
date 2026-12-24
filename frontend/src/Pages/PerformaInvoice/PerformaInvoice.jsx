@@ -1,3 +1,4 @@
+import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
 import { useEffect, useMemo, useState } from "react";
@@ -159,8 +160,8 @@ function PerformaInvoice() {
   };
 
   // DELETE INVOICE
-  const handleDelete = (id) => {
-    if (!window.confirm("Are you sure you want to delete this invoice?")) {
+  const handleDelete = async (id) => {
+    if (!await confirmDelete("Are you sure you want to delete this invoice?")) {
       return;
     }
 

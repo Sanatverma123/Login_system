@@ -25,8 +25,8 @@ function Login() {
     remember: false,
   });
 
-  const ADMIN_EMAIL = "admin@gmail.com";
-  const ADMIN_PASSWORD = "Admin@123";
+  const ADMIN_EMAIL = localStorage.getItem("adminEmail") || "admin@gmail.com";
+  const ADMIN_PASSWORD = localStorage.getItem("adminPassword") || "Admin@123";
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -54,8 +54,8 @@ function Login() {
     if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
       userData = {
         id: "admin",
-        name: "Admin",
-        username: "Admin",
+        name: localStorage.getItem("adminName") || "Admin",
+        username: localStorage.getItem("adminName") || "Admin",
         email: ADMIN_EMAIL,
         role: "superAdmin",
       };
