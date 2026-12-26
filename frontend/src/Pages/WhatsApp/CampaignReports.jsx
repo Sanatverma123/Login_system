@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -440,7 +441,7 @@ export default function CampaignReports() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="global-table w-full min-w-[950px]">
+            <DataTable className="global-table w-full min-w-[950px]">
               <thead>
                 <tr>
                   <th>Campaign ID</th>
@@ -523,7 +524,7 @@ export default function CampaignReports() {
                   </tr>
                 )}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </div>
 
@@ -540,7 +541,7 @@ export default function CampaignReports() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="global-table w-full min-w-[700px]">
+            <DataTable className="global-table w-full min-w-[700px]">
               <thead>
                 <tr>
                   <th>Recipient</th>
@@ -600,7 +601,7 @@ export default function CampaignReports() {
                   </tr>
                 )}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </div>
 

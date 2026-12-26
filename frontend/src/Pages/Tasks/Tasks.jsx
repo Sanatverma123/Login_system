@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
@@ -277,7 +278,7 @@ function Tasks() {
 
           <div className="w-full overflow-x-auto">
 
-            <table className="global-table w-full min-w-[850px] border-collapse text-left">
+            <DataTable className="global-table w-full min-w-[850px] border-collapse text-left">
 
               <thead className="bg-[var(--primary)] text-white">
                 <tr>
@@ -470,7 +471,7 @@ function Tasks() {
                 )}
               </tbody>
 
-            </table>
+            </DataTable>
 
           </div>
         </div>

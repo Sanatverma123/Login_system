@@ -1,3 +1,6 @@
+import Button from "../../../components/Button.jsx";
+import PageHeading from "../../../components/common/PageHeading.jsx";
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -170,38 +173,24 @@ export default function AddEmployee() {
       <main className="min-h-screen w-full min-w-0 box-border px-4 pb-8 pt-[104px] sm:px-6 lg:ml-[250px] lg:w-[calc(100%-250px)] lg:px-8">
 
         {/* HEADER */}
-        <div className="mb-7 flex items-center gap-3 sm:gap-5">
-
-          {/* BACK BUTTON */}
-          <button
-            type="button"
-            onClick={() => navigate("/employees")}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
-            title="Back to Employees"
-          >
-            <ArrowLeft size={20} />
-          </button>
-
-          {/* DIVIDER */}
-          <div className="h-11 w-0.5 shrink-0 bg-[var(--app-border)]" />
-
-          {/* HEADING */}
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-[var(--app-heading)] sm:text-2xl">
-              Add New Employee
-            </h1>
-
-            <p className="mt-1 text-xs text-[var(--app-muted)] sm:text-sm">
-              Create and manage employee information
-            </p>
-          </div>
-
-        </div>
-
+        <PageHeading
+          title="Add New Employee"
+          description="Create and manage employee information"
+          leading={
+            <button
+              type="button"
+              onClick={() => navigate("/employees")}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
+              title="Back to Employees"
+            >
+              <ArrowLeft size={20} />
+            </button>
+          }
+        />
         {/* FORM CARD */}
         <div>
 
-          <form onSubmit={handleSubmit}>
+          <RHFForm onSubmit={handleSubmit}>
 
             {/* FORM GRID */}
             <div className="grid grid-cols-1 gap-x-7 gap-y-6 min-[651px]:grid-cols-2">
@@ -333,14 +322,14 @@ export default function AddEmployee() {
             {/* FORM ACTIONS */}
             <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[var(--app-border)] pt-6 sm:flex-row sm:justify-start">
 
-              <button type="submit" className={buttonClass}>
+              <Button type="submit" size="md" className={buttonClass}>
                 <Save size={18} />
                 Save Employee
-              </button>
+              </Button>
 
             </div>
 
-          </form>
+          </RHFForm>
         </div>
 
       </main>

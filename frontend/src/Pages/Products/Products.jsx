@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
@@ -257,7 +258,7 @@ function Products() {
         <div className={cardClass}>
 
           <div className="w-full overflow-x-auto">
-            <table className="w-full min-w-[850px] border-collapse text-left">
+            <DataTable className="w-full min-w-[850px] border-collapse text-left">
 
               {/* TABLE HEADER */}
               <thead>
@@ -530,7 +531,7 @@ function Products() {
                 )}
               </tbody>
 
-            </table>
+            </DataTable>
           </div>
         </div>
 

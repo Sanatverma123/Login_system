@@ -1,10 +1,12 @@
+import Button from "../../../components/Button.jsx";
+import PageHeading from "../../../components/common/PageHeading.jsx";
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
   ArrowLeft,
-  Menu,
   Save,
 } from "lucide-react";
 
@@ -91,39 +93,23 @@ function AddTask() {
       <main className="ml-0 min-h-screen w-full min-w-0 flex-1 box-border px-4 pb-10 pt-[100px] sm:px-6 lg:ml-[250px] lg:w-[calc(100%-250px)] lg:px-8">
 
         {/* HEADER */}
-        <div
-          className="mb-7 flex items-center gap-3 border-b pb-5"
-          style={{ borderColor: "var(--app-border)" }}
-        >
-          <button
-            type="button"
-            onClick={() => navigate("/tasks")}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
-            title="Back to Tasks"
-          >
-            <ArrowLeft size={20} />
-          </button>
-          <div className="min-w-0 flex-1">
-            <h1
-              className="text-2xl font-bold"
-              style={{ color: "var(--app-heading)" }}
+        <PageHeading
+          title="Add Task"
+          description="Create and manage a new task"
+          leading={
+            <button
+              type="button"
+              onClick={() => navigate("/tasks")}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
+              title="Back to Tasks"
             >
-              Add Task
-            </h1>
-
-            <p
-              className="mt-1 text-sm"
-              style={{ color: "var(--app-muted)" }}
-            >
-              Create and manage a new task
-            </p>
-          </div>
-
-        </div>
-
+              <ArrowLeft size={20} />
+            </button>
+          }
+        />
         {/* FORM CARD */}
         <div>
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <RHFForm onSubmit={handleSubmit} className="space-y-6">
 
             {/* CUSTOMER / DATE / TIME */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -247,16 +233,13 @@ function AddTask() {
               className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:justify-start"
               style={{ borderColor: "var(--app-border)" }}
             >
-              <button
-                type="submit"
-                className="global-btn flex items-center justify-center gap-2 px-7"
-              >
+              <Button type="submit" size="md" className="global-btn flex items-center justify-center gap-2 px-7">
                 <Save size={17} />
                 Add Task
-              </button>
+              </Button>
             </div>
 
-          </form>
+          </RHFForm>
         </div>
       </main>
     </div>

@@ -1,3 +1,4 @@
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -216,7 +217,7 @@ function AddProduct() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+        <RHFForm onSubmit={handleSubmit} className="flex flex-col gap-5">
 
           {/* IMAGE UPLOAD */}
           <section className={sectionClass}>
@@ -444,7 +445,7 @@ function AddProduct() {
                   onChange={handleChange}
                   placeholder="Enter HSN code"
                   className={inputClass}
-                />
+                  required />
               </div>
 
               <div>
@@ -462,7 +463,7 @@ function AddProduct() {
                   onChange={handleChange}
                   placeholder="Enter product rate"
                   className={inputClass}
-                />
+                  required />
               </div>
 
               <div>
@@ -476,7 +477,7 @@ function AddProduct() {
                   value={formData.uom}
                   onChange={handleChange}
                   className={inputClass}
-                >
+                 required>
                   <option value="">Select UOM</option>
                   <option value="PCS">PCS</option>
                   <option value="KG">KG</option>
@@ -504,7 +505,7 @@ function AddProduct() {
 
           </div>
 
-        </form>
+        </RHFForm>
       </main>
     </div>
   );

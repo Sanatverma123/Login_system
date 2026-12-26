@@ -1,3 +1,4 @@
+import RHFForm from "../../components/common/RHFForm.jsx";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -179,7 +180,7 @@ function Login() {
             </div>
 
             {/* FORM */}
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <RHFForm onSubmit={handleSubmit} className="space-y-6">
 
               {/* EMAIL */}
               <div>
@@ -258,7 +259,7 @@ function Login() {
               >
                 LOG IN
               </Button>
-            </form>
+            </RHFForm>
 
             {/* SECURITY */}
             <div className="mt-8 flex items-center justify-center gap-2 border-t border-slate-100 pt-6 text-xs text-slate-500">

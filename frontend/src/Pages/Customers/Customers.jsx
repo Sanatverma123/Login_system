@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
@@ -280,7 +281,7 @@ function Customers() {
         {/* CUSTOMER TABLE */}
         <div className="global-card overflow-hidden shadow-[var(--global-shadow)]">
           <div className="w-full overflow-x-auto">
-            <table className="w-full min-w-[1000px] border-collapse text-left">
+            <DataTable className="w-full min-w-[1000px] border-collapse text-left">
 
               {/* TABLE HEADER */}
               <thead className="bg-[var(--primary)] text-white">
@@ -521,7 +522,7 @@ function Customers() {
                   </tr>
                 )}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </div>
 

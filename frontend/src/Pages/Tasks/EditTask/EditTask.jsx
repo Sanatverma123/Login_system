@@ -1,3 +1,4 @@
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -153,7 +154,7 @@ function EditTask() {
         {/* FORM CARD */}
         <div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <RHFForm onSubmit={handleSubmit} className="space-y-6">
 
             {/* CUSTOMER / DATE / TIME */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -288,7 +289,7 @@ function EditTask() {
 
             </div>
 
-          </form>
+          </RHFForm>
         </div>
 
       </main>

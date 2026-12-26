@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary.jsx";
 
 import { ThemeProvider } from "./Pages/context/ThemeContext";
 
@@ -38,6 +39,8 @@ import CreateCampaign from "./Pages/WhatsApp/CreateCampaign";
 import Templates from "./Pages/WhatsApp/Templates";
 import CampaignReports from "./Pages/WhatsApp/CampaignReports";
 
+const withPageBoundary = (element) => <ErrorBoundary>{element}</ErrorBoundary>;
+
 function App() {
   return (
     <ThemeProvider>
@@ -45,55 +48,57 @@ function App() {
         <Toast />
         <ConfirmDeleteModal />
 
+        <ErrorBoundary>
         <Routes>
-          <Route path="/" element={<Login />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/" element={withPageBoundary(<Login />)} />
+          <Route path="/login" element={withPageBoundary(<Login />)} />
 
-          <Route element={<ProtectedRoute />}><Route path="/dashboard" element={<Dashboard />} />
+          <Route element={<ProtectedRoute />}><Route path="/dashboard" element={withPageBoundary(<Dashboard />)} />
 
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/theme-settings" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><ThemeSettings /></ProtectedRoute>} />
-          <Route path="/add-customer" element={<AddCustomer />} />
-          <Route path="/edit-customer/:id" element={<EditCustomer />} />
+          <Route path="/customers" element={withPageBoundary(<Customers />)} />
+          <Route path="/theme-settings" element={withPageBoundary(<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><ThemeSettings /></ProtectedRoute>)} />
+          <Route path="/add-customer" element={withPageBoundary(<AddCustomer />)} />
+          <Route path="/edit-customer/:id" element={withPageBoundary(<EditCustomer />)} />
 
-          <Route path="/products" element={<Products />} />
-          <Route path="/add-product" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><AddProduct /></ProtectedRoute>} />
-          <Route path="/edit-product/:id" element={<EditProduct />} />
+          <Route path="/products" element={withPageBoundary(<Products />)} />
+          <Route path="/add-product" element={withPageBoundary(<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><AddProduct /></ProtectedRoute>)} />
+          <Route path="/edit-product/:id" element={withPageBoundary(<EditProduct />)} />
 
-          <Route path="/suppliers" element={<Suppliers />} />
-          <Route path="/add-supplier" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><AddSupplier /></ProtectedRoute>} />
-          <Route path="/edit-supplier/:id" element={<EditSupplier />} />
+          <Route path="/suppliers" element={withPageBoundary(<Suppliers />)} />
+          <Route path="/add-supplier" element={withPageBoundary(<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><AddSupplier /></ProtectedRoute>)} />
+          <Route path="/edit-supplier/:id" element={withPageBoundary(<EditSupplier />)} />
 
-          <Route path="/tasks" element={<Tasks />} />
-          <Route path="/add-task" element={<AddTask />} />
-          <Route path="/edit-task/:id" element={<EditTask />} />
+          <Route path="/tasks" element={withPageBoundary(<Tasks />)} />
+          <Route path="/add-task" element={withPageBoundary(<AddTask />)} />
+          <Route path="/edit-task/:id" element={withPageBoundary(<EditTask />)} />
 
-          <Route path="/performa-invoice" element={<PerformaInvoice />} />
-          <Route path="/add-invoice" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><NewPerforma /></ProtectedRoute>} />
-          <Route path="/performa-invoice/pdf" element={<InvoicePDF />} />
+          <Route path="/performa-invoice" element={withPageBoundary(<PerformaInvoice />)} />
+          <Route path="/add-invoice" element={withPageBoundary(<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><NewPerforma /></ProtectedRoute>)} />
+          <Route path="/performa-invoice/pdf" element={withPageBoundary(<InvoicePDF />)} />
 
           {/* ADMIN ONLY EMPLOYEE ROUTES */}
-          <Route path="/employees" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><Employees /></ProtectedRoute>} />
-          <Route path="/add-employee" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><AddEmployee /></ProtectedRoute>} />
-          <Route path="/edit-employee/:id" element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><EditEmployee /></ProtectedRoute>} />
+          <Route path="/employees" element={withPageBoundary(<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><Employees /></ProtectedRoute>)} />
+          <Route path="/add-employee" element={withPageBoundary(<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><AddEmployee /></ProtectedRoute>)} />
+          <Route path="/edit-employee/:id" element={withPageBoundary(<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><EditEmployee /></ProtectedRoute>)} />
 
-          <Route path="/quotation"element={<ProtectedRoute><Quotation /></ProtectedRoute> }/>
-          <Route path="/add-quotation"element={<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><CreateQuotation /></ProtectedRoute>}/>
+          <Route path="/quotation"element={withPageBoundary(<ProtectedRoute><Quotation /></ProtectedRoute>)}/>
+          <Route path="/add-quotation"element={withPageBoundary(<ProtectedRoute roles={[ROLE.SUPER_ADMIN]}><CreateQuotation /></ProtectedRoute>)}/>
 
-           <Route path="/purchase-orders" element={<ProtectedRoute><PurchaseOrders /></ProtectedRoute>}/>
-           <Route path="/add-purchase-order" element={<AddPurchase />}/>
+           <Route path="/purchase-orders" element={withPageBoundary(<ProtectedRoute><PurchaseOrders /></ProtectedRoute>)}/>
+           <Route path="/add-purchase-order" element={withPageBoundary(<AddPurchase />)}/>
 
-           <Route path="/whatsapp" element={<CampaignDashboard />}/>
-           <Route path="/whatsapp/dashboard" element={<CampaignDashboard />}/>
-           <Route path="/whatsapp/campaigns" element={<Campaigns />}/>
-           <Route path="/whatsapp/create" element={<CreateCampaign />}/>  
-           <Route path="/whatsapp/templates" element={<Templates />}/>
-           <Route path="/whatsapp/reports" element={<CampaignReports />}/>
+           <Route path="/whatsapp" element={withPageBoundary(<CampaignDashboard />)}/>
+           <Route path="/whatsapp/dashboard" element={withPageBoundary(<CampaignDashboard />)}/>
+           <Route path="/whatsapp/campaigns" element={withPageBoundary(<Campaigns />)}/>
+           <Route path="/whatsapp/create" element={withPageBoundary(<CreateCampaign />)}/>  
+           <Route path="/whatsapp/templates" element={withPageBoundary(<Templates />)}/>
+           <Route path="/whatsapp/reports" element={withPageBoundary(<CampaignReports />)}/>
           
            
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={withPageBoundary(<NotFound />)} />
           </Route>
         </Routes>
+        </ErrorBoundary>
       </BrowserRouter>
     </ThemeProvider>
   );

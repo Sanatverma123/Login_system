@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
@@ -225,7 +226,7 @@ function Suppliers() {
         <div className={`w-full shadow-lg ${cardClass}`}>
 
           <div className="w-full overflow-x-auto">
-            <table className="w-full min-w-[850px] border-collapse text-left">
+            <DataTable className="w-full min-w-[850px] border-collapse text-left">
 
               {/* TABLE HEADER */}
               <thead className="bg-gradient-to-r from-indigo-700 via-violet-700 to-purple-800 text-white">
@@ -443,7 +444,7 @@ function Suppliers() {
                   </tr>
                 )}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </div>
 

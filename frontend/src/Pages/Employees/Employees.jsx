@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 
 import { Fragment, useMemo, useState } from "react";
@@ -254,7 +255,7 @@ function Employees() {
 
           <div className="w-full overflow-x-auto">
 
-            <table className="w-full min-w-[1050px] border-collapse text-left">
+            <DataTable className="w-full min-w-[1050px] border-collapse text-left">
 
               {/* TABLE HEADER */}
               <thead className="bg-[var(--primary)] text-white">
@@ -475,7 +476,7 @@ function Employees() {
 
               </tbody>
 
-            </table>
+            </DataTable>
 
           </div>
         </div>

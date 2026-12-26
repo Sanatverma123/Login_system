@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 
 import { useEffect, useMemo, useState } from "react";
@@ -282,7 +283,7 @@ export default function Campaigns() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="global-table w-full">
+            <DataTable className="global-table w-full">
 
               <thead>
                 <tr>
@@ -388,7 +389,7 @@ export default function Campaigns() {
                 )}
               </tbody>
 
-            </table>
+            </DataTable>
           </div>
 
           {/* Pagination */}

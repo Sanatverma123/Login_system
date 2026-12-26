@@ -1,3 +1,4 @@
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -404,7 +405,7 @@ function EditSupplier() {
             Loading supplier details...
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <RHFForm onSubmit={handleSubmit} className="space-y-6">
 
             {/* PARTY NAMES */}
             <section className={sectionClass}>
@@ -432,6 +433,8 @@ function EditSupplier() {
 
                     <input
                       type="text"
+                      name={`partyNames.${index}`}
+                      required={index === 0}
                       value={name}
                       onChange={(e) =>
                         updatePartyName(index, e.target.value)
@@ -481,6 +484,7 @@ function EditSupplier() {
 
                     <input
                       type="tel"
+                      name={`phoneNumbers.${index}`}
                       value={phone}
                       onChange={(e) =>
                         updatePhoneNumber(index, e.target.value)
@@ -516,6 +520,7 @@ function EditSupplier() {
 
               <input
                 id="supplier-gst"
+                name="gstNumber"
                 type="text"
                 value={gstNumber}
                 onChange={(e) =>
@@ -589,7 +594,7 @@ function EditSupplier() {
 
             </div>
 
-          </form>
+          </RHFForm>
         )}
       </main>
     </div>

@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 
 import { useMemo } from "react";
 import {
@@ -283,7 +284,7 @@ export default function CampaignDashboard() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="global-table w-full">
+            <DataTable className="global-table w-full">
               <thead>
                 <tr>
                   <th>Campaign ID</th>
@@ -372,7 +373,7 @@ export default function CampaignDashboard() {
                   </tr>
                 )}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </div>
 

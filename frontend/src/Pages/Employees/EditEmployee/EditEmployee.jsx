@@ -1,3 +1,4 @@
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -276,7 +277,7 @@ export default function EditEmployee() {
         {/* EMPLOYEE DETAILS CARD */}
         <div>
 
-          <form onSubmit={handleSubmit}>
+          <RHFForm onSubmit={handleSubmit}>
 
             <div className="mb-6">
               <h2 className="text-lg font-bold text-[var(--app-heading)]">
@@ -389,7 +390,7 @@ export default function EditEmployee() {
               </button>
 
             </div>
-          </form>
+          </RHFForm>
 
           {/* PASSWORD SECTION */}
           <div className="mt-8 border-t border-[var(--app-border)] pt-7">
@@ -402,7 +403,7 @@ export default function EditEmployee() {
               Enter a new password to update employee login details.
             </p>
 
-            <form onSubmit={handlePasswordUpdate}>
+            <RHFForm onSubmit={handlePasswordUpdate}>
 
               <div className="flex min-w-0 flex-col gap-2">
                 <label className={labelClass}>
@@ -440,7 +441,7 @@ export default function EditEmployee() {
                 Update Password
               </button>
 
-            </form>
+            </RHFForm>
           </div>
 
         </div>

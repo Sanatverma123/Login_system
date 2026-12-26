@@ -1,3 +1,4 @@
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -490,7 +491,7 @@ export default function AddPurchase() {
 
         </div>
 
-        <form onSubmit={handleSave} className="space-y-5">
+        <RHFForm onSubmit={handleSave} className="space-y-5">
 
           {/* PURCHASE DETAILS */}
           <section className="global-card p-5">
@@ -508,6 +509,7 @@ export default function AddPurchase() {
 
                 <input
                   type="text"
+                  name="voucherNo"
                   value={voucherNo}
                   onChange={(e) => setVoucherNo(e.target.value)}
                   className="global-input w-full"
@@ -522,6 +524,7 @@ export default function AddPurchase() {
                 </label>
 
                 <select
+                  name="supplierIndex"
                   value={supplierIndex}
                   onChange={(e) =>
                     handleSupplierChange(e.target.value)
@@ -597,6 +600,7 @@ export default function AddPurchase() {
 
                 <input
                   type="date"
+                  name="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   className="global-input w-full"
@@ -610,6 +614,7 @@ export default function AddPurchase() {
                 </label>
 
                 <select
+                  name="paymentMode"
                   value={paymentMode}
                   onChange={(e) => setPaymentMode(e.target.value)}
                   className="global-input w-full"
@@ -675,6 +680,7 @@ export default function AddPurchase() {
                       {/* PRODUCT DROPDOWN */}
                       <td>
                         <select
+                          name={`productRows.${index}.productIndex`}
                           value={item.productIndex}
                           onChange={(e) =>
                             updateProduct(
@@ -728,7 +734,9 @@ export default function AddPurchase() {
                       <td>
                         <input
                           type="number"
+                          name={`productRows.${index}.quantity`}
                           min="1"
+                          required
                           value={item.quantity}
                           onChange={(e) =>
                             updateProduct(
@@ -744,8 +752,10 @@ export default function AddPurchase() {
                       <td>
                         <input
                           type="number"
+                          name={`productRows.${index}.rate`}
                           min="0"
                           step="0.01"
+                          required
                           value={item.rate}
                           onChange={(e) =>
                             updateProduct(
@@ -844,7 +854,7 @@ export default function AddPurchase() {
 
           </div>
 
-        </form>
+        </RHFForm>
 
       </main>
 

@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -406,7 +407,7 @@ export default function PurchaseOrders() {
           </p>
         </div>
 
-        <table>
+        <DataTable>
           <thead>
             <tr>
               <th>#</th>
@@ -423,7 +424,7 @@ export default function PurchaseOrders() {
               "<tr><td colspan='5'>No product details available</td></tr>"
             }
           </tbody>
-        </table>
+        </DataTable>
 
         <p>
           <b>Inward Status:</b>
@@ -567,7 +568,7 @@ export default function PurchaseOrders() {
         {/* TABLE */}
         <div className="global-card w-full overflow-hidden">
           <div className="w-full overflow-x-auto">
-            <table className="global-table min-w-[1120px] text-left">
+            <DataTable className="global-table min-w-[1120px] text-left">
               <thead>
                 <tr className="bg-[var(--primary)] text-white">
                   <th>Supplier Name</th>
@@ -710,7 +711,7 @@ export default function PurchaseOrders() {
                   </tr>
                 )}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           {/* INWARD DETAILS */}

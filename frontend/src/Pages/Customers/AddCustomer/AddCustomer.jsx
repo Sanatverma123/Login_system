@@ -1,3 +1,6 @@
+import Button from "../../../components/Button.jsx";
+import PageHeading from "../../../components/common/PageHeading.jsx";
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useState } from "react";
 import { useDispatch } from "react-redux";
@@ -116,38 +119,24 @@ export default function AddCustomer() {
       <main className="min-h-screen w-full min-w-0 box-border px-4 pb-8 pt-[104px] sm:px-6 lg:ml-[250px] lg:w-[calc(100%-250px)] lg:px-8">
 
         {/* HEADER */}
-        <div className="mb-7 flex items-center gap-3 sm:gap-5">
-
-          {/* BACK BUTTON */}
-          <button
-            type="button"
-            onClick={() => navigate("/customers")}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--global-radius)] bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
-            title="Back to Customers"
-          >
-            <ArrowLeft size={20} />
-          </button>
-
-          {/* DIVIDER */}
-          <div className="h-11 w-0.5 shrink-0 bg-[var(--app-border)]" />
-
-          {/* HEADING */}
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-[var(--app-heading)] sm:text-2xl">
-              Add New Customer
-            </h1>
-
-            <p className="mt-1 text-xs text-[var(--app-muted)] sm:text-sm">
-              Create and manage customer information
-            </p>
-          </div>
-
-        </div>
-
+        <PageHeading
+          title="Add New Customer"
+          description="Create and manage customer information"
+          leading={
+            <button
+              type="button"
+              onClick={() => navigate("/customers")}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--primary)] text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
+              title="Back to Customers"
+            >
+              <ArrowLeft size={20} />
+            </button>
+          }
+        />
         {/* FORM CARD */}
         <div >
 
-          <form onSubmit={handleSubmit}>
+          <RHFForm onSubmit={handleSubmit}>
 
             {/* FORM GRID */}
             <div className="grid grid-cols-1 gap-x-7 gap-y-6 min-[651px]:grid-cols-2">
@@ -271,17 +260,14 @@ export default function AddCustomer() {
             {/* FORM ACTIONS */}
             <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[var(--app-border)] pt-6 sm:flex-row sm:justify-start">
 
-              <button
-                type="submit"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--global-radius)] bg-[var(--primary)] px-7 py-3 text-sm font-bold text-white shadow-[var(--global-shadow)] transition hover:bg-[var(--primary-hover)]"
-              >
+              <Button type="submit" size="md" className="min-h-12 px-7 py-3 text-sm font-bold">
                 <Save size={18} />
                 Save Customer
-              </button>
+              </Button>
 
             </div>
 
-          </form>
+          </RHFForm>
         </div>
 
       </main>

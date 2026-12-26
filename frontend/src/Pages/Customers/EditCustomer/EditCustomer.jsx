@@ -1,3 +1,4 @@
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -181,7 +182,7 @@ function EditCustomer() {
         {/* FORM CARD */}
         <div>
 
-          <form onSubmit={handleSubmit}>
+          <RHFForm onSubmit={handleSubmit}>
 
             {/* FORM GRID */}
             <div className="grid grid-cols-1 gap-5 min-[651px]:grid-cols-2 sm:gap-6">
@@ -315,7 +316,7 @@ function EditCustomer() {
 
             </div>
 
-          </form>
+          </RHFForm>
         </div>
 
       </main>

@@ -1,3 +1,4 @@
+import RHFForm from "../../components/common/RHFForm.jsx";
 
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -7,7 +8,6 @@ import {
   CalendarDays,
   Check,
   MessageCircle,
-  Send,
   Users,
   Eye,
 } from "lucide-react";
@@ -295,7 +295,14 @@ export default function CreateCampaign() {
 
   return (
     <WhatsAppLayout>
-      <div className="space-y-6">
+      <RHFForm
+        onSubmit={(event) => {
+          const submitStatus = event?.nativeEvent?.submitter?.value || "Draft";
+          handleSaveCampaign(submitStatus);
+        }}
+        className="space-y-6"
+        rules={{ campaignName: { required: "Campaign name is required." } }}
+      >
 
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -310,6 +317,7 @@ export default function CreateCampaign() {
           </div>
 
           <button
+            type="button"
             onClick={() => navigate("/whatsapp/campaigns")}
             className="global-btn flex items-center justify-center gap-2"
           >
@@ -333,6 +341,8 @@ export default function CreateCampaign() {
 
               <input
                 type="text"
+                name="campaignName"
+                required
                 value={campaignName}
                 onChange={(e) => setCampaignName(e.target.value)}
                 placeholder="Enter campaign name"
@@ -346,6 +356,7 @@ export default function CreateCampaign() {
               </label>
 
               <select
+                name="accountIndex"
                 value={accountIndex}
                 onChange={(e) => setAccountIndex(e.target.value)}
                 className="global-input w-full"
@@ -372,6 +383,7 @@ export default function CreateCampaign() {
               </label>
 
               <select
+                name="templateIndex"
                 value={templateIndex}
                 onChange={(e) => handleTemplateChange(e.target.value)}
                 className="global-input w-full"
@@ -625,8 +637,8 @@ export default function CreateCampaign() {
         <div className="flex flex-col sm:flex-row justify-end gap-3">
 
           <button
-            type="button"
-            onClick={() => handleSaveCampaign("Draft")}
+            type="submit"
+            value="Draft"
             className="global-btn flex items-center justify-center gap-2"
           >
             <Check size={17} />
@@ -634,8 +646,8 @@ export default function CreateCampaign() {
           </button>
 
           <button
-            type="button"
-            onClick={() => handleSaveCampaign("Scheduled")}
+            type="submit"
+            value="Scheduled"
             className="global-btn flex items-center justify-center gap-2"
           >
             <CalendarDays size={17} />
@@ -644,7 +656,7 @@ export default function CreateCampaign() {
 
         </div>
 
-      </div>
+      </RHFForm>
     </WhatsAppLayout>
   );
 }

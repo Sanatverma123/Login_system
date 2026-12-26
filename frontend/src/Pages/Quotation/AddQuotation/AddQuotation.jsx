@@ -1,3 +1,4 @@
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -360,12 +361,21 @@ export default function AddQuotation() {
       <Navbar />
 
       <main className="pt-24 pb-8 px-4 sm:px-6 lg:ml-[250px]">
+        <RHFForm
+          onSubmit={handleSave}
+          className="space-y-5"
+          rules={{
+            date: { required: "Quotation date is required." },
+            paymentMode: { required: "Please select a payment mode." },
+          }}
+        >
 
         {/* HEADER */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
 
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => navigate("/quotation")}
               className="border border-[var(--app-border)] p-2.5 hover:bg-[var(--app-surface-soft)]"
             >
@@ -385,6 +395,7 @@ export default function AddQuotation() {
 
           <div className="flex gap-2">
             <button
+              type="button"
               onClick={() => navigate("/quotation")}
               className="border border-[var(--app-border)] px-4 h-[42px]"
             >
@@ -392,7 +403,7 @@ export default function AddQuotation() {
             </button>
 
             <button
-              onClick={handleSave}
+              type="submit"
               className="global-btn flex items-center gap-2"
             >
               <Save size={18} />
@@ -958,6 +969,7 @@ export default function AddQuotation() {
         <div className="flex flex-col-reverse sm:flex-row justify-end gap-3">
 
           <button
+            type="button"
             onClick={() => navigate("/quotation")}
             className="border border-[var(--app-border)] px-6 h-[44px]"
           >
@@ -965,7 +977,7 @@ export default function AddQuotation() {
           </button>
 
           <button
-            onClick={handleSave}
+            type="submit"
             className="global-btn flex items-center justify-center gap-2"
           >
             <Save size={18} />
@@ -974,6 +986,7 @@ export default function AddQuotation() {
 
         </div>
 
+        </RHFForm>
       </main>
     </div>
   );

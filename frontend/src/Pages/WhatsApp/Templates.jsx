@@ -1,3 +1,5 @@
+import RHFForm from "../../components/common/RHFForm.jsx";
+import DataTable from "../../components/common/DataTable.jsx";
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 
 
@@ -306,7 +308,7 @@ export default function Templates() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="global-table w-full">
+            <DataTable className="global-table w-full">
 
               <thead>
                 <tr>
@@ -401,7 +403,7 @@ export default function Templates() {
                 )}
               </tbody>
 
-            </table>
+            </DataTable>
           </div>
         </div>
 
@@ -424,7 +426,7 @@ export default function Templates() {
                 </button>
               </div>
 
-              <form onSubmit={handleSave} className="p-5 space-y-4">
+              <RHFForm onSubmit={handleSave} className="p-5 space-y-4">
 
                 <div>
                   <label className="block text-sm font-medium mb-2">
@@ -589,7 +591,7 @@ export default function Templates() {
 
                 </div>
 
-              </form>
+              </RHFForm>
             </div>
           </div>
         )}

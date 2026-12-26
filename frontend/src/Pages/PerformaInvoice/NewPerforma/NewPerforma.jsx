@@ -1,3 +1,4 @@
+import RHFForm from "../../../components/common/RHFForm.jsx";
 
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -356,7 +357,7 @@ function NewPerforma() {
 
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <RHFForm onSubmit={handleSubmit} className="space-y-6">
 
           {/* SELECT CUSTOMER */}
           <SelectCustomer
@@ -577,7 +578,7 @@ function NewPerforma() {
             </button>
           </div>
 
-        </form>
+        </RHFForm>
       </main>
     </div>
   );

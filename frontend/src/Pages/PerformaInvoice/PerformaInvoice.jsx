@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
@@ -223,7 +224,7 @@ function PerformaInvoice() {
 
           <div className="w-full overflow-x-auto">
 
-            <table className="global-table min-w-[1050px] text-left">
+            <DataTable className="global-table min-w-[1050px] text-left">
 
               <thead>
                 <tr className="bg-[var(--primary)] text-white">
@@ -362,7 +363,7 @@ function PerformaInvoice() {
 
               </tbody>
 
-            </table>
+            </DataTable>
 
           </div>
 

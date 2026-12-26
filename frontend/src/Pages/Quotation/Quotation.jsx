@@ -1,3 +1,4 @@
+import DataTable from "../../components/common/DataTable.jsx";
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 
 import { useEffect, useMemo, useState } from "react";
@@ -447,7 +448,7 @@ export default function Quotation() {
         <div className="global-card overflow-hidden">
 
           <div className="overflow-x-auto">
-            <table className="global-table min-w-[950px] w-full">
+            <DataTable className="global-table min-w-[950px] w-full">
 
               <thead>
                 <tr className="bg-[var(--primary)] text-white">
@@ -553,7 +554,7 @@ export default function Quotation() {
                   </tr>
                 )}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           {/* PAGINATION */}
