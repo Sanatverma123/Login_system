@@ -1,5 +1,7 @@
 
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addRecord } from "../../../features/crm/crmSlice";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -21,6 +23,7 @@ import {
 
 export default function AddCustomer() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -52,20 +55,13 @@ export default function AddCustomer() {
     }
 
     try {
-      const existingCustomers = JSON.parse(
-        localStorage.getItem("customers") || "[]"
-      );
-
       const newCustomer = {
         ...formData,
         id: Date.now(),
         createdBy: "Sanat Verma",
       };
 
-      localStorage.setItem(
-        "customers",
-        JSON.stringify([newCustomer, ...existingCustomers])
-      );
+      dispatch(addRecord("customers", newCustomer, true));
 
       showSuccess("Customer added successfully!");
       navigate("/customers");

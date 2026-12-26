@@ -1,5 +1,7 @@
 
 import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { selectCollection, updateRecord } from "../../../features/crm/crmSlice";
 import { useNavigate, useParams } from "react-router-dom";
 
 import {
@@ -23,6 +25,8 @@ import {
 function EditCustomer() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const customers = useSelector((state) => selectCollection(state, "customers"));
 
   const [formData, setFormData] = useState({
     name: "",
@@ -37,10 +41,6 @@ function EditCustomer() {
   // Load Customer Data
   useEffect(() => {
     try {
-      const customers = JSON.parse(
-        localStorage.getItem("customers") || "[]"
-      );
-
       const customer = customers.find(
         (item) => String(item.id) === String(id)
       );
@@ -63,7 +63,7 @@ function EditCustomer() {
       showError("Unable to load customer!");
       navigate("/customers");
     }
-  }, [id, navigate]);
+  }, [id, navigate, customers]);
 
   // Handle Input Changes
   const handleChange = (e) => {
@@ -85,10 +85,6 @@ function EditCustomer() {
     }
 
     try {
-      const customers = JSON.parse(
-        localStorage.getItem("customers") || "[]"
-      );
-
       const customerExists = customers.some(
         (customer) => String(customer.id) === String(id)
       );
@@ -99,16 +95,7 @@ function EditCustomer() {
         return;
       }
 
-      const updatedCustomers = customers.map((customer) =>
-        String(customer.id) === String(id)
-          ? { ...customer, ...formData }
-          : customer
-      );
-
-      localStorage.setItem(
-        "customers",
-        JSON.stringify(updatedCustomers)
-      );
+      dispatch(updateRecord({ key: "customers", id, changes: formData }));
 
       showSuccess("Customer updated successfully!");
       navigate("/customers");

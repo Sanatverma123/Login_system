@@ -1,7 +1,9 @@
 import { confirmDelete } from "../../components/ConfirmDeleteModal/ConfirmDeleteModal.jsx";
 import { getCurrentUser, ROLE } from "../../utils/permissions.js";
 
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { removeRecord, selectCollection, setCollection } from "../../features/crm/crmSlice";
 import {
   Search,
   Download,
@@ -88,25 +90,15 @@ function Customers() {
   const isSuperAdmin = getCurrentUser()?.role === ROLE.SUPER_ADMIN;
   const navigate = useNavigate();
 
-  const [customers, setCustomers] = useState(() => {
-    try {
-      const savedCustomers = localStorage.getItem("customers");
+  const dispatch = useDispatch();
+  const customers = useSelector((state) => selectCollection(state, "customers"));
 
-      if (savedCustomers) {
-        return JSON.parse(savedCustomers);
-      }
-
-      localStorage.setItem(
-        "customers",
-        JSON.stringify(initialCustomers)
-      );
-
-      return initialCustomers;
-    } catch (error) {
-      console.error("Customer loading error:", error);
-      return initialCustomers;
+  // Preserve the original demo seed only when no legacy customer data exists.
+  useEffect(() => {
+    if (!localStorage.getItem("customers") && customers.length === 0) {
+      dispatch(setCollection("customers", initialCustomers));
     }
-  });
+  }, [customers.length, dispatch]);
 
   const [search, setSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -138,16 +130,7 @@ function Customers() {
 
     if (!confirmed) return;
 
-    const updatedCustomers = customers.filter(
-      (customer) => String(customer.id) !== String(id)
-    );
-
-    setCustomers(updatedCustomers);
-
-    localStorage.setItem(
-      "customers",
-      JSON.stringify(updatedCustomers)
-    );
+    dispatch(removeRecord({ key: "customers", id }));
 
     if (String(expandedCustomerId) === String(id)) {
       setExpandedCustomerId(null);
